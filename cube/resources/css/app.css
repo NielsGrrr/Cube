@@ -1,0 +1,184 @@
+/* resources/css/app.css */
+
+/* 1. IMPORTS : TOUJOURS EN PREMIER ! */
+/* Assurez-vous que dashboard.css et forms.css existent bien dans le même dossier */
+@import './dashboard.css';
+@import './forms.css';
+
+/* 2. TAILWIND : APRÈS LES IMPORTS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 3. VARIABLES CUBE */
+:root {
+    --cube-red: #e30613;
+    /* Rouge */
+    --cube-black: #0d0d0d;
+    /* Noir */
+    --cube-dark: #2f3132;
+    /* Gris */
+    --cube-gray-bg: #f0f0f0;
+    /* Fond */
+    --input-bg: #ffffff;
+    --border-color: #e5e5e5;
+    --radius: 0px;
+}
+
+/* 4. RESET GLOBAL & TYPO */
+body {
+    font-family: 'DIN Next', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--cube-gray-bg);
+    color: var(--cube-dark);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Force les angles carrés partout (écrase Tailwind) */
+input,
+button,
+a,
+div,
+span,
+.rounded-md,
+.rounded {
+    border-radius: 0px !important;
+}
+
+/* Titres */
+h1,
+h2,
+h3 {
+    text-transform: uppercase;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    margin-top: 0;
+    color: var(--cube-black);
+}
+
+/* Liens */
+a {
+    /* On garde la couleur par défaut de l'élément parent, 
+       sinon tous les liens deviennent gris foncé par force */
+    color: inherit; 
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+/* Utilitaires */
+.text-danger {
+    color: var(--cube-red);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 5px;
+    display: block;
+}
+
+/* --- HEADER CUBE OFFICIEL --- */
+header {
+    background-color: #ffffff;
+    height: 80px;
+    /* Hauteur fixe comme le vrai site */
+    padding: 0 3rem;
+    /* Espacement sur les côtés */
+    display: flex;
+    align-items: center;
+    /* Centre verticalement */
+    justify-content: space-between;
+    /* Écarte : Logo | Menu | Actions */
+    border-bottom: 1px solid #e5e5e5;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    /* Reste au dessus du contenu */
+}
+
+/* 1. LE LOGO (Gauche) */
+.header-logo h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    /* Très gras */
+    font-style: italic;
+    /* Italique "Vitesse" */
+    color: var(--cube-black);
+    margin: 0;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+/* 2. LE MENU CENTRAL (Vélos, Équipements...) */
+.header-nav ul {
+    display: flex;
+    gap: 2rem;
+    /* Espace entre les liens */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.header-nav a {
+    font-size: 0.95rem;
+    font-weight: 800;
+    /* Gras */
+    text-transform: uppercase;
+    color: var(--cube-black);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-style: italic;
+    /* Le style CUBE est souvent italique */
+}
+
+.header-nav a:hover {
+    color: var(--cube-red);
+}
+
+/* 3. LES ACTIONS À DROITE (Magasin, Recherche, Compte, Panier) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Lien "Choisir un magasin" */
+.store-locator {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-transform: uppercase;
+    color: var(--cube-black);
+    font-style: italic;
+}
+
+/* Les icônes (Compte, Panier) */
+.icon-btn {
+    font-size: 1.5rem;
+    /* Taille de l'icône */
+    color: var(--cube-black);
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.icon-btn:hover {
+    color: var(--cube-red);
+}
+
+/* Bulle du panier (le petit '0' bleu) */
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: #009fe3;
+    /* Bleu CUBE Cyan */
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-style: normal;
+}

@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Velo extends Model
+{
+    use HasFactory;
+
+    protected $table = "velo";
+    protected $primaryKey = "idarticle";
+    public $timestamps = false;
+
+    public function taille() {
+        return $this->belongsTo(
+            Taille::class,
+            'idtaille'
+        );
+    }
+
+    public function tailles() {
+        return $this->belongsToMany(
+            Taille::class,          // 1. Avec qui on se lie ?
+            'peutavoir',            // 2. Quel est le nom de la table pivot ?
+            'idarticle',            // 3. Quel est MON id dans la table pivot ?
+            'idtaille'              // 4. Quel est L'AUTRE id dans la table pivot ?
+        );
+    }
+
+    public function millesime() {
+        return $this->belongsTo(
+            Millesime::class,
+            'idmillesime'           //Clé étrangère
+        );
+    }
+
+    public function article()
+    {
+        return $this->hasOne(Article::class, 'reference', 'reference');
+    }
+
+    public function couleur() {
+        return $this->belongsTo(
+            Couleur::class,
+            'idcouleur'
+        );
+    }
+
+    public function couleurs() {
+        return $this->belongsToMany (
+            Couleur::class,
+            'peutavoir3',
+            'idarticle',
+            'idcouleur'
+        );
+    }
+
+    public function cadre() {
+        return $this->belongsTo (
+            Cadre::class,
+            'idmateriau'
+        );
+    }
+
+    public function cadres() {
+        return $this->belongsToMany (
+            Cadre::class,
+            'peutavoir',
+            'idarticle',
+            'idmateriau'
+        );
+    }
+    
+    public function magasins() {
+        return $this->belongsToMany(
+            Magasinpartenaire::class,
+            'estdisponibledans',
+            'idarticle',
+            'idnommagasin'
+        )
+        ->withPivot('disponibilite');
+    }
+
+    public function batteries() {
+        return $this->belongsToMany(
+            Batterie::class,
+            'peutavoir4',
+            'idarticle',
+            'idbatterie'
+        );
+    }
+
+    public function categorie() {
+    return $this->belongsTo(
+        Categorie::class,
+        'idcategorie',
+        'idcategorie'
+    );
+}
+
+
+    public function modele() {
+    return $this->belongsTo(
+        Modele::class,
+        'idmodele'
+    );
+}
+
+
+}

@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Article extends Model
+{
+    use HasFactory;
+    
+    protected $table = "article";
+    protected $primaryKey = "idarticle";
+    public $timestamps = false;
+
+    public function velo(){
+        return $this->belongsTo(Velo::class, 'reference', 'reference');
+    }
+
+    public function estCaracterisePar(){
+        return $this->hasMany(
+            Estcaracterisepar::class,
+            'idarticle'
+        );
+    }
+}

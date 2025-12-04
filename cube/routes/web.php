@@ -1,0 +1,78 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AccessoireController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\VeloDetailController;
+use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\CiviliteController;
+use App\Http\Controllers\PanierController;
+use App\Http\Controllers\VeloController;
+use App\Http\Controllers\VeloElectriqueController;
+use App\Http\Controllers\AdresseController;
+use App\Http\Controllers\SiteController;
+use App\Http\Controllers\ModeleController;
+
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+Route::get('/', [SiteController::class, "index"]);
+
+
+Route::get('/dashboard', function () {
+    return redirect('/mon-compte');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::get('/client/list', [ClientController::class, "index"]);
+
+Route::middleware('auth')->group(function () {
+
+    Route::get('/mon-compte', [ClientController::class, 'dashboard']);
+    Route::get('/mon-compte/profile', [ClientController::class, 'profile']);
+    Route::post('/mon-compte/update', [ClientController::class, 'update']);
+
+    Route::get('/mon-compte/adresses/', [ClientController::class, 'addresslist']);
+    Route::get('/mon-compte/adresses/ajouter', [ClientController::class, 'addressadd']);
+    Route::post('/mon-compte/adresses/save', [AdresseController::class, 'save']);
+    Route::get('/mon-compte/address/delete/{idAdresse}', [AdresseController::class, 'delete']);
+});
+
+Route::get('/detailVelo/{id}', [VeloDetailController::class, 'view']);
+
+Route::get('/categorie', [CategorieController::class, "index"]);
+Route::get('/categorie/nom', [CategorieController::class, "nom"]);
+Route::get('/categorie/show', [CategorieController::class, "show"])->name('categorie.show');
+Route::get('/categorie/couleur', [CategorieController::class, "effetsPeinture"]);
+Route::get('/categorie/millesime', [CategorieController::class, "millesime"]);
+
+Route::get('/Vélos/dispo', [VeloController::class, "disponibilite"]);
+Route::get('/Vélos/prix', [VeloController::class, "prix"]);
+
+Route::get('/Vélos', [VeloController::class, "index"])->name('velo.index');
+//Route::get('/Vélos', [VeloController::class, "index"]);
+Route::get('/Vélos/{id}', [VeloController::class, "showByCategory"]);
+Route::get('/Vélos Électriques', [VeloElectriqueController::class, "index"]);
+Route::get('/Vélos Électriques/{id}', [VeloController::class, "showByCategory"]);
+
+Route::get('/modele', [ModeleController::class, "FoncModele"]);
+
+
+Route::get('/Accessoires', [AccessoireController::class, "index"]);
+Route::get('/Accessoires/{id}', [AccessoireController::class, "showByCategory"]);
+
+Route::get('/panier', [PanierController::class, 'index']);
+Route::post('/panier/addVelo', [PanierController::class, 'addVelo'])->name('panier.addVelo');
+Route::post('/panier/addAccessoire', [PanierController::class, 'addAccessoire'])->name('panier.addAccessoire');
+Route::post('/panier/addQuantite/{idarticle}', [PanierController::class, 'addQuantite'])->name('panier.plus');
+Route::post('/panier/delQuantite/{idarticle}', [PanierController::class, 'delQuantite'])->name('panier.moins');
+
+require __DIR__ . '/auth.php';

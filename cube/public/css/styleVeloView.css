@@ -1,0 +1,32 @@
+#veloContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    align-items: flex-start;
+    background: white;
+}
+
+#photoAndFicheColumn {
+    flex: 6;
+}
+
+#ficheTechniqueVelos {
+    margin-top: 50px;
+    padding-top: 20px;
+    background-color: white;
+}
+
+#infosVelosColumn {
+    font-family: 'Montserrat', sans-serif;
+    flex: 4;
+    background-color : #EFEFEF;
+    padding: 30px;
+    min-width: 350px;
+
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}

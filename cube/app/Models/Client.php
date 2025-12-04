@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
+
+class Client extends Authenticatable
+{
+    use HasFactory, Notifiable;
+
+    protected $table = "client";
+    protected $primaryKey = "idclient";
+    public $timestamps = false;
+
+    public function getAuthPassword()
+    {
+        return $this->motdepasse; 
+    }
+
+    protected $fillable = [
+        'idcivilite',      // SQL: idcivilite
+        'nomclient',       // SQL: nomclient
+        'prenomclient',    // SQL: prenomclient
+        'email',           // SQL: email
+        'motdepasse',      // SQL: motdepasse
+        'datenaissance',   // SQL: datenaissance
+        'newsletter',      // SQL: newsletter
+        'datederniereactivite', // SQL: datederniereactivite
+    ];
+    public function adresses()
+    {
+        return $this->belongsToMany(Adresse::class, 'enregistre', 'idclient', 'idadresse');
+    }
+
+    public function civilite()
+    {
+        return $this->belongsTo(Civilite::class, 'idcivilite');
+    }
+}

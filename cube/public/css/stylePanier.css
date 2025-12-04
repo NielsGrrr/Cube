@@ -1,0 +1,150 @@
+
+.container {
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: 40px;
+    padding-bottom: 20px;
+}
+
+/* --- LISTE DES ARTICLES --- */
+.panier-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espace entre chaque article */
+}
+
+/* --- LA LIGNE DE L'ARTICLE (La "Box") --- */
+.articleBox {
+    display: flex; /* Active Flexbox pour aligner horizontalement */
+    align-items: center; /* Centre verticalement */
+    justify-content: space-between; /* Pousse les éléments aux extrémités */
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Légère ombre */
+    transition: transform 0.2s;
+}
+
+.articleBox:hover {
+    border-color: #ccc;
+}
+
+/* --- 1. IMAGE --- */
+.product-img {
+    flex-shrink: 0; /* Empêche l'image de rétrécir */
+    width: 100px;
+    height: 100px;
+    margin-right: 20px;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* --- 2. INFORMATIONS (CENTRE) --- */
+.infoArticlePanier {
+    display: flex;
+    flex-direction: column; /* Empile les infos verticalement */
+    flex-grow: 1; /* Prend tout l'espace disponible au centre */
+    gap: 4px; /* Espace entre les lignes de texte */
+}
+
+.infoArticlePanier .titre {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.infoArticlePanier .prix-unitaire {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.infoArticlePanier .meta {
+    font-size: 0.85rem;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- 3. QUANTITÉ & TOTAL (DROITE) --- */
+.quantiteTotal {
+    display: flex;
+    flex-direction: column; /* Empile Qté et Total */
+    align-items: flex-end; /* Aligne le texte à droite */
+    justify-content: center;
+    min-width: 150px; /* Largeur min pour être sûr que ça ne casse pas */
+    margin-left: 20px;
+}
+
+.quantiteTotal .qty {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.quantiteTotal .total-price {
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+/* Container de la zone quantité/total */
+.quantiteTotal {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Aligne à droite */
+    gap: 10px;
+}
+
+/* Le conteneur [ -  1  + ] */
+.qty-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espace entre les boutons et le chiffre */
+    background-color: #f0f0f0;
+    padding: 5px 10px;
+    border-radius: 20px; /* Forme de pilule */
+}
+
+/* Le chiffre au milieu */
+.qty-number {
+    font-weight: 700;
+    font-size: 1rem;
+    min-width: 20px;
+    text-align: center;
+}
+
+.btn-qty {
+    background: white;
+    border: 1px solid #ddd;
+    color: #333;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%; /* Boutons ronds */
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1; /* Centre le symbole verticalement */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-qty:hover {
+    background-color: #333;
+    color: white;
+    border-color: #333;
+}

@@ -1,0 +1,18 @@
+
+.tabVelos{
+    border-collapse: collapse;
+}
+
+.velo-row{
+    display: inline-block;
+    margin-left: 20px;
+    margin-top: 20px;
+    padding-top: 200px;
+}
+
+.velo-row td{
+    vertical-align: top;
+    width: 33.3%;
+    display: flex;
+    flex-direction: column;
+}

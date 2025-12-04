@@ -1,0 +1,183 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Velo;
+use App\Models\Categorie;
+use App\Models\Millesime;
+use App\Models\Couleur;
+use App\Models\Modele;
+
+
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class VeloController extends Controller
+{
+    public function index(Request $request){
+        $query = Velo::query();
+        
+        if ($request->has('categorie')) {
+                $categorieId = $request->get('categorie');
+                $sousCategories = Categorie::where('cat_idcategorie', $categorieId)
+                    ->pluck('idcategorie')
+                    ->toArray();
+                
+                $categoriesIds = array_merge([$categorieId], $sousCategories);
+                
+                $query->whereIn('idcategorie', $categoriesIds);
+            }
+        
+            $sort = $request->get('tri', 'default');
+
+            switch ($sort) {
+            case 'nom_asc':
+                $query->orderBy('nomarticle', 'asc');
+                break;
+            case 'nom_desc':
+                $query->orderBy('nomarticle', 'desc');
+                break;
+            case 'prix_asc':
+                $query->orderBy('prix', 'asc');
+                break;
+            case 'prix_desc':
+                $query->orderBy('prix', 'desc');
+                break;
+            case 'ref_asc':
+                $query->orderBy('reference', 'asc');
+                break;
+            default:
+                $query->orderBy('idarticle', 'desc'); 
+                break;
+            }
+
+            $velos = $query->with(['categorie', 'millesime', 'couleur','modele'])->get();
+
+            
+        $disponibiliteenligne = Velo::select('disponibiliteenligne', DB::raw('COUNT(*) as nombre_disponibiliteenligne'))
+            ->groupBy('disponibiliteenligne')
+            ->get();
+        
+            
+        $categorie = Categorie::select(
+            'categorie.cat_idcategorie','categorie.idcategorie', 
+            'categorie.nomcategorie', 
+            DB::raw('COUNT(DISTINCT velo.idcategorie) as count')
+        )
+        ->leftJoin('categorie as sous_categorie', 'sous_categorie.cat_idcategorie', '=', 'categorie.idcategorie')
+        ->join('velo', function($join) {
+            $join->on('velo.idcategorie', '=', 'categorie.idcategorie')
+                 ->orOn('velo.idcategorie', '=', 'sous_categorie.idcategorie');
+        })
+        ->where(function($query) {
+            $query->where('categorie.cat_idcategorie', '=', 2)
+                  ->orWhere('categorie.idcategorie', '=', 2);
+        })
+        ->groupBy('categorie.cat_idcategorie','categorie.idcategorie', 'categorie.nomcategorie')
+        ->get();
+
+        $effets = Couleur::select('effetpeinture', DB::raw('COUNT(velo.idcouleur) as nombre_couleurs'))
+            ->join('velo', 'velo.idcouleur', '=', 'couleur.idcouleur')
+            ->groupBy('effetpeinture')
+            ->get();
+
+        $modele = Modele::select('nommodele', DB::raw('COUNT(modele.idmodele) as nombre_modeles'))
+        ->join('velo', 'velo.idmodele', '=', 'modele.idmodele')
+        ->groupBy('modele.nommodele')
+        ->get();   
+
+            
+
+        
+
+        $NomAsc = Velo::select('nomarticle')
+            ->orderBy('nomarticle', 'asc')
+            ->get();
+
+        $millesime = Millesime::select('millesime.annee', DB::raw('COUNT(millesime) as nombre_millesime'))
+            ->join('velo', 'velo.idmillesime', '=', 'millesime.idmillesime')
+            ->groupBy('millesime', 'millesime.annee')
+            ->get();   
+            
+        
+        return view("velo-list", [
+            'velos' => $velos,
+            'disponibiliteenligne' => $disponibiliteenligne,
+            'categorie' => $categorie,
+            'effets' => $effets,
+            'millesime' => $millesime,
+            'NomAsc' => $NomAsc,
+            'modele' => $modele
+        ]);
+    }
+
+    public function showByCategory($id) {
+        $sousCategories = Categorie::where('cat_idcategorie', $id)
+        ->pluck('idcategorie')
+        ->toArray();
+        $categoriesIds = array_merge([$id], $sousCategories);
+        $velos = Velo::whereIn('idcategorie', $categoriesIds)->get();
+    
+            $disponibiliteenligne = Velo::whereIn('idcategorie', $categoriesIds)         
+            ->select('disponibiliteenligne', DB::raw('COUNT(*) as nombre_disponibiliteenligne'))
+            ->groupBy('disponibiliteenligne')
+            ->get();
+
+            $categorie = Categorie::select('categorie.idcategorie','cat_idcategorie', 'nomcategorie', DB::raw('COUNT(*) as count'))
+            ->leftJoin('velo', 'velo.idcategorie', '=', 'categorie.idcategorie')
+    
+            ->whereIn('categorie.idcategorie', $sousCategories)
+    
+            ->groupBy('categorie.idcategorie', 'categorie.nomcategorie','categorie.idcategorie')
+            ->get();
+            
+            $millesime = Millesime::select('millesime', 'annee', DB::raw('COUNT(millesime) as nombre_millesime'))
+            ->join('velo', 'velo.idmillesime', '=', 'millesime.idmillesime')
+            ->whereIn('velo.idcategorie', $categoriesIds)
+
+            ->groupBy('millesime', 'annee')
+            ->get();  
+
+            $effets = Couleur::select('effetpeinture', DB::raw('COUNT(velo.idcouleur) as nombre_couleurs'))
+            ->join('velo', 'velo.idcouleur', '=', 'couleur.idcouleur')
+            ->whereIn('velo.idcategorie', $categoriesIds)
+            ->groupBy('effetpeinture')
+            ->get();
+
+
+
+            $modele = Modele::select('nommodele', DB::raw('COUNT(modele.idmodele) as nombre_modeles'))
+            ->join('velo', 'velo.idmodele', '=', 'modele.idmodele')
+            ->whereIn('velo.idcategorie', $categoriesIds)
+
+            ->groupBy('modele.nommodele')
+            ->get();
+        
+        return view("velo-list", [
+            'velos' => $velos,
+            'disponibiliteenligne' => $disponibiliteenligne,
+            'categorie' => $categorie,
+            'millesime' => $millesime,
+            'effets' => $effets,
+            'modele' => $modele
+
+        ]);
+    }
+
+    public function disponibilite(){
+        $disponibiliteenligne = Velo::select('disponibiliteenligne', DB::raw('COUNT(disponibiliteenligne) as nombre_disponibiliteenligne'))
+            ->groupBy('disponibiliteenligne')
+            ->get();
+            
+        return view("velo-disponibiliteenligne", ['disponibiliteenligne' => $disponibiliteenligne]);
+    }
+
+    public function prix(){
+        $prix = Velo::select('prix')
+            ->groupBy('prix')
+            ->get();
+            
+        return view("velo-prix", ['prix' => $prix]);
+    }
+}

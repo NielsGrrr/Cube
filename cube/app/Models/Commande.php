@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Commande extends Model
+{
+    use HasFactory;
+
+    protected $table = 'commande';
+    protected $primaryKey = 'idcommande';
+    public $timestamps = false;
+
+    public function modelivraison()
+    {
+        return $this->belongsTo(ModelLivraison::class, 'idmodelivraison');
+    }
+
+    public function magasin()
+    {
+        return $this->belongsTo(Magasinpartenaire::class, 'idnommagasin');
+    }
+
+    public function client()
+    {
+        return $this->belongsTo(Client::class, 'idclient');
+    }
+
+    public function adresselivraison()
+    {
+        return $this->belongsTo(AdresseLivraison::class, 'idadresse');
+    }
+
+    public function adressefacturation()
+    {
+        return $this->belongsTo(AdresseFacturation::class, 'adr_idadresse');
+    }
+    
+}

@@ -9,17 +9,17 @@
         {{-- 1. LA SIDEBAR NOIRE (Gauche) --}}
         <aside class="dashboard-sidebar">
             <div class="user-info">
-                {{-- Affichage style "Niels S." --}}
+                {{-- Affichage style "Prénom N." --}}
                 <h2>{{ $client->prenomclient }} {{ substr($client->nomclient, 0, 1) }}.</h2>
 
-                {{-- 1. Le lien visuel (On garde votre style CUBE) --}}
-                {{-- On ajoute onclick pour déclencher le formulaire --}}
+                {{-- Logout --}}
+                {{-- Onclick pour déclencher le formulaire --}}
                 <a href="#" class="logout-link"
                     onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                     Se déconnecter
                 </a>
 
-                {{-- 2. Le formulaire invisible qui fait le vrai travail (POST) --}}
+                {{-- Form invisible pour logout --}}
                 <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                     @csrf
                 </form>
@@ -28,18 +28,16 @@
             <nav>
                 <ul>
                     {{-- TABLEAU DE BORD --}}
-                    {{-- La classe {{ Request::is(...) ? 'active' : '' }} permet de colorer le lien en rouge si on est sur
-                    la page --}}
+                    {{-- La classe {{ Request::is(...) ? 'active' : '' }} permet de colorer le lien en rouge si on est sur la page --}}
                     <li>
-                        <a href="{{ url("/mon-compte") }}" class="{{ Request::is('client/' . $id) ? 'active' : '' }}">
+                        <a href="{{ url("/mon-compte") }}" class="{{ Request::is('*mon-compte') ? 'active' : '' }}">
                             Mon Tableau de bord
                         </a>
                     </li>
 
                     {{-- PROFIL --}}
                     <li>
-                        <a href="{{ url("/mon-compte/profile") }}"
-                            class="{{ Request::is('*profile*') ? 'active' : '' }}">
+                        <a href="{{ url("/mon-compte/profil") }}" class="{{ Request::is('*profil*') ? 'active' : '' }}">
                             Mon Profil
                         </a>
                     </li>
@@ -53,17 +51,9 @@
 
                     {{-- ADRESSES (Votre logique conservée) --}}
                     <li>
-                        @if ($client->adresses->isNotEmpty())
-                            <a href="{{ url("/mon-compte/adresses") }}"
-                                class="{{ Request::is('*address*') ? 'active' : '' }}">
-                                Mes Adresses
-                            </a>
-                        @else
-                            <a href="{{ url("/mon-compte/address/ajouter") }}"
-                                class="{{ Request::is('*address*') ? 'active' : '' }}">
-                                Mes Adresses
-                            </a>
-                        @endif
+                        <a href="{{ url("/mon-compte/adresses") }}" class="{{ Request::is('*adresses*') ? 'active' : '' }}">
+                            Mes Adresses
+                        </a>
                     </li>
 
                     {{-- VÉLOS --}}

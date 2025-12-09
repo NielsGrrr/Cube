@@ -1,88 +1,86 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="dashboard-container" style="justify-content: center; padding-top: 4rem;">
-    <main class="dashboard-content-area" style="width: 100%; max-width: 900px; margin: 0 auto;">
+{{-- Utilise la classe .guest-layout pour centrer sur la page (comme le login) --}}
+<div class="guest-layout">
+    
+    {{-- Utilise .auth-card pour le cadre blanc et l'ombre --}}
+    <main class="auth-card" style="max-width: 800px;"> {{-- Un peu plus large que le login car 2 colonnes --}}
         
-        <h1 style="text-align: center; margin-bottom: 2rem;">CRÉATION DE COMPTE</h1>
+        <h1 class="auth-title">CRÉATION DE COMPTE</h1>
 
         <form method="POST" action="{{ route('register') }}" class="cube-form">
             @csrf
 
             {{-- 1. CIVILITÉ --}}
-            <section class="radio-group">
-                
-                {{-- Le Petit Titre --}}
+            <div class="radio-group">
                 <label>Civilité</label>
-
-                {{-- Les Boutons (dans une div à part pour rester côte à côte) --}}
                 <div class="radio-options">
                     @foreach($civilites as $civ)
                         <label>
                             <input type="radio" 
-                                name="civilite" 
-                                value="{{ $civ->idcivilite }}" 
-                                {{ old('civilite') == $civ->idcivilite ? 'checked' : '' }}>
-                            
+                                   name="civilite" 
+                                   value="{{ $civ->idcivilite }}" 
+                                   {{ old('civilite') == $civ->idcivilite ? 'checked' : '' }}>
                             <span>{{ $civ->nomcivilite }}</span>
                         </label>
                     @endforeach
                 </div>
-
-                @error('civilite') 
-                    <p class="text-danger">{{ $message }}</p> 
-                @enderror
-            </section>
+                @error('civilite') <p class="text-danger">{{ $message }}</p> @enderror
+            </div>
             
             {{-- 2. PRÉNOM & NOM --}}
-            <section class="form-row">
+            <div class="form-row">
                 <div class="form-col">
                     <label for="prenom">Prénom *</label>
-                    <input type="text" name="prenom" value="{{ old('prenom') }}" required/>
+                    <input type="text" name="prenom" value="{{ old('prenom') }}">
                     @error('prenom') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
 
                 <div class="form-col">
                     <label for="nom">Nom *</label>
-                    <input type="text" name="nom" value="{{ old('nom') }}" required>
+                    <input type="text" name="nom" value="{{ old('nom') }}">
                     @error('nom') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
-            </section>
+            </div>
 
             {{-- 3. EMAIL & DATE --}}
-            <section class="form-row">
+            <div class="form-row">
                 <div class="form-col">
                     <label for="email">E-mail *</label>
-                    <input type="email" name="email" value="{{ old('email') }}" class="highlight-input" required/>
-                    <small class="input-help">exemple@domaine.com</small>
+                    <input type="email" name="email" value="{{ old('email') }}" class="highlight-input">
                     @error('email') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
 
                 <div class="form-col">
-                    <label for="datenaissance">Date de naissance (optionnel)</label>
-                    <input type="date" name="datenaissance" value="{{ old('datenaissance') }}" style="width: auto;">
+                    <label for="datenaissance">Date de naissance</label>
+                    <input type="date" name="datenaissance" value="{{ old('datenaissance') }}">
                     @error('datenaissance') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
-            </section>
+            </div>
 
-            {{-- 4. MDP & CONFIRMATION MDP --}}
-            <section class="form-row">
+            {{-- 4. MOTS DE PASSE --}}
+            <div class="form-row">
                 <div class="form-col">
                     <label for="motdepasse">Mot de passe *</label>
-                    <input type="password" name="motdepasse" required/>
-                    <small class="input-help">Au moins 8 caractères</small>
+                    <input type="password" name="motdepasse">
+                    <small class="input-help">Au moins 12 caractères</small>
+                    <small class="input-help">Au moins une majuscule</small>
+                    <small class="input-help">Au moins une minuscule</small>
+                    <small class="input-help">Au moins un chiffre</small>
+                    <small class="input-help">Au moins un caractère spécial (!, @, #, $, %, ^, &, *)</small>
                     @error('motdepasse') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
             
                 <div class="form-col">
                     <label for="motdepasse_confirmation">Confirmer le mot de passe *</label>
-                    <input type="password" name="motdepasse_confirmation" required/>
+                    <input type="password" name="motdepasse_confirmation">
+                    @error('motdepasse_confirmation') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
-            </section>
+            </div>
             
             {{-- 5. CHECKBOXES --}}
             <div class="checkbox-group">
-                {{-- Checkbox 1 : CGU --}}
                 <label>
                     <input type="checkbox" name="cgu" required>
                     <span>
@@ -91,21 +89,23 @@
                 </label>
                 @error('cgu') <span class="text-danger">{{ $message }}</span> @enderror
 
-                {{-- Checkbox 2 : Newsletter --}}
                 <label>
                     <input type="checkbox" name="newsletter" {{ old('newsletter') ? 'checked' : '' }}>
                     <span>Recevoir la newsletter CUBE.</span>
                 </label>
-
             </div>
             
             {{-- 6. BOUTON --}}
-            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">
-                Créer
+            <button type="submit" class="btn-primary btn-full">
+                CRÉER MON COMPTE
             </button>
             
-            <div style="text-align: center; margin-top: 1rem;">
-                <a href="{{ route('login') }}" style="text-decoration: underline;">J'ai déjà un compte</a>
+            {{-- 7. FOOTER --}}
+            <div class="auth-footer">
+                <p>Vous avez déjà un compte ?</p>
+                <a href="{{ route('login') }}" class="link-register">
+                    Connectez-vous ici
+                </a>
             </div>
 
         </form>

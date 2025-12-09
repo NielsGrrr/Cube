@@ -19,7 +19,7 @@
                 </p>
 
                 @if($client->adresses->isEmpty())
-                    <a href="{{ url('/client/' . $client->idclient . '/address/add') }}" class="card-link">
+                    <a href="{{ url('/mon-compte/adresses/ajouter') }}" class="card-link">
                         Ajouter ma première adresse
                     </a>
                 @else
@@ -29,7 +29,7 @@
                         {{ $adresse->codepostal }} {{ $adresse->ville }}
                         <br>
                     @endforeach
-                    <a href="{{ url('/client/' . $client->idclient . '/address') }}" class="card-link">
+                    <a href="{{ url('/mon-compte/adresses/ajouter') }}" class="card-link">
                         Ajouter une adresse</a>
                 @endif
             </div>
@@ -61,8 +61,14 @@
             <div class="card-body centered">
                 {{-- Icône Bonhomme (SVG simplifié ou caractère) --}}
                 <div class="big-icon">👤</div>
-                <a href="{{ url('/client/' . $client->idclient . '/profile') }}" class="card-title-link">
+                <a href="{{ url('/mon-compte/export') }}" class="card-title-link">
                     MES DONNÉES PERSONNELLES
+                </a>
+                <a href="{{ url('/mon-compte/delete') }}" 
+                class="text-danger" 
+                style="font-size: 0.8rem; margin-top: 10px; display: block;"
+                onclick="return confirm('ATTENTION : Cette action est irréversible.\n\nÊtes-vous sûr de vouloir supprimer définitivement votre compte et toutes vos données ?');">
+                    Demander la suppression de mes données
                 </a>
             </div>
         </div>

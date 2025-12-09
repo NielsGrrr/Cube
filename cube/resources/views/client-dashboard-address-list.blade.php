@@ -32,7 +32,7 @@
                     
                     {{-- LIEN SUPPRIMER --}}
                     {{-- URL : /mon-compte/address/delete/{idAdresse} --}}
-                    <a href="{{ url('/mon-compte/address/delete/'.$adresse->idadresse) }}" 
+                    <a href="{{ url('/mon-compte/adresses/delete/'.$adresse->idadresse) }}" 
                        class="action-btn delete"
                        onclick="return confirm('Supprimer cette adresse ?')">
                         🗑 Supprimer

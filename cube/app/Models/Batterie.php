@@ -10,6 +10,6 @@ class Batterie extends Model
     use HasFactory;
 
     protected $table = "batterie";
-    protected $primaryKey = "idbatterie";
+    protected $primaryKey = "idtaillebatterie";
     public $timestap = false;
 }

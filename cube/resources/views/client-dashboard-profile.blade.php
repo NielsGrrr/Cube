@@ -1,99 +1,86 @@
 @extends('layouts.dashboard')
 
 @section('dashboard-content')
-<h2>Mes informations personnelles</h2>
-<form method="post" action="{{ url("/client/".$client->idclient."/update") }}">
-        @csrf
-        <section class="radio-group">
-        @error('civilite')
-            <p>{{ $message }}</p>
-        @enderror
-        @foreach($civilites as $civ)
-        <label for="{{ $civ->nomcivilite }}">
-        <input type="radio" 
-               name="civilite" 
-               id="{{ $civ->nomcivilite }}" 
-               value="{{ $civ->idcivilite }}" 
-               {{ (old('civilite', $client->idcivilite) == $civ->idcivilite) ? 'checked' : '' }}>
+@php
+    $client = Auth::user();
+@endphp
+
+<div class="dashboard-container">
+    <main class="dashboard-content-area">
         
-       <span>{{ $civ->nomcivilite }}</span>
-        </label>
-    @endforeach
-    </section>
-    <br>
-    <section class="form-row">
-       <section class="form-col">
-              <label for="prenom">Prénom *</label>
+        <h2>Mes informations personnelles</h2>
 
-              @error('prenom')
-              <p>{{ $message }}</p>
-              @enderror
+        {{-- Message de succès --}}
+        @if(session('success'))
+            <div style="background: #d4edda; color: #155724; padding: 1rem; margin-bottom: 1rem; border: 1px solid #c3e6cb;">
+                {{ session('success') }}
+            </div>
+        @endif
 
-              <input type="text" name="prenom" 
-                     value="{{ old('prenom', $client->prenomclient) }}" required/>
-       </section>
-       <section class="form-col">
-              
-              <label for="nom">Nom *</label>
-              
-              @error('nom')
-              <p>{{ $message }}</p>
-              @enderror
+        <form method="POST" action="{{ url('/mon-compte/update') }}" class="cube-form">
+            @csrf
 
-              <input type="text" name="nom" 
-                     value="{{ old('nom', $client->nomclient) }}" required>
-       </section>
-    </section>
-    <section class="form-row">
-        <section class="form-col">
-        <label for="email">E-mail *</label>
+            {{-- 1. CIVILITÉ --}}
+            <section class="radio-group">
+                <label>Civilité</label>
+                <div class="radio-options">
+                    @foreach($civilites as $civ)
+                        <label>
+                            <input type="radio" 
+                                   name="civilite" 
+                                   value="{{ $civ->idcivilite }}" 
+                                   {{ old('civilite', $client->idcivilite) == $civ->idcivilite ? 'checked' : '' }}>
+                            <span>{{ $civ->nomcivilite }}</span>
+                        </label>
+                    @endforeach
+                </div>
+                @error('civilite') <p class="text-danger">{{ $message }}</p> @enderror
+            </section>
+            
+            {{-- 2. PRÉNOM & NOM --}}
+            <section class="form-row">
+                <div class="form-col">
+                    <label for="prenom">Prénom *</label>
+                    <input type="text" name="prenom" value="{{ old('prenom', $client->prenomclient) }}" required/>
+                    @error('prenom') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
 
-        @error('email')
-            <p>{{ $message }}</p>
-        @enderror
-        
-        <input type="email" name="email" 
-               value="{{ old('email', $client->email) }}" required/>
-    </section>
-    <section class="form-col">
-        
-        <label for="password">Nouveau mot de passe (laisser vide si inchangé)</label>
+                <div class="form-col">
+                    <label for="nom">Nom *</label>
+                    <input type="text" name="nom" value="{{ old('nom', $client->nomclient) }}" required>
+                    @error('nom') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
+            </section>
 
-        @error('motdepasse')
-            <p>{{ $message }}</p>
-        @enderror
-        
-        <input type="password" name="motdepasse"/>
-    </section>
-    </section>
-    <section class="form-col" id="datenaissance">
-        
-        <label for="datenaissance">Date de naissance</label>
+            {{-- 3. EMAIL & DATE --}}
+            <section class="form-row">
+                <div class="form-col">
+                    <label for="email">E-mail *</label>
+                    <input type="email" name="email" value="{{ old('email', $client->email) }}" class="highlight-input" required/>
+                    @error('email') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
 
-        @error('datenaissance')
-            <p>{{ $message }}</p>
-        @enderror
-        
-        <input type="date" name="datenaissance" 
-               value="{{ old('datenaissance', $client->datenaissance) }}">
-    </section>
-    <section class="checkbox-group">
-    @error('newsletter')
-        <p class="text-danger">{{ $message }}</p>
-    @enderror
+                <div class="form-col">
+                    <label for="datenaissance">Date de naissance</label>
+                    <input type="date" name="datenaissance" value="{{ old('datenaissance', $client->datenaissance) }}">
+                    @error('datenaissance') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
+            </section>
+            
+            {{-- 5. NEWSLETTER --}}
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="newsletter" {{ old('newsletter', $client->newsletter) ? 'checked' : '' }}>
+                    <span>Recevoir la newsletter CUBE.</span>
+                </label>
+            </div>
+            
+            {{-- 6. BOUTON --}}
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">
+                Mettre à jour mon profil
+            </button>
 
-    {{-- L'input est DANS le label pour profiter du flexbox --}}
-    <label for="newsletter">
-        <input type="checkbox" 
-               name="newsletter" 
-               id="newsletter"
-               {{ (old('newsletter', $client->newsletter)) ? 'checked' : '' }}>
-        
-        <span>Recevoir la newsletter</span>
-       </label>
-    </section>
-    <button type="submit">Mettre à jour mon profil</button>
-
-    {{ $errors }}
-</form>
+        </form>
+    </main>
+</div>
 @endsection

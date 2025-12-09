@@ -22,7 +22,7 @@ class VeloDetailController extends Controller
 {
   public function view($id)
   {
-    return view('velo-view', ['infos' => $this->getInfos($id), 'caracteristiques' => $this->getCaracteristiques($id)]);
+    return view('velo-view', ['infos' => $this->getInfos($id), 'caracteristiques' => $this->getCaracteristiques($id), 'photos' => $this->getPhotos($id)]);
   }
 
   private function getCaracteristiques($id){
@@ -43,11 +43,19 @@ class VeloDetailController extends Controller
       'cadre',
       'cadres',
       'magasins',
-      'batteries'
+      'batteries',
+      'accessoires'
     ])->findOrFail($id);
 
     //dd($infos);
 
     return $infos;
+  }
+
+  private function getPhotos($id) {
+    $photos = Velo::with('article.photos')
+        ->findOrFail($id);
+    
+    return $photos;
   }
 }

@@ -1,8 +1,4 @@
 
-.container {
-    margin: 40px auto;
-    padding: 0 20px;
-}
 
 h1 {
     font-size: 40px;
@@ -148,3 +144,12 @@ h1 {
     color: white;
     border-color: #333;
 }
+
+#divPanier{
+    display: grid;
+    grid-template-columns: 70% 25%;
+    justify-content: space-between;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+

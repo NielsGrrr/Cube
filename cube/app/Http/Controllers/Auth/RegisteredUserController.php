@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 use Carbon\Carbon;
+use Illuminate\Validation\Rules\Password;
 
 class RegisteredUserController extends Controller
 {
@@ -32,14 +33,12 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        // 1. VALIDATION
-        // Laravel renvoie automatiquement vers le formulaire avec les erreurs si ça échoue.
+        // Validation
         $request->validate([
             'prenom' => [
                 'required',
                 'string',
                 'max:50',
-                // Regex autorisant : Lettres (min/maj), accents, espaces, tirets et apostrophes
                 'regex:/^[a-zA-ZàâäéèêëîïôöùûüÿçÀÂÄÉÈÊËÎÏÔÖÙÛÜŸÇ\s\-\']+$/'
             ],
             'nom' => [
@@ -48,24 +47,40 @@ class RegisteredUserController extends Controller
                 'max:50',
                 'regex:/^[a-zA-ZàâäéèêëîïôöùûüÿçÀÂÄÉÈÊËÎÏÔÖÙÛÜŸÇ\s\-\']+$/'
             ],
-            // Vérifie que l'email n'existe pas déjà dans la table 'clients'
             'email' => 'required|email|unique:client,email',
-            // Mot de passe obligatoire à la création
-            'motdepasse' => 'required|string|min:8',
+            'motdepasse' => [
+                'required',
+                'string',
+                'confirmed',
+                Password::min(12)
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols()
+            ],
             'civilite' => 'required|integer',
-            'datenaissance' => 'nullable|before:today-18 years',
+            'datenaissance' => 'nullable|before:today-18 years|after:today-100 years',
         ], [
             // Messages personnalisés
             'prenom.regex' => 'Le prénom doit contenir des lettres et des caractères spéciaux autorisés.',
-            'nom.regex' => 'Le nom doit contenir des lettres et des caractères spéciaux autorisés.',
             'prenom.required' => 'Le prénom est obligatoire.',
+
+            'nom.regex' => 'Le nom doit contenir des lettres et des caractères spéciaux autorisés.',
             'nom.required' => 'Le nom est obligatoire.',
+
             'email.unique' => 'Un compte existe déjà avec cet email.',
             'email.required' => 'L\'email est obligatoire.',
             'email.email' => 'L\'email doit être une adresse email valide.',
+
             'motdepasse.required' => 'Le mot de passe est obligatoire.',
-            'motdepasse.min' => 'Le mot de passe doit contenir au moins 8 caractères.',
+            'motdepasse.min' => 'Le mot de passe doit contenir au moins 12 caractères.',
+            'password.mixedCase' => 'Le mot de passe doit contenir au moins une minuscule et une majuscule.',
+            'password.numbers' => 'Le mot de passe doit contenir au moins un chiffre.',
+            'password.symbols' => 'Le mot de passe doit contenir au moins un caractère spécial.',
+            'motdepasse.confirmed' => 'Les mots de passe doivent correspondre.',
+
             'datenaissance.before' => 'Vous devez avoir au moins 18 ans.',
+            'datenaissance.after' => 'Age non valide.',
+
             'civilite.required' => 'La civilité est obligatoire.',
 
         ]);
@@ -87,6 +102,6 @@ class RegisteredUserController extends Controller
 
         Auth::login($c);
 
-        return redirect('client/' . $c->idclient);
+        return redirect('mon-compte');
     }
 }

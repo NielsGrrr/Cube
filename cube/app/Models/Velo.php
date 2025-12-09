@@ -20,6 +20,16 @@ class Velo extends Model
         );
     }
 
+
+public function usage() 
+{
+    return $this->belongsTo(
+        Usage::class, 
+        'idusage', 
+        'idusage'  
+    );
+}
+
     public function tailles() {
         return $this->belongsToMany(
             Taille::class,          // 1. Avec qui on se lie ?
@@ -88,25 +98,31 @@ class Velo extends Model
             Batterie::class,
             'peutavoir4',
             'idarticle',
-            'idbatterie'
+            'idtaillebatterie'
         );
     }
 
     public function categorie() {
-    return $this->belongsTo(
-        Categorie::class,
-        'idcategorie',
-        'idcategorie'
-    );
-}
-
+        return $this->belongsTo(
+            Categorie::class,
+            'idcategorie',
+            'idcategorie'
+        );
+    }
 
     public function modele() {
-    return $this->belongsTo(
-        Modele::class,
-        'idmodele'
-    );
-}
+        return $this->belongsTo(
+            Modele::class,
+            'idmodele'
+        );
+    }
 
-
+    public function accessoires() {
+        return $this->belongsToMany(
+            Accessoire::class,
+            'estenlienavec',
+            'vel_idarticle',
+            'idarticle'
+        );
+    }
 }

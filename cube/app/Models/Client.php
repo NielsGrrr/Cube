@@ -39,4 +39,8 @@ class Client extends Authenticatable
     {
         return $this->belongsTo(Civilite::class, 'idcivilite');
     }
+    public function commandes()
+    {
+        return $this->hasMany(Commande::class, 'idclient', 'idclient');
+    }
 }

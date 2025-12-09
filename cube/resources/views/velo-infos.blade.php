@@ -32,7 +32,7 @@
         <div id="sizeButtons">
             @foreach($infos->tailles->unique('idtaille') as $taille)
                 <label class="sizeOption">
-                    <input type="radio" name="idTaille" value="{{$taille->idtaille}}" form="formAddPanier" required>
+                    <input type="radio" name="idTaille" value="{{$taille->idtaille}}" form="formAddPanier" required {{$loop->count == 1 ? 'checked' : ''}}>
                     <p>{{$taille->libelletaille}}</p>
                 </label>
             @endforeach
@@ -68,7 +68,7 @@
 
     {{-- AJOUTER AU PANIER ET VOIR DISPOS MAGASIN --}}
     <div class="actionButtons">
-        @if($infos->disponibiliteenligne)
+        @if($infos->disponibiliteenligne and $infos->qtestock > 0)
             <form id="formAddPanier" action="{{ route('panier.addVelo') }}" method="POST">
                 @csrf
                 <input type="hidden" name="idarticle" value="{{ $infos->idarticle}}">
@@ -92,14 +92,11 @@
             <div id="cadreButtonsContainer">
                 @if($infos->cadres->isNotEmpty())
                     @foreach($infos->cadres->unique('idmateriau') as $cadre)
-                        <button type="radio" class="cadreButton">
-                            {{$cadre->formecadre}}
-                        </button>
+                        <label class="cadreOption">
+                            <input type="radio" name="idMateriau" value="{{$cadre->idmateriau}}" form="formAddPanier" required {{$loop->count == 1 ? 'checked' : ''}}>
+                            <div class="cadreVisuel">{{$cadre->formecadre}}</div>
+                        </label>
                     @endforeach
-                @else
-                    <button type="radio" class="cadreButton">
-                        {{$infos->cadre->formecadre}}
-                    </button>
                 @endif
             </div>
         </div>
@@ -124,10 +121,44 @@
         @if($infos->batteries->isNotEmpty())
             <div class="row" id="batterieRow">
                 <span>BATTERIE</span>
-                @foreach($infos->batteries as $batterie)
-                    {{$batterie->taillebatterie}} Wh
-                @endforeach
+                <div class="batterieButtons">
+                    @foreach($infos->batteries as $batterie)
+                        <label class="batterieOption">
+                            <input type="radio" name="idBatterie" value="{{$batterie->idbatterie}}" form="formAddPanier" required {{$loop->count == 1 ? 'checked' : ''}}>
+                            <p>{{$batterie->taillebatterie}} Wh</p>
+                        </label>
+                    @endforeach
+                </div>
             </div>
         @endif
     </div>
+
+    {{-- ACCESSOIRES CORRESPONDANTS --}}
+    @if($infos->accessoires->isNotEmpty())
+        <hr>
+
+        <div class="accessoireSection">
+            <h3>COMPLÉTER VOTRE ÉQUIPEMENT</h3>
+
+            <div class="accessoiresGrid">
+                @foreach($infos->accessoires as $accessoire)
+                    <div class="accessoireCard">
+                        <div class="accessoireImage">
+                            @if($accessoire->article && $accessoire->article->photos->isNotEmpty())
+                                @php $premierePhoto = $accessoire->article->photos->first(); @endphp
+                                <img src="{{ asset('img/' . trim($premierePhoto->lienphoto)) }}" alt="{{ $accessoire->nomarticle }}">
+                            @else
+                                <img src="{{ asset('img/default-placeholder.jpg') }}" alt="{{ $accessoire->nomarticle }}">
+                            @endif
+                        </div>
+                        <div class="accessoireInfos">
+                            <a href="#" class="accessoireName">{{$accessoire->nomarticle}}</a>
+                            <span class="accessoirePrice">+ {{ number_format($accessoire->prix, 2, ',', ' ') }} €</span>
+                            <a href="{{ route('accessoire.view', ['id' => $accessoire->idarticle]) }}" class="accessoireButton">VOIR LE PRODUIT</a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    @endif
 </div>

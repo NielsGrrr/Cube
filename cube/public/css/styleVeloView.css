@@ -30,3 +30,239 @@
     top: 20px;
     height: fit-content;
 }
+
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.carousel-images {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9; /* Ajuste selon tes besoins */
+}
+
+.carousel-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide.active {
+    display: block;
+    animation: fadeIn 0.5s;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Boutons de navigation */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    font-size: 24px;
+    padding: 15px 20px;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.3s;
+}
+
+.carousel-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-btn.prev {
+    left: 10px;
+}
+
+.carousel-btn.next {
+    right: 10px;
+}
+
+/* Points indicateurs */
+.carousel-dots {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #bbb;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active,
+.dot:hover {
+    background-color: #717171;
+}
+
+/* Styles pour les sections accordéon */
+.titreficheTechnique {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1.2rem 1.5rem;
+    margin: 0;
+    background-color: #f8f8f8;
+    border: 1px solid #e0e0e0;
+    border-bottom: none;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.titreficheTechnique:hover {
+    background-color: #f0f0f0;
+}
+
+.titreficheTechnique::after {
+    content: '+';
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.8rem;
+    font-weight: 300;
+    transition: transform 0.3s ease;
+    color: #333;
+}
+
+.titreficheTechnique.active::after {
+    content: '−';
+    transform: translateY(-50%) rotate(0deg);
+}
+
+/* Conteneurs de contenu */
+.caracteristiques,
+#desc,
+#resume {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-top: none;
+}
+
+.caracteristiques.show,
+#desc.show,
+#resume.show {
+    max-height: 3000px;
+    padding: 1.5rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Styles spécifiques pour la fiche technique */
+.type-section {
+    margin-bottom: 2rem;
+}
+
+.type-section:last-child {
+    margin-bottom: 0;
+}
+
+.type-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #000;
+}
+
+.caracteristiques-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.caracteristiques-table tr {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.caracteristiques-table tr:last-child {
+    border-bottom: none;
+}
+
+.caracteristique-nom {
+    padding: 0.8rem 0;
+    font-weight: 500;
+    color: #666;
+    width: 40%;
+    vertical-align: top;
+}
+
+.caracteristique-valeur {
+    padding: 0.8rem 0;
+    color: #333;
+    font-weight: 400;
+}
+
+/* Styles pour description et résumé */
+#desc,
+#resume {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #444;
+}
+
+#desc.show,
+#resume.show {
+    padding: 1.5rem;
+}
+
+/* Espacement entre les sections */
+#ficheTechniqueAccessoire > *:not(:last-child) {
+    margin-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .titreficheTechnique {
+        font-size: 1rem;
+        padding: 1rem;
+    }
+    
+    .titreficheTechnique::after {
+        right: 1rem;
+        font-size: 1.5rem;
+    }
+    
+    .caracteristique-nom,
+    .caracteristique-valeur {
+        display: block;
+        width: 100%;
+        padding: 0.5rem 0;
+    }
+    
+    .caracteristique-nom {
+        font-weight: 600;
+        padding-bottom: 0.3rem;
+    }
+    
+    .caracteristique-valeur {
+        padding-top: 0;
+        padding-bottom: 0.8rem;
+    }
+}

@@ -92,14 +92,34 @@
 
     <div id="sort-menu" class="dropdown-menu">
     
-    <a href="{{ route('velo.index', ['tri' => 'default']) }}" class="dropdown-item">PERTINENCE</a>
-    <a href="{{ route('velo.index', ['tri' => 'nom_asc']) }}" class="dropdown-item">NOM, A À Z</a>
-    <a href="{{ route('velo.index', ['tri' => 'nom_desc']) }}" class="dropdown-item">NOM, Z À A</a>
-    <a href="{{ route('velo.index', ['tri' => 'prix_asc']) }}" class="dropdown-item active">PRIX, CROISSANT</a>
-    <a href="{{ route('velo.index', ['tri' => 'prix_desc']) }}" class="dropdown-item">PRIX, DÉCROISSANT</a>
-    <a href="{{ route('velo.index', ['tri' => 'ref_asc']) }}" class="dropdown-item">RÉFÉRENCE, A TO Z</a>
-    <a href="{{ route('velo.index', ['tri' => 'ref_desc']) }}" class="dropdown-item">RÉFÉRENCE, Z TO A</a>
+    <a href="{{ request()->fullUrlWithQuery(['tri' => 'default']) }}" class="dropdown-item">
+        PERTINENCE
+    </a>
     
+    <a href="{{ request()->fullUrlWithQuery(['tri' => 'nom_asc']) }}" class="dropdown-item">
+        NOM, A À Z
+    </a>
+    
+    <a href="{{ request()->fullUrlWithQuery(['tri' => 'nom_desc']) }}" class="dropdown-item">
+        NOM, Z À A
+    </a>
+    
+    <a href="{{ request()->fullUrlWithQuery(['tri' => 'prix_asc']) }}" class="dropdown-item {{ request('tri') == 'prix_asc' ? 'active' : '' }}">
+        PRIX, CROISSANT
+    </a>
+    
+    <a href="{{ request()->fullUrlWithQuery(['tri' => 'prix_desc']) }}" class="dropdown-item {{ request('tri') == 'prix_desc' ? 'active' : '' }}">
+        PRIX, DÉCROISSANT
+    </a>
+    
+    <a href="{{ request()->fullUrlWithQuery(['tri' => 'ref_asc']) }}" class="dropdown-item">
+        RÉFÉRENCE, A TO Z
+    </a>
+    
+    <a href="{{ request()->fullUrlWithQuery(['tri' => 'ref_desc']) }}" class="dropdown-item">
+        RÉFÉRENCE, Z TO A
+    </a>
+
 </div>
     </div>
 </div>

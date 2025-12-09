@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use App\Models\Client;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -30,8 +31,12 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         $id = \Illuminate\Support\Facades\Auth::id();
+        $client = Client::findOrFail($id);
+        $client->update([
+            'datederniereactivite' => now(),
+        ]);
 
-        return redirect()->intended('/client/' . $id);
+        return redirect()->intended('/mon-compte');
     }
 
     /**

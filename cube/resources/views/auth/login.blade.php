@@ -1,29 +1,30 @@
 @extends('layouts.app')
 
 @section('content')
-{{-- Conteneur centré verticalement et horizontalement --}}
-<div class="guest-layout" style="min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+{{-- La classe .guest-layout va gérer le centrage --}}
+<div class="guest-layout">
     
-    <main class="dashboard-content-area" style="width: 100%; max-width: 500px; padding: 3rem; border: 1px solid #eee; background: white;">
+    {{-- La classe .auth-card gère la boîte blanche --}}
+    <main class="auth-card">
         
-        <h1 style="text-align: center; margin-bottom: 2rem; font-size: 1.8rem;">CONNEXION</h1>
+        <h1 class="auth-title">CONNEXION</h1>
 
         <form method="POST" action="{{ route('login') }}" class="cube-form">
             @csrf
 
-            {{-- Affichage des erreurs (ex: mot de passe incorrect) --}}
+            {{-- Erreurs --}}
             @if ($errors->any())
-                <div style="background: #fff5f5; border-left: 4px solid var(--cube-red); padding: 1rem; margin-bottom: 1.5rem;">
-                    <ul style="list-style: none; padding: 0; margin: 0;">
+                <div class="alert-error">
+                    <ul>
                         @foreach ($errors->all() as $error)
-                            <li class="text-danger" style="margin: 0;">{{ $error }}</li>
+                            <li class="text-danger">{{ $error }}</li>
                         @endforeach
                     </ul>
                 </div>
             @endif
 
             {{-- 1. E-MAIL --}}
-            <div class="form-row" style="grid-template-columns: 1fr; margin-bottom: 1rem;">
+            <div class="form-row single-col">
                 <div class="form-col">
                     <label for="email">E-mail</label>
                     <input type="email" 
@@ -35,40 +36,38 @@
             </div>
 
             {{-- 2. MOT DE PASSE --}}
-            <div class="form-col" style="margin-bottom: 1.5rem;">
+            <div class="form-col mb-2">
                 <label for="password">Mot de passe</label>
                 <input type="password" 
                        name="password" 
                        required>
             </div>
 
-            {{-- 3. OPTIONS (Checkbox & Lien Oublié) --}}
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-                
-                {{-- Checkbox "Se souvenir de moi" --}}
-                <div class="checkbox-group" style="margin-top: 0; padding-top: 0; border: none;">
-                    <label style="margin-bottom: 0;">
+            {{-- 3. OPTIONS --}}
+            <div class="auth-options">
+                <div class="checkbox-group clean">
+                    <label>
                         <input type="checkbox" name="remember">
-                        <span style="font-size: 0.85rem;">Se souvenir de moi</span>
+                        <span>Se souvenir de moi</span>
                     </label>
                 </div>
 
                 @if (Route::has('password.request'))
-                    <a href="{{ route('password.request') }}" style="font-size: 0.85rem; text-decoration: underline; color: #888;">
+                    <a href="{{ route('password.request') }}" class="link-forgot">
                         Mot de passe oublié ?
                     </a>
                 @endif
             </div>
 
             {{-- 4. BOUTON --}}
-            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0;">
+            <button type="submit" class="btn-primary btn-full">
                 ACCÉDER À MON COMPTE
             </button>
 
-            {{-- 5. LIEN INSCRIPTION --}}
-            <div style="text-align: center; margin-top: 2rem; border-top: 1px solid #eee; padding-top: 1.5rem;">
-                <p style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #666;">Pas encore client ?</p>
-                <a href="{{ route('register') }}" style="color: var(--cube-black); font-weight: 800; text-transform: uppercase; font-style: italic;">
+            {{-- 5. FOOTER --}}
+            <div class="auth-footer">
+                <p>Pas encore client ?</p>
+                <a href="{{ route('register') }}" class="link-register">
                     Créer un compte maintenant
                 </a>
             </div>

@@ -19,8 +19,12 @@ label {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
     margin-bottom: 1rem;
-    /* Espace réduit entre les lignes */
     align-items: start;
+}
+
+/* Force une seule colonne (utile pour login) */
+.form-row.single-col {
+    grid-template-columns: 1fr;
 }
 
 /* Colonne verticale (Label + Input + Erreur) */
@@ -39,7 +43,6 @@ input[type="date"],
 textarea {
     width: 100%;
     padding: 6px 0;
-    /* Padding fin (Compact) */
     margin-bottom: 2px;
     border: none;
     border-bottom: 1px solid #ddd;
@@ -51,7 +54,6 @@ textarea {
     outline: none;
     height: auto;
     box-shadow: none !important;
-    /* Enlève le halo bleu */
 }
 
 input:focus {
@@ -74,15 +76,14 @@ input:focus {
 }
 
 /* --- 3. BOUTONS (Rouge CUBE) --- */
+.btn-primary,
 input[type="submit"],
-button[type="submit"],
-.btn-primary {
+button[type="submit"] {
     background-color: var(--cube-red);
     color: white;
     padding: 1rem 2.5rem;
     border: none;
     border-radius: 0px;
-    /* Carré */
     font-size: 1rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -91,6 +92,7 @@ button[type="submit"],
     display: inline-block;
     width: auto;
     margin-top: 1rem;
+    text-align: center;
 }
 
 button[type="submit"]:hover,
@@ -98,7 +100,13 @@ button[type="submit"]:hover,
     background-color: #b0040e;
 }
 
-/* --- 4. RADIOS (Titre en haut, Options à gauche) --- */
+/* Bouton pleine largeur */
+.btn-full {
+    width: 100%;
+    margin-top: 0;
+}
+
+/* --- 4. RADIOS (Civilité) --- */
 .radio-group {
     display: flex;
     flex-direction: column;
@@ -106,13 +114,11 @@ button[type="submit"]:hover,
     margin-bottom: 1.5rem;
 }
 
-/* Le titre "CIVILITÉ" */
 .radio-group>label {
     text-transform: uppercase;
     margin-bottom: 0.5rem;
 }
 
-/* Le conteneur des boutons côte à côte */
 .radio-options {
     display: flex;
     gap: 3rem;
@@ -140,11 +146,18 @@ button[type="submit"]:hover,
     background: transparent;
 }
 
-/* --- 5. CHECKBOXES (Carrées) --- */
+/* --- 5. CHECKBOXES --- */
 .checkbox-group {
     margin-top: 1.5rem;
     padding-top: 1rem;
     border-top: 1px solid #eee;
+}
+
+/* Variante clean sans bordure (pour le login) */
+.checkbox-group.clean {
+    margin-top: 0;
+    padding-top: 0;
+    border: none;
 }
 
 .checkbox-group label {
@@ -157,6 +170,12 @@ button[type="submit"]:hover,
     margin-bottom: 0.8rem;
     line-height: 1.4;
     font-weight: normal;
+}
+
+/* Ajustement pour la variante clean */
+.checkbox-group.clean label {
+    margin-bottom: 0;
+    gap: 10px;
 }
 
 .checkbox-group input[type="checkbox"] {
@@ -178,7 +197,119 @@ button[type="submit"]:hover,
     color: var(--cube-black);
 }
 
-/* --- 6. RESPONSIVE --- */
+/* --- 6. PAGE LOGIN / REGISTER (Layout Spécifique) --- */
+
+/* Le conteneur principal qui centre tout */
+.guest-layout {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0;
+    background-color: var(--cube-gray-bg);
+    width: 100%;
+}
+
+/* La carte blanche du formulaire */
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 3rem;
+    border: 1px solid #e5e5e5;
+    background: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* Le titre (CONNEXION) */
+.auth-title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-size: 1.8rem;
+    color: var(--cube-black);
+    font-weight: 900;
+    font-style: italic;
+}
+
+/* Ligne d'options (Se souvenir / MDP oublié) */
+.auth-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.link-forgot {
+    font-size: 0.85rem;
+    text-decoration: underline;
+    color: #888;
+    transition: color 0.2s;
+}
+
+.link-forgot:hover {
+    color: var(--cube-black);
+}
+
+/* Footer (Lien inscription) */
+.auth-footer {
+    text-align: center;
+    margin-top: 2rem;
+    border-top: 1px solid #eee;
+    padding-top: 1.5rem;
+}
+
+.auth-footer p {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.link-register {
+    font-weight: 800;
+    text-transform: uppercase;
+    font-style: italic;
+    color: var(--cube-black);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.link-register:hover {
+    color: var(--cube-red);
+    border-bottom-color: var(--cube-red);
+}
+
+/* --- 7. ALERTES & ERREURS --- */
+.text-danger {
+    color: var(--cube-red);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 5px;
+    display: block;
+}
+
+.alert-error {
+    background: #fff5f5;
+    border-left: 4px solid var(--cube-red);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.alert-error ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* --- 8. UTILITAIRES DE MARGE --- */
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+.mb-1-5 {
+    margin-bottom: 1.5rem;
+}
+
+/* --- 9. RESPONSIVE --- */
 @media (max-width: 768px) {
     .form-row {
         grid-template-columns: 1fr;

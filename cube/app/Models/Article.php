@@ -13,13 +13,25 @@ class Article extends Model
     protected $primaryKey = "idarticle";
     public $timestamps = false;
 
-    public function velo(){
+    public function velo() {
         return $this->belongsTo(Velo::class, 'reference', 'reference');
     }
 
-    public function estCaracterisePar(){
+
+    public function accessoire() {
+        return $this->belongsTo(Velo::class, 'reference', 'reference');
+    }
+
+    public function estCaracterisePar() {
         return $this->hasMany(
             Estcaracterisepar::class,
+            'idarticle'
+        );
+    }
+
+    public function photos() {
+        return $this->hasMany(
+            Photo::class,
             'idarticle'
         );
     }

@@ -29,11 +29,7 @@
 </p>
 <h2 id="titrePartieResume" class="titreficheTechnique">EN RESUME</h2>
 <p id="resume">
-    @foreach($caracteristiques->article->estcaracterisepar->groupBy('caracteristique.typecaracteristique.nomtypecaracteristique') as $typeNom => $items)
-            @foreach($items as $item)
-                @if ($item->caracteristique->nomcaracteristique == "En résumé")
-                    {{ $item->valeurcaracterisque }}
-                @endif
-            @endforeach
-    @endforeach
+
+    {{$velo->resume}}
+
 </p>

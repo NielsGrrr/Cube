@@ -3,71 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.11.0/tarteaucitron.min.js"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>
-        .tabVelos {
-            border: 2px solid black;
-        }
-
-        .tabVelos tr {
-            border: 2px solid black;
-            height: 30px;
-        }
-
-        .tabVelos td {
-            width: 150px;
-        }
-
-        .menu {
-            display: flex;
-            list-style: none;
-            height: 100px;
-        }
-
-        .menu a {
-            display: block;
-            padding: 10px 20px;
-            text-decoration: none;
-            color: black;
-            white-space: nowrap;
-        }
-
-        .menu ul {
-            display: none;
-            position: absolute;
-            background: white;
-            border: 1px solid white;
-            list-style: none;
-            width: 150px;
-        }
-
-
-        .menu li:hover>ul {
-            display: block;
-            top: 100px;
-        }
-
-        header {
-            border-bottom: 1px solid white;
-            display: flex;
-            padding: 0px;
-            height: 115px;
-        }
-
-        .menu li {
-            position: relative;
-        }
-
-        .menu ul {
-            padding: 0;
-            margin: 0;
-        }
-
-        .menu ul li:hover>ul {
-            top: 0;
-            left: 150px;
-        }
-    </style>
     <title>CUBE SAE</title>
 </head>
 
@@ -92,22 +29,21 @@
 
             {{-- Icône Recherche (Loupe) --}}
             <a href="#" class="icon-btn">
-                <span style="font-size: 1.2rem;">🔍</span>
+                <span>🔍</span>
             </a>
 
 
             {{-- Si pas connecté : Lien vers Login --}}
             <a href="{{ route('login') }}" class="icon-btn" title="Se connecter">
-                <span style="font-size: 1.4rem;">👤</span>
+                <span>👤</span>
             </a>
 
             {{-- Icône Panier (Caddie) --}}
             <a href="/panier" class="icon-btn">
-                <span style="font-size: 1.4rem;">🛒</span>
-                <span class="cart-count">0</span>
+                <span>🛒</span>
+                <span class="cart-count">{{  $nombreArticles }}</span>
             </a>
         </div>
-        @yield('categorie-menu')
     </header>
     <main>
         @yield('content')

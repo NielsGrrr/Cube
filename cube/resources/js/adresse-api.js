@@ -1,11 +1,9 @@
-// Fichier : public/js/adresse-api.js
+document.addEventListener('DOMContentLoaded', function () {
 
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // 1. On vérifie que les éléments existent sur la page
+    // On vérifie que les éléments existent sur la page
     const searchInput = document.getElementById('search');
     const suggestionsList = document.getElementById('suggestions');
-    
+
     // Si la barre de recherche n'est pas là, on arrête le script (évite les erreurs sur d'autres pages)
     if (!searchInput) return;
 
@@ -14,8 +12,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const cpInput = document.getElementById('codepostal');
     const paysInput = document.getElementById('pays');
 
-    // 2. Écouteur d'événement
-    searchInput.addEventListener('input', async function() {
+    // On ajoute un écouteur d'événement sur la barre de recherche
+    searchInput.addEventListener('input', async function () {
         const query = this.value;
 
         if (query.length < 3) {
@@ -24,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         const url = `https://api-adresse.data.gouv.fr/search/?q=${query}&limit=5`;
-        
+
         try {
             const response = await fetch(url);
             const data = await response.json();
@@ -33,17 +31,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (data.features.length > 0) {
                 suggestionsList.style.display = 'block';
-                
+
                 data.features.forEach(feature => {
                     const li = document.createElement('li');
                     li.innerText = feature.properties.label;
 
                     li.addEventListener('click', () => {
                         // Remplissage des champs
-                        if(rueInput) rueInput.value = feature.properties.name;
-                        if(villeInput) villeInput.value = feature.properties.city;
-                        if(cpInput) cpInput.value = feature.properties.postcode;
-                        if(paysInput) paysInput.value = "France";
+                        if (rueInput) rueInput.value = feature.properties.name;
+                        if (villeInput) villeInput.value = feature.properties.city;
+                        if (cpInput) cpInput.value = feature.properties.postcode;
+                        if (paysInput) paysInput.value = "France";
 
                         searchInput.value = feature.properties.label;
                         suggestionsList.style.display = 'none';

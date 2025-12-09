@@ -34,17 +34,6 @@ body {
     margin: 0;
 }
 
-/* Force les angles carrés partout (écrase Tailwind) */
-input,
-button,
-a,
-div,
-span,
-.rounded-md,
-.rounded {
-    border-radius: 0px !important;
-}
-
 /* Titres */
 h1,
 h2,
@@ -61,7 +50,7 @@ h3 {
 a {
     /* On garde la couleur par défaut de l'élément parent, 
        sinon tous les liens deviennent gris foncé par force */
-    color: inherit; 
+    color: inherit;
     text-decoration: none;
     transition: color 0.2s;
 }
@@ -181,4 +170,178 @@ header {
     justify-content: center;
     align-items: center;
     font-style: normal;
+}
+
+.tabVelos {
+    border: 2px solid black;
+}
+
+.tabVelos tr {
+    border: 2px solid black;
+    height: 30px;
+}
+
+.tabVelos td {
+    width: 150px;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    height: 100px;
+}
+
+.menu a {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: black;
+    white-space: nowrap;
+}
+
+.menu ul {
+    display: none;
+    position: absolute;
+    background: white;
+    border: 1px solid white;
+    list-style: none;
+    width: 150px;
+}
+
+
+.menu li:hover>ul {
+    display: block;
+    top: 100px;
+}
+
+
+
+.menu li {
+    position: relative;
+}
+
+.menu ul {
+    padding: 0;
+    margin: 0;
+}
+
+.menu ul li:hover>ul {
+    top: 0;
+    left: 150px;
+}
+
+/* --- CUSTOM TARTEAUCITRON (Style CUBE) --- */
+
+/* 1. Le Panneau Principal (La fenêtre modale) */
+#tarteaucitronRoot #tarteaucitron {
+    background-color: #ffffff !important; /* Fond blanc propre */
+    color: var(--cube-dark) !important;
+    border-radius: 0px !important; /* Carré */
+    border: none !important;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.3) !important; /* Grosse ombre moderne */
+    max-width: 700px !important; /* Un peu plus large */
+    font-family: 'DIN Next', 'Roboto', sans-serif !important;
+}
+
+/* L'en-tête du panneau (Où il y a le titre) */
+#tarteaucitronRoot #tarteaucitron #tarteaucitronHeader {
+    background-color: var(--cube-black) !important; /* Noir CUBE */
+    color: white !important;
+    padding: 20px !important;
+    border-bottom: 4px solid var(--cube-red) !important; /* Touche rouge */
+}
+
+/* Le Titre "Cookies management panel" */
+#tarteaucitronRoot #tarteaucitron .tarteaucitronTitle {
+    font-size: 1.5rem !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    font-style: italic !important; /* Style CUBE */
+    margin: 0 !important;
+    color: white !important;
+}
+
+/* Le texte explicatif */
+#tarteaucitronRoot #tarteaucitron #tarteaucitronInfo {
+    color: #666 !important;
+    font-size: 0.9rem !important;
+    padding: 20px !important;
+    line-height: 1.5 !important;
+    border: none !important;
+}
+
+/* 2. Les Boutons (Allow / Deny) */
+#tarteaucitronRoot button,
+#tarteaucitronRoot .tarteaucitronCTAButton {
+    border-radius: 0px !important; /* Carré */
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    padding: 10px 20px !important;
+    font-size: 0.85rem !important;
+    transition: all 0.2s !important;
+    border: none !important;
+}
+
+/* Bouton "Tout Accepter" (Mise en avant) */
+#tarteaucitronRoot #tarteaucitronPersonalization {
+    background-color: var(--cube-red) !important;
+    color: white !important;
+}
+#tarteaucitronRoot #tarteaucitronPersonalization:hover {
+    background-color: #b0040e !important;
+}
+
+/* Bouton "Tout Refuser" */
+#tarteaucitronRoot #tarteaucitronPrivacyUrl {
+    background-color: #eee !important;
+    color: #333 !important;
+}
+
+/* 3. La liste des services (Mandatory cookies, etc.) */
+#tarteaucitronRoot #tarteaucitronServices {
+    background: white !important;
+}
+
+#tarteaucitronRoot .tarteaucitronLine {
+    border-color: #eee !important;
+    padding: 15px !important;
+}
+
+#tarteaucitronRoot .tarteaucitronName {
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    color: var(--cube-black) !important;
+}
+
+/* Les boutons Allow/Deny individuels */
+#tarteaucitronRoot .tarteaucitronAllow {
+    background-color: var(--cube-red) !important;
+    color: white !important;
+}
+#tarteaucitronRoot .tarteaucitronDeny {
+    background-color: #333 !important;
+    color: white !important;
+}
+
+/* 4. Le petit bouton rond en bas à droite (Cadenas/Cookie) */
+#tarteaucitronIcon {
+    background-color: var(--cube-black) !important;
+    border: 2px solid white !important;
+    border-radius: 50% !important; /* On garde le rond ici, c'est standard */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+}
+
+/* Le Bandeau du bas (Alert Big) */
+#tarteaucitronRoot #tarteaucitronAlertBig {
+    background-color: var(--cube-black) !important;
+    color: white !important;
+    border-top: 4px solid var(--cube-red) !important;
+    font-family: 'DIN Next', 'Roboto', sans-serif !important;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1) !important;
+}
+
+#tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert,
+#tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert b {
+    color: white !important;
+    font-size: 0.95rem !important;
 }

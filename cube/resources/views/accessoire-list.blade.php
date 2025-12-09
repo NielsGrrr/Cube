@@ -4,17 +4,26 @@
 @section('categorie-menu')
 
     @include('categorie-list')
-
+    
 @endsection
 
 
 @section('content')
+<div style="display: flex; gap: 30px; align-items: flex-start;">
+
+
+    @include('accessoire-dispo')
+    <div style="display: flex; flex-direction: column; gap: 20px; flex: 1;">
+
+
 
 <table class="tabAccessoires">
     @foreach ($accessoires as $accessoire)    
         <tr>
             <td>
-                {{$accessoire->reference}}
+                <a href="/detailAccessoire/{{ $accessoire->idarticle}}">
+                    {{$accessoire->reference}}
+                </a>
             </td>
             <td>
                 {{$accessoire->nomarticle}}
@@ -26,5 +35,9 @@
     @endforeach
     
 </table>
+</div>
+    @include('filtre-accessoires')
+
+</div>
 
 @endsection

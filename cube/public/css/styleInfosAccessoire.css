@@ -1,0 +1,94 @@
+/* NOM ARTICLE */
+.accessoireHeader h1 {
+    font-size: 36px;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin: 0 0 5px 0;
+}
+
+/* SPECS */
+.specsRow {
+    display: inline-flex;
+    width: fit-content;
+    
+    background-color: #f7f6f6;
+    padding: 0px 10px;
+
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+
+}
+
+.separateur {
+    font-weight: 300;
+    margin: 0 12px;
+    font-size: 14px;
+    position: relative;
+}
+
+/* PRIX */
+.priceSection {
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.price {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    color: black;
+    display: block;
+    margin: 0;
+}
+
+/* AJOUTER AU PANIER */
+.actionButtons {
+    margin-top: 25px;
+    margin-bottom: 25px;
+    display:flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.actionButtons .panierAndDispoButton {
+    display: block;
+    width: 100%;
+    padding: 18px 0px;
+    border: 1px solid black;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+
+    transform: skewX(-20deg);
+
+    font-weight: 800;
+    font-size: 14px;
+    font-style: italic;
+    transition: all 0.3s ease;
+}
+
+.panierAndDispoButton:hover {
+    text-decoration: underline;
+}
+
+#blackButton {
+    background-color: black;
+    color: white;
+}
+
+#whiteButton {
+    background-color: white;
+}
+
+#whiteButton:hover {
+    text-decoration: underline;
+}

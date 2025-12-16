@@ -27,36 +27,30 @@
 
             <nav>
                 <ul>
-                    {{-- TABLEAU DE BORD --}}
-                    {{-- La classe {{ Request::is(...) ? 'active' : '' }} permet de colorer le lien en rouge si on est sur la page --}}
                     <li>
                         <a href="{{ url("/mon-compte") }}" class="{{ Request::is('*mon-compte') ? 'active' : '' }}">
                             Mon Tableau de bord
                         </a>
                     </li>
 
-                    {{-- PROFIL --}}
                     <li>
                         <a href="{{ url("/mon-compte/profil") }}" class="{{ Request::is('*profil*') ? 'active' : '' }}">
                             Mon Profil
                         </a>
                     </li>
 
-                    {{-- COMMANDES --}}
                     <li>
-                        <a href="#" class="{{ Request::is('*commandes*') ? 'active' : '' }}">
+                        <a href="/mon-compte/commandes" class="{{ Request::is('*commandes*') ? 'active' : '' }}">
                             Mes Commandes
                         </a>
                     </li>
 
-                    {{-- ADRESSES (Votre logique conservée) --}}
                     <li>
                         <a href="{{ url("/mon-compte/adresses") }}" class="{{ Request::is('*adresses*') ? 'active' : '' }}">
                             Mes Adresses
                         </a>
                     </li>
 
-                    {{-- VÉLOS --}}
                     <li>
                         <a href="#" class="{{ Request::is('*velos*') ? 'active' : '' }}">
                             Mes Vélos
@@ -66,9 +60,31 @@
             </nav>
         </aside>
 
-        {{-- 2. LE CONTENU VARIABLE (Droite) --}}
         <main class="dashboard-content-area">
-            {{-- C'est ici que s'affichera le formulaire de profil, la liste d'adresses, etc. --}}
+            @if (Request::is('*mon-compte'))
+            @else
+                <div class="dashboard-breadcrumb">
+                    <a href="{{ url('/mon-compte') }}">Accueil</a>
+                    @if (Request::is('*profil*'))
+                        a<span> > Mon Profil</span>
+                    @endif
+                    @if (Request::is('*commandes*'))
+                        <span> > Mes Commandes</span>
+                    @endif
+                    @if (Request::is('*adresses*'))
+                        <span> > Mes Adresses</span>
+                        @if (Request::is('*adresses/ajouter'))
+                            <span> > Ajouter une adresse</span>
+                        @endif
+                    @endif
+                    @if (Request::is('*velos*'))
+                        <span> > Mes Vélos</span>
+                        @if (Request::is('*velos/ajouter'))
+                            <span> > Ajouter un vélo</span>
+                        @endif
+                    @endif
+                </div>
+            @endif
             @yield('dashboard-content')
         </main>
     </section>

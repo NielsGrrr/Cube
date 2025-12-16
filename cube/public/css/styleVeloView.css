@@ -11,6 +11,7 @@
 
 #photoAndFicheColumn {
     flex: 6;
+    min-width: 600px;
 }
 
 #ficheTechniqueVelos {
@@ -42,7 +43,7 @@
 .carousel-images {
     position: relative;
     width: 100%;
-    aspect-ratio: 16/9; /* Ajuste selon tes besoins */
+    aspect-ratio: 16/9;
 }
 
 .carousel-slide {
@@ -61,13 +62,15 @@
     height: 100%;
     object-fit: contain;
 }
+.carousel-slide img:hover{
+    cursor: zoom-in;
+}
 
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
 }
 
-/* Boutons de navigation */
 .carousel-btn {
     position: absolute;
     top: 50%;
@@ -94,7 +97,6 @@
     right: 10px;
 }
 
-/* Points indicateurs */
 .carousel-dots {
     text-align: center;
     padding: 15px 0;
@@ -116,7 +118,6 @@
     background-color: #717171;
 }
 
-/* Styles pour les sections accordéon */
 .titreficheTechnique {
     font-size: 1.2rem;
     font-weight: 700;
@@ -154,7 +155,6 @@
     transform: translateY(-50%) rotate(0deg);
 }
 
-/* Conteneurs de contenu */
 .caracteristiques,
 #desc,
 #resume {
@@ -174,7 +174,6 @@
     border-top: 1px solid #e0e0e0;
 }
 
-/* Styles spécifiques pour la fiche technique */
 .type-section {
     margin-bottom: 2rem;
 }
@@ -219,7 +218,6 @@
     font-weight: 400;
 }
 
-/* Styles pour description et résumé */
 #desc,
 #resume {
     font-size: 0.95rem;
@@ -232,12 +230,10 @@
     padding: 1.5rem;
 }
 
-/* Espacement entre les sections */
 #ficheTechniqueAccessoire > *:not(:last-child) {
     margin-bottom: 1rem;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
     .titreficheTechnique {
         font-size: 1rem;
@@ -265,4 +261,422 @@
         padding-top: 0;
         padding-bottom: 0.8rem;
     }
+}
+
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    animation: fadeIn 0.3s;
+}
+
+.image-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    animation: zoomIn 0.3s;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+    z-index: 10000;
+}
+
+.close-modal:hover {
+    color: #bbb;
+}
+
+.modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    font-size: 30px;
+    padding: 20px 25px;
+    cursor: pointer;
+    z-index: 10000;
+    transition: background-color 0.3s;
+}
+
+.modal-nav:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.modal-nav.prev {
+    left: 20px;
+}
+
+.modal-nav.next {
+    right: 20px;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    animation: zoomIn 0.3s;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+    user-select: none;
+}
+
+.modal-content.zoomed {
+    cursor: grab;
+}
+
+.modal-content.zoomed:active {
+    cursor: grabbing;
+}
+
+#veloSimilaireContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+    background: white;
+}
+
+.veloSimilaireSection {
+    width: 100%;
+    margin-top: 40px;;
+    padding-top: 40px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Bouton 360° sur le carrousel */
+.btn-360 {
+    position: absolute;
+    bottom: 60px;
+    right: 15px;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.btn-360:hover {
+    background: rgba(0, 0, 0, 0.9);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-360 svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Positionne le bouton sur le carrousel */
+.carousel {
+    position: relative;
+}
+
+/* Modal 360° */
+.modal-360 {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    animation: fadeIn 0.3s;
+}
+
+.modal-360.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-360-content {
+    width: 90%;
+    max-width: 1200px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    animation: zoomIn 0.3s;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-360-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: #f8f8f8;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-360-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.close-360 {
+    background: none;
+    border: none;
+    font-size: 36px;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+    line-height: 1;
+}
+
+.close-360:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.viewer-360-container {
+    position: relative;
+    width: 100%;
+    background: #fff;
+}
+
+.viewer-360 {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    cursor: grab;
+    user-select: none;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.viewer-360:active {
+    cursor: grabbing;
+}
+
+.viewer-360 img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.viewer-360-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #666;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10;
+}
+
+.viewer-360.active .viewer-360-overlay {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.viewer-360-icon {
+    font-size: 56px;
+    margin-bottom: 10px;
+    animation: slideHint 2s ease-in-out infinite;
+    font-weight: bold;
+}
+
+@keyframes slideHint {
+    0%, 100% { transform: translateX(-15px); }
+    50% { transform: translateX(15px); }
+}
+
+.viewer-360-overlay p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+.viewer-360-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 5;
+}
+
+.viewer-360-loading.hidden {
+    display: none;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 15px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #333;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.viewer-360-loading p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .btn-360 {
+        bottom: 50px;
+        right: 10px;
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    .btn-360 svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .modal-360-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .modal-360-header {
+        padding: 15px 20px;
+    }
+    
+    .modal-360-header h3 {
+        font-size: 1.1rem;
+    }
+}
+
+/* GEOMETRIE */
+
+.geometrieContainer {
+    width: 100%;
+    margin-top: 40px;
+    margin-bottom: 60px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.tableResponsive {
+    overflow-x: auto;
+    border: 1px solid #eee;
+}
+
+
+.tableGeo {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.tableGeo thead tr {
+    background-color: #f9f9f9;
+    border-bottom: 2px solid #ddd;
+}
+
+.tableGeo th {
+    padding: 15px 10px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    font-style: italic;
+    color: #333;
+    text-transform: uppercase;
+}
+
+.tableGeo .geoLabelCol {
+    width: 35%; 
+    border-right: 1px solid #eee;
+    background-color: #fff; 
+}
+
+.tableGeo td.geoLabel {
+    text-align: left;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #111;
+    background-color: #fff;
+    padding-left: 20px;
+    border-right: 2px solid #eee;
+}
+
+.tableGeo td {
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    border-bottom: 1px solid #eee;
+    border-right: 1px solid #f5f5f5;
+}
+
+.tableGeo tbody tr:hover {
+    background-color: #fafafa;
+}
+.tableGeo tbody tr:hover td.geoLabel {
+    background-color: #fafafa;
 }

@@ -7,6 +7,7 @@ use App\Models\Categorie;
 use App\Models\Millesime;
 use App\Models\Couleur;
 use App\Models\Usage;
+use App\Models\Motcle;
 
 use App\Models\Modele;
 
@@ -17,9 +18,9 @@ use Illuminate\Support\Facades\DB;
 
 class VeloController extends Controller
 {
+    //Afficher la liste des vélos 
     public function index(Request $request){
-        $query = Velo::query();
-        
+        $velo = Velo::query();
         if ($request->has('categorie')) {
                 $categorieId = $request->get('categorie');
                 $sousCategories = Categorie::where('cat_idcategorie', $categorieId)
@@ -28,33 +29,33 @@ class VeloController extends Controller
                 
                 $categoriesIds = array_merge([$categorieId], $sousCategories);
                 
-                $query->whereIn('idcategorie', $categoriesIds);
+                $velo->whereIn('idcategorie', $categoriesIds);
             }
         
             $sort = $request->get('tri', 'default');
 
             switch ($sort) {
             case 'nom_asc':
-                $query->orderBy('nomarticle', 'asc');
+                $velo->orderBy('nomarticle', 'asc');
                 break;
             case 'nom_desc':
-                $query->orderBy('nomarticle', 'desc');
+                $velo->orderBy('nomarticle', 'desc');
                 break;
             case 'prix_asc':
-                $query->orderBy('prix', 'asc');
+                $velo->orderBy('prix', 'asc');
                 break;
             case 'prix_desc':
-                $query->orderBy('prix', 'desc');
+                $velo->orderBy('prix', 'desc');
                 break;
             case 'ref_asc':
-                $query->orderBy('reference', 'asc');
+                $velo->orderBy('reference', 'asc');
                 break;
             default:
-                $query->orderBy('idarticle', 'desc'); 
+                $velo->orderBy('idarticle', 'desc'); 
                 break;
             }
 
-            $velos = $query->with(['categorie', 'millesime', 'couleur', 'modele', 'usage'])->get();
+            $velos = $velo->with(['categorie', 'millesime', 'couleur', 'modele', 'usage'])->get();
             
         $disponibiliteenligne = Velo::select('disponibiliteenligne', DB::raw('COUNT(*) as nombre_disponibiliteenligne'))
             ->groupBy('disponibiliteenligne')
@@ -71,8 +72,8 @@ class VeloController extends Controller
             $join->on('velo.idcategorie', '=', 'categorie.idcategorie')
                  ->orOn('velo.idcategorie', '=', 'sous_categorie.idcategorie');
         })
-        ->where(function($query) {
-            $query->where('categorie.cat_idcategorie', '=', 2)
+        ->where(function($velo) {
+            $velo->where('categorie.cat_idcategorie', '=', 2)
                   ->orWhere('categorie.idcategorie', '=', 2);
         })
         ->groupBy('categorie.cat_idcategorie','categorie.idcategorie', 'categorie.nomcategorie')
@@ -126,28 +127,26 @@ class VeloController extends Controller
     }
 
    public function showByCategory($id, Request $request) {
-        $sousCategories = Categorie::where('cat_idcategorie', $id)
-            ->pluck('idcategorie')
-            ->toArray();
+        $sousCategories = Categorie::where('cat_idcategorie', $id)->pluck('idcategorie')->toArray();
         $categoriesIds = array_merge([$id], $sousCategories);
 
-        $query = Velo::query();
-        $query->whereIn('idcategorie', $categoriesIds);
+        $velo = Velo::query();
+        $velo->whereIn('idcategorie', $categoriesIds);
 
         $sort = $request->get('tri', 'default');
         
         switch ($sort) {
             case 'nom_asc':
-                $query->orderBy('nomarticle', 'asc');
+                $velo->orderBy('nomarticle', 'asc');
                 break;
             case 'nom_desc':
-                $query->orderBy('nomarticle', 'desc');
+                $velo->orderBy('nomarticle', 'desc');
                 break;
             case 'prix_asc':
-                $query->orderBy('prix', 'asc');
+                $velo->orderBy('prix', 'asc');
                 break;
             default:
-                $query->orderBy('idarticle', 'desc'); 
+                $velo->orderBy('idarticle', 'desc'); 
                 break;
         }
         
@@ -193,7 +192,7 @@ class VeloController extends Controller
             ->groupBy('velo.pourcentpromotion')
             ->get();
 
-        $velos = $query->with(['categorie', 'millesime', 'couleur', 'modele', 'usage'])->get(); 
+        $velos = $velo->with(['categorie', 'millesime', 'couleur', 'modele', 'usage'])->get(); 
 
         return view("velo-list", [
             'velos' => $velos,
@@ -221,5 +220,33 @@ class VeloController extends Controller
             ->get();
             
         return view("velo-prix", ['prix' => $prix]);
+    }
+
+    public function create(Request $request){
+        $velo = new Velo();
+        
+    }
+
+    public function search(Request $request)
+    {
+        $velo = $request->input('q');
+
+        if (!$velo) {
+            return redirect()->back();
+        }
+
+        $resultats = Velo::where(function($q) use ($velo) {
+            $q->where('nomarticle', 'ILIKE', "%{$velo}%") 
+            ->orWhere('description', 'ILIKE', "%{$velo}%");
+        })
+        ->orWhereHas('motcles', function($q) use ($velo) {
+            $q->where('nommotcle', 'ILIKE', "%{$velo}%");
+        })
+        ->get();
+
+        return view('search-results', [
+            'articles' => $resultats,
+            'searchQuery' => $velo
+        ]);
     }
 }

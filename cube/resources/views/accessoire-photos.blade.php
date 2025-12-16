@@ -18,6 +18,14 @@
             @endforeach
         </div>
     </div>
+
+    <!-- Modal de zoom -->
+    <div id="imageModal" class="image-modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="zoomedImage">
+        <button class="modal-nav prev" onclick="zoomPrevImage()">❮</button>
+        <button class="modal-nav next" onclick="zoomNextImage()">❯</button>
+    </div>
 @else
     <p>Aucune photo disponible pour cet accessoire.</p>
 @endif

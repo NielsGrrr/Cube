@@ -42,7 +42,7 @@
 .carousel-images {
     position: relative;
     width: 100%;
-    aspect-ratio: 16/9; /* Ajuste selon tes besoins */
+    aspect-ratio: 16/9;
 }
 
 .carousel-slide {
@@ -67,7 +67,6 @@
     to { opacity: 1; }
 }
 
-/* Boutons de navigation */
 .carousel-btn {
     position: absolute;
     top: 50%;
@@ -94,7 +93,6 @@
     right: 10px;
 }
 
-/* Points indicateurs */
 .carousel-dots {
     text-align: center;
     padding: 15px 0;
@@ -116,7 +114,6 @@
     background-color: #717171;
 }
 
-/* Styles pour les sections accordéon */
 .titreficheTechnique {
     font-size: 1.2rem;
     font-weight: 700;
@@ -154,7 +151,6 @@
     transform: translateY(-50%) rotate(0deg);
 }
 
-/* Conteneurs de contenu */
 .caracteristiques,
 #desc,
 #resume {
@@ -174,7 +170,6 @@
     border-top: 1px solid #e0e0e0;
 }
 
-/* Styles spécifiques pour la fiche technique */
 .type-section {
     margin-bottom: 2rem;
 }
@@ -219,7 +214,6 @@
     font-weight: 400;
 }
 
-/* Styles pour description et résumé */
 #desc,
 #resume {
     font-size: 0.95rem;
@@ -232,12 +226,10 @@
     padding: 1.5rem;
 }
 
-/* Espacement entre les sections */
 #ficheTechniqueAccessoire > *:not(:last-child) {
     margin-bottom: 1rem;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
     .titreficheTechnique {
         font-size: 1rem;
@@ -265,4 +257,113 @@
         padding-top: 0;
         padding-bottom: 0.8rem;
     }
+}
+
+/* Curseur zoom sur les images du carrousel */
+.carousel-slide img:hover {
+    cursor: zoom-in;
+}
+
+/* Modal de zoom */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    animation: fadeIn 0.3s;
+}
+
+.image-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    animation: zoomIn 0.3s;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+    user-select: none;
+}
+
+.modal-content.zoomed {
+    cursor: grab;
+}
+
+.modal-content.zoomed:active {
+    cursor: grabbing;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+    z-index: 10000;
+}
+
+.close-modal:hover {
+    color: #bbb;
+}
+
+.modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    font-size: 30px;
+    padding: 20px 25px;
+    cursor: pointer;
+    z-index: 10000;
+    transition: background-color 0.3s;
+}
+
+.modal-nav:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.modal-nav.prev {
+    left: 20px;
+}
+
+.modal-nav.next {
+    right: 20px;
+}
+
+#accessoireSimilaireContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+    background: white;
+}
+
+.accessoireSimilaireSection {
+    width: 100%;
+    margin-top: 40px;;
+    padding-top: 40px;
+    border-top: 1px solid #e0e0e0;
 }

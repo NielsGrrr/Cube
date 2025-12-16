@@ -1,10 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
-{{-- La classe .guest-layout va gérer le centrage --}}
 <div class="guest-layout">
     
-    {{-- La classe .auth-card gère la boîte blanche --}}
     <main class="auth-card">
         
         <h1 class="auth-title">CONNEXION</h1>
@@ -12,7 +10,6 @@
         <form method="POST" action="{{ route('login') }}" class="cube-form">
             @csrf
 
-            {{-- Erreurs --}}
             @if ($errors->any())
                 <div class="alert-error">
                     <ul>
@@ -23,7 +20,6 @@
                 </div>
             @endif
 
-            {{-- 1. E-MAIL --}}
             <div class="form-row single-col">
                 <div class="form-col">
                     <label for="email">E-mail</label>
@@ -35,7 +31,6 @@
                 </div>
             </div>
 
-            {{-- 2. MOT DE PASSE --}}
             <div class="form-col mb-2">
                 <label for="password">Mot de passe</label>
                 <input type="password" 
@@ -43,7 +38,6 @@
                        required>
             </div>
 
-            {{-- 3. OPTIONS --}}
             <div class="auth-options">
                 <div class="checkbox-group clean">
                     <label>
@@ -59,12 +53,9 @@
                 @endif
             </div>
 
-            {{-- 4. BOUTON --}}
             <button type="submit" class="btn-primary btn-full">
                 ACCÉDER À MON COMPTE
             </button>
-
-            {{-- 5. FOOTER --}}
             <div class="auth-footer">
                 <p>Pas encore client ?</p>
                 <a href="{{ route('register') }}" class="link-register">

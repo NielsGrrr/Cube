@@ -1,5 +1,6 @@
 
 @extends('layouts.app')
+<link rel="stylesheet" type="text/css" href="{{asset('css/styleVeloView.css')}}" />
 
 @section('categorie-menu')
 
@@ -29,7 +30,7 @@
                 {{$accessoire->nomarticle}}
             </td>
             <td>
-                {{$accessoire->prix}}
+                {{$accessoire->prix.'€'}}
             </td>
         </tr>
     @endforeach

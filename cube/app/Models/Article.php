@@ -17,6 +17,16 @@ class Article extends Model
         return $this->belongsTo(Velo::class, 'reference', 'reference');
     }
 
+    public function motcles()
+    {
+        return $this->belongsToMany(
+            MotCle::class,
+            'faitreferencea', 
+            'idarticle',      
+            'idmotcle'       
+        );
+    }
+
 
     public function accessoire() {
         return $this->belongsTo(Velo::class, 'reference', 'reference');

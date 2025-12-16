@@ -75,12 +75,13 @@ input:focus {
     display: block;
 }
 
-/* --- 3. BOUTONS (Rouge CUBE) --- */
+/* --- 3. BOUTONS --- */
+
+/* Style de base commun aux boutons */
 .btn-primary,
+.btn-black,
 input[type="submit"],
 button[type="submit"] {
-    background-color: var(--cube-red);
-    color: white;
     padding: 1rem 2.5rem;
     border: none;
     border-radius: 0px;
@@ -89,15 +90,50 @@ button[type="submit"] {
     text-transform: uppercase;
     cursor: pointer;
     transition: background-color 0.2s;
-    display: inline-block;
-    width: auto;
-    margin-top: 1rem;
+    display: inline-flex;
+    /* Important pour l'alignement */
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    /* Pour les liens <a> */
     text-align: center;
 }
 
-button[type="submit"]:hover,
-.btn-primary:hover {
+/* BOUTON ROUGE (Action principale) */
+.btn-primary,
+input[type="submit"],
+button[type="submit"] {
+    background-color: var(--cube-red);
+    color: white;
+}
+
+.btn-primary:hover,
+input[type="submit"]:hover,
+button[type="submit"]:hover {
     background-color: #b0040e;
+}
+
+/* BOUTON NOIR (Action secondaire / Reset) */
+.btn-black {
+    background-color: var(--cube-black);
+    color: white;
+}
+
+.btn-black:hover {
+    background-color: #333;
+    /* Un peu plus clair au survol */
+}
+
+/* CONTENEUR D'ACTIONS (Pour l'alignement) */
+.form-actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    /* Écarte les boutons (un à gauche, un à droite) */
+    align-items: center;
+    flex-wrap: wrap;
+    /* Permet de passer à la ligne sur mobile */
+    gap: 1rem;
 }
 
 /* Bouton pleine largeur */

@@ -1,11 +1,12 @@
 /* resources/css/app.css */
 
-/* 1. IMPORTS : TOUJOURS EN PREMIER ! */
-/* Assurez-vous que dashboard.css et forms.css existent bien dans le même dossier */
+/* 1. IMPORTS */
 @import './dashboard.css';
 @import './forms.css';
+@import './liste.css';
+@import './admin.css';
 
-/* 2. TAILWIND : APRÈS LES IMPORTS */
+/* 2. TAILWIND */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,16 +14,12 @@
 /* 3. VARIABLES CUBE */
 :root {
     --cube-red: #e30613;
-    /* Rouge */
     --cube-black: #0d0d0d;
-    /* Noir */
     --cube-dark: #2f3132;
-    /* Gris */
     --cube-gray-bg: #f0f0f0;
-    /* Fond */
+    --cube-blue: #009fe3;
     --input-bg: #ffffff;
     --border-color: #e5e5e5;
-    --radius: 0px;
 }
 
 /* 4. RESET GLOBAL & TYPO */
@@ -34,7 +31,6 @@ body {
     margin: 0;
 }
 
-/* Titres */
 h1,
 h2,
 h3 {
@@ -46,103 +42,208 @@ h3 {
     color: var(--cube-black);
 }
 
-/* Liens */
 a {
-    /* On garde la couleur par défaut de l'élément parent, 
-       sinon tous les liens deviennent gris foncé par force */
     color: inherit;
     text-decoration: none;
     transition: color 0.2s;
 }
 
-/* Utilitaires */
 .text-danger {
     color: var(--cube-red);
     font-size: 0.8rem;
     font-weight: 700;
-    margin-top: 5px;
-    display: block;
 }
 
-/* --- HEADER CUBE OFFICIEL --- */
+/* --- 5. HEADER (CORRIGÉ) --- */
 header {
     background-color: #ffffff;
     height: 80px;
-    /* Hauteur fixe comme le vrai site */
     padding: 0 3rem;
-    /* Espacement sur les côtés */
     display: flex;
     align-items: center;
-    /* Centre verticalement */
     justify-content: space-between;
-    /* Écarte : Logo | Menu | Actions */
     border-bottom: 1px solid #e5e5e5;
     position: sticky;
     top: 0;
     z-index: 100;
-    /* Reste au dessus du contenu */
 }
 
-/* 1. LE LOGO (Gauche) */
 .header-logo h1 {
     font-size: 2rem;
     font-weight: 900;
-    /* Très gras */
     font-style: italic;
-    /* Italique "Vitesse" */
     color: var(--cube-black);
     margin: 0;
     letter-spacing: -1px;
     line-height: 1;
 }
 
-/* 2. LE MENU CENTRAL (Vélos, Équipements...) */
-.header-nav ul {
+/* --- NAVIGATION & MEGA MENU CUBE --- */
+
+/* 1. La Barre de Navigation */
+.header-nav {
+    height: 100%;
+    /* Prend toute la hauteur du header */
+    display: flex;
+    align-items: center;
+}
+
+.header-nav>ul {
     display: flex;
     gap: 2rem;
-    /* Espace entre les liens */
+    /* Espacement entre VÉLOS, ÉQUIPEMENTS... */
     list-style: none;
     margin: 0;
     padding: 0;
+    height: 100%;
 }
 
-.header-nav a {
+.header-nav>ul>li {
+    height: 100%;
+    display: flex;
+    /* Pour centrer verticalement le lien */
+    align-items: center;
+    position: static;
+    /* IMPORTANT : Permet au menu de prendre toute la largeur de l'écran */
+}
+
+/* Liens Principaux (VÉLOS, ETC.) */
+.header-nav>ul>li>a {
     font-size: 0.95rem;
     font-weight: 800;
-    /* Gras */
+    /* Extra gras */
     text-transform: uppercase;
     color: var(--cube-black);
     text-decoration: none;
-    transition: color 0.2s;
     font-style: italic;
-    /* Le style CUBE est souvent italique */
+    /* Style CUBE */
+    padding: 0 5px;
+    position: relative;
+    height: 100%;
+    /* Prend toute la hauteur pour le hover */
+    display: flex;
+    align-items: center;
 }
 
-.header-nav a:hover {
+/* Soulignement Rouge (Barre qui apparait au survol) */
+.header-nav>ul>li>a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    /* Tout en bas du header */
+    left: 0;
+    width: 0;
+    height: 4px;
+    background-color: var(--cube-red);
+    transition: width 0.3s ease;
+}
+
+.header-nav>ul>li:hover>a::after {
+    width: 100%;
+}
+
+/* 2. LE MEGA MENU (Le panneau qui s'ouvre) */
+.header-nav>ul>li>ul {
+    display: none;
+    /* Caché par défaut */
+    position: absolute;
+    top: 80px;
+    /* Hauteur du header */
+    left: 0;
+    width: 100%;
+    /* Prend toute la largeur de l'écran */
+    background: white;
+    border-top: 1px solid #eee;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 40px 10%;
+    /* Espacement interne */
+    z-index: 999;
+    flex-direction: row;
+    /* Colonnes côte à côte */
+    justify-content: flex-start;
+    gap: 50px;
+    /* Espace entre les colonnes */
+    align-items: flex-start;
+}
+
+/* Affichage au survol */
+.header-nav>ul>li:hover>ul {
+    display: flex;
+}
+
+/* 3. Les Colonnes du Mega Menu */
+/* On suppose que votre HTML a des <li> qui servent de colonnes */
+.header-nav>ul>li>ul>li {
+    list-style: none;
+    flex: 1;
+    /* Chaque colonne prend de la place */
+    max-width: 250px;
+}
+
+/* Titres des colonnes (ex: VTT, SPORT...) */
+.header-nav>ul>li>ul>li>span,
+/* Si vous utilisez span pour le titre */
+.header-nav>ul>li>ul>li>a:first-child {
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--cube-black);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--cube-red);
+    /* Petit trait rouge sous le titre */
+    padding-bottom: 5px;
+    width: fit-content;
+}
+
+/* Liens dans les colonnes */
+.header-nav>ul>li>ul>li ul li a {
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 5px 0;
+    display: block;
+    transition: color 0.2s;
+    border: none;
+    /* Pas de trait */
+}
+
+.header-nav>ul>li>ul>li ul li a:hover {
     color: var(--cube-red);
+    padding-left: 5px;
 }
 
-/* 3. LES ACTIONS À DROITE (Magasin, Recherche, Compte, Panier) */
+/* IMAGE DANS LE MENU (Si vous en avez une) */
+.menu-image {
+    flex: 2;
+    /* Prend plus de place */
+    max-width: 400px;
+    height: auto;
+}
+
+.menu-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
 .header-actions {
     display: flex;
     align-items: center;
     gap: 1.5rem;
 }
 
-/* Lien "Choisir un magasin" */
 .store-locator {
     font-size: 0.85rem;
     font-weight: 700;
     text-decoration: underline;
     text-transform: uppercase;
-    color: var(--cube-black);
     font-style: italic;
 }
 
-/* Les icônes (Compte, Panier) */
 .icon-btn {
     font-size: 1.5rem;
-    /* Taille de l'icône */
     color: var(--cube-black);
     position: relative;
     display: flex;
@@ -153,13 +254,11 @@ header {
     color: var(--cube-red);
 }
 
-/* Bulle du panier (le petit '0' bleu) */
 .cart-count {
     position: absolute;
     top: -5px;
     right: -8px;
-    background-color: #009fe3;
-    /* Bleu CUBE Cyan */
+    background-color: var(--cube-blue);
     color: white;
     font-size: 0.7rem;
     font-weight: bold;
@@ -169,179 +268,150 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-style: normal;
 }
 
-.tabVelos {
-    border: 2px solid black;
+/* --- PAGE GDPR / DONNÉES PERSONNELLES --- */
+
+.gdpr-container {
+    padding: 40px 5%;
+    /* Marge confortable sur les côtés */
+    min-height: calc(100vh - 80px);
+    /* Prend toute la hauteur moins le header */
+    background-color: var(--cube-gray-bg);
+    /* Fond gris clair défini dans app.css */
 }
 
-.tabVelos tr {
-    border: 2px solid black;
-    height: 30px;
+/* 2. Titres (Surcharge des h1/h2 globaux pour cette page) */
+.gdpr-title {
+    /* Le style italic/uppercase/black est déjà hérité de app.css */
+    font-size: 3rem;
+    /* Très gros comme sur la maquette */
+    line-height: 1.1;
+    margin-bottom: 20px;
+    max-width: 900px;
 }
 
-.tabVelos td {
-    width: 150px;
+/* Ajustement pour le h2 un peu plus petit */
+h2.gdpr-title {
+    font-size: 2.5rem;
+    margin-top: 40px;
+    /* Espace entre les sections */
 }
 
-.menu {
-    display: flex;
-    list-style: none;
-    height: 100px;
+/* 3. Textes */
+.gdpr-text {
+    font-size: 1rem;
+    color: #4b5563;
+    /* Gris foncé lisible */
+    line-height: 1.6;
+    max-width: 800px;
+    /* Empêche les lignes trop longues */
+    margin-bottom: 30px;
 }
 
-.menu a {
-    display: block;
-    padding: 10px 20px;
+/* 4. Bouton Export (Style CUBE) */
+.btn-export {
+    background-color: var(--cube-black);
+    color: #ffffff;
+    padding: 15px 30px;
+    font-weight: 800;
+    /* Extra gras */
+    font-size: 0.9rem;
+    text-transform: uppercase;
     text-decoration: none;
-    color: black;
-    white-space: nowrap;
+    display: inline-block;
+    border: 1px solid var(--cube-black);
+    transition: all 0.3s ease;
+    /* Pas de border-radius pour rester carré "CUBE" */
 }
 
-.menu ul {
-    display: none;
-    position: absolute;
-    background: white;
-    border: 1px solid white;
-    list-style: none;
-    width: 150px;
+.btn-export:hover {
+    background-color: var(--cube-red);
+    border-color: var(--cube-red);
+    color: #ffffff;
+    cursor: pointer;
 }
 
-
-.menu li:hover>ul {
-    display: block;
-    top: 100px;
+/* 5. Lien Bleu */
+.link-blue {
+    color: var(--cube-blue);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
 }
 
-
-
-.menu li {
-    position: relative;
+.link-blue:hover {
+    color: var(--cube-black);
+    text-decoration: underline;
 }
 
-.menu ul {
-    padding: 0;
-    margin: 0;
-}
-
-.menu ul li:hover>ul {
-    top: 0;
-    left: 150px;
-}
-
-/* --- CUSTOM TARTEAUCITRON (Style CUBE) --- */
-
-/* 1. Le Panneau Principal (La fenêtre modale) */
+/* --- 8. TARTEAUCITRON --- */
 #tarteaucitronRoot #tarteaucitron {
-    background-color: #ffffff !important; /* Fond blanc propre */
+    background-color: #ffffff !important;
     color: var(--cube-dark) !important;
-    border-radius: 0px !important; /* Carré */
+    border-radius: 0px !important;
     border: none !important;
-    box-shadow: 0 10px 50px rgba(0,0,0,0.3) !important; /* Grosse ombre moderne */
-    max-width: 700px !important; /* Un peu plus large */
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3) !important;
+    max-width: 700px !important;
     font-family: 'DIN Next', 'Roboto', sans-serif !important;
 }
 
-/* L'en-tête du panneau (Où il y a le titre) */
 #tarteaucitronRoot #tarteaucitron #tarteaucitronHeader {
-    background-color: var(--cube-black) !important; /* Noir CUBE */
+    background-color: var(--cube-black) !important;
     color: white !important;
     padding: 20px !important;
-    border-bottom: 4px solid var(--cube-red) !important; /* Touche rouge */
+    border-bottom: 4px solid var(--cube-red) !important;
 }
 
-/* Le Titre "Cookies management panel" */
 #tarteaucitronRoot #tarteaucitron .tarteaucitronTitle {
     font-size: 1.5rem !important;
     font-weight: 900 !important;
     text-transform: uppercase !important;
-    font-style: italic !important; /* Style CUBE */
-    margin: 0 !important;
+    font-style: italic !important;
     color: white !important;
 }
 
-/* Le texte explicatif */
-#tarteaucitronRoot #tarteaucitron #tarteaucitronInfo {
-    color: #666 !important;
-    font-size: 0.9rem !important;
-    padding: 20px !important;
-    line-height: 1.5 !important;
-    border: none !important;
+#tarteaucitronRoot #tarteaucitronInfo {
+    display: none !important;
 }
 
-/* 2. Les Boutons (Allow / Deny) */
-#tarteaucitronRoot button,
-#tarteaucitronRoot .tarteaucitronCTAButton {
-    border-radius: 0px !important; /* Carré */
+#tarteaucitronRoot button {
+    border-radius: 0px !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
     padding: 10px 20px !important;
-    font-size: 0.85rem !important;
-    transition: all 0.2s !important;
     border: none !important;
 }
 
-/* Bouton "Tout Accepter" (Mise en avant) */
 #tarteaucitronRoot #tarteaucitronPersonalization {
     background-color: var(--cube-red) !important;
     color: white !important;
 }
-#tarteaucitronRoot #tarteaucitronPersonalization:hover {
-    background-color: #b0040e !important;
-}
 
-/* Bouton "Tout Refuser" */
 #tarteaucitronRoot #tarteaucitronPrivacyUrl {
     background-color: #eee !important;
     color: #333 !important;
 }
 
-/* 3. La liste des services (Mandatory cookies, etc.) */
-#tarteaucitronRoot #tarteaucitronServices {
-    background: white !important;
-}
-
-#tarteaucitronRoot .tarteaucitronLine {
-    border-color: #eee !important;
-    padding: 15px !important;
-}
-
-#tarteaucitronRoot .tarteaucitronName {
-    font-weight: 700 !important;
-    font-size: 1rem !important;
-    color: var(--cube-black) !important;
-}
-
-/* Les boutons Allow/Deny individuels */
-#tarteaucitronRoot .tarteaucitronAllow {
-    background-color: var(--cube-red) !important;
-    color: white !important;
-}
-#tarteaucitronRoot .tarteaucitronDeny {
-    background-color: #333 !important;
-    color: white !important;
-}
-
-/* 4. Le petit bouton rond en bas à droite (Cadenas/Cookie) */
 #tarteaucitronIcon {
     background-color: var(--cube-black) !important;
     border: 2px solid white !important;
-    border-radius: 50% !important; /* On garde le rond ici, c'est standard */
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+    border-radius: 50% !important;
+    width: 50px !important;
+    height: 50px !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
 }
 
-/* Le Bandeau du bas (Alert Big) */
+#tarteaucitronIcon:hover {
+    background-color: var(--cube-red) !important;
+    transform: scale(1.1);
+}
+
 #tarteaucitronRoot #tarteaucitronAlertBig {
     background-color: var(--cube-black) !important;
     color: white !important;
     border-top: 4px solid var(--cube-red) !important;
     font-family: 'DIN Next', 'Roboto', sans-serif !important;
-    box-shadow: 0 -5px 20px rgba(0,0,0,0.1) !important;
-}
-
-#tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert,
-#tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert b {
-    color: white !important;
-    font-size: 0.95rem !important;
 }

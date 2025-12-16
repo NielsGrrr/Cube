@@ -17,4 +17,13 @@ class Accessoire extends Model
     {
         return $this->hasOne(Article::class, 'reference', 'reference');
     }
+
+    public function accessoiresSimilaires() {
+        return $this->belongsToMany(
+            Accessoire::class,
+            'estsimilairea',
+            'idarticle',
+            'art_idarticle'
+        );
+    }
 }

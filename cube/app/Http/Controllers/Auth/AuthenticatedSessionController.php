@@ -36,6 +36,9 @@ class AuthenticatedSessionController extends Controller
             'datederniereactivite' => now(),
         ]);
 
+        if ($client->role == 'admin') {
+            return redirect()->intended('/admin');
+        }
         return redirect()->intended('/mon-compte');
     }
 

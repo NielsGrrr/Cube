@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Motcle;
 
 class Velo extends Model
 {
@@ -27,6 +28,17 @@ public function usage()
         Usage::class, 
         'idusage', 
         'idusage'  
+    );
+}
+
+
+public function motcles()
+{
+    return $this->belongsToMany(
+        Motcle::class,      
+        'faitreferencea',   
+        'idarticle',        
+        'idmotcle'         
     );
 }
 
@@ -125,4 +137,21 @@ public function usage()
             'idarticle'
         );
     }
+
+    public function velosSimilaires() {
+        return $this->belongsToMany(
+            Velo::class,
+            'estsimilairea',
+            'idarticle',
+            'art_idarticle'
+        );
+    }
+
+    public function correspondA() {
+        return $this->hasMany(
+            CorrespondA::class,
+            'idarticle',
+            'idarticle'
+        );
+    } 
 }

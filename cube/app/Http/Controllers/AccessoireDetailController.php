@@ -12,7 +12,10 @@ class AccessoireDetailController extends Controller
     }
 
     private function getInfos($id) {
-        $accessoire = Accessoire::FindOrFail($id);
+        $accessoire = Accessoire::with([
+          'accessoiresSimilaires',
+          'accessoiresSimilaires.article.photos'    
+        ])->FindOrFail($id);
 
         return $accessoire;
     }

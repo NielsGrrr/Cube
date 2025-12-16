@@ -10,7 +10,6 @@
         
         <h2>Mes informations personnelles</h2>
 
-        {{-- Message de succès --}}
         @if(session('success'))
             <div style="background: #d4edda; color: #155724; padding: 1rem; margin-bottom: 1rem; border: 1px solid #c3e6cb;">
                 {{ session('success') }}
@@ -20,7 +19,6 @@
         <form method="POST" action="{{ url('/mon-compte/update') }}" class="cube-form">
             @csrf
 
-            {{-- 1. CIVILITÉ --}}
             <section class="radio-group">
                 <label>Civilité</label>
                 <div class="radio-options">
@@ -37,7 +35,6 @@
                 @error('civilite') <p class="text-danger">{{ $message }}</p> @enderror
             </section>
             
-            {{-- 2. PRÉNOM & NOM --}}
             <section class="form-row">
                 <div class="form-col">
                     <label for="prenom">Prénom *</label>
@@ -52,7 +49,6 @@
                 </div>
             </section>
 
-            {{-- 3. EMAIL & DATE --}}
             <section class="form-row">
                 <div class="form-col">
                     <label for="email">E-mail *</label>
@@ -67,7 +63,6 @@
                 </div>
             </section>
             
-            {{-- 5. NEWSLETTER --}}
             <div class="checkbox-group">
                 <label>
                     <input type="checkbox" name="newsletter" {{ old('newsletter', $client->newsletter) ? 'checked' : '' }}>
@@ -75,10 +70,13 @@
                 </label>
             </div>
             
-            {{-- 6. BOUTON --}}
-            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">
+            <button type="submit" class="btn-primary">
                 Mettre à jour mon profil
             </button>
+
+            <a href="{{ url('/mon-compte/reinitialiser-mdp') }}" class="btn-black">
+                Réinitialiser mon mot de passe
+            </a>
 
         </form>
     </main>

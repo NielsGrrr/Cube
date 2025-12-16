@@ -57,6 +57,7 @@
                        id="tai-{{ $tai->idtaille }}" 
                        value="{{ $tai->idtaille }}"
                        {{ in_array($tai->idtaille, $TailleCoches) ? 'checked' : '' }}
+                       onchange="this.form.submit()"
                        >
                 <label for="tai-{{ $tai->idtaille }}">
                     {{ $tai->libelletaille }} ({{ $tai->nombre_taille }})
@@ -80,6 +81,7 @@
                        id="mat-{{ $mat->idmatiere }}" 
                        value="{{ $mat->idmatiere }}"
                        {{ in_array($mat->idmatiere, $matieresCochees) ? 'checked' : '' }}
+                       onchange="this.form.submit()"
                        >
                 <label for="mat-{{ $mat->idmatiere }}">
                     {{ $mat->nommatiere }} ({{ $mat->nombre_matiere }})
@@ -109,6 +111,7 @@
                     id="dispo-{{ $loop->index }}" 
                     value="{{ $valeurDispo }}"
                     {{ in_array($valeurDispo, $filtresCoches) ? 'checked' : '' }}     
+                    onchange="this.form.submit()"
                               
                 >
 

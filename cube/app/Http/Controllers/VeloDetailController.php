@@ -44,10 +44,14 @@ class VeloDetailController extends Controller
       'cadres',
       'magasins',
       'batteries',
-      'accessoires'
+      'accessoires',
+      'velosSimilaires',
+      'velosSimilaires.article.photos',
+      'velosSimilaires.millesime'
     ])->findOrFail($id);
 
     //dd($infos);
+    //dd($infos->velosSimilaires);
 
     return $infos;
   }

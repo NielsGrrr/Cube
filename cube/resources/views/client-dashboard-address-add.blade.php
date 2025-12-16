@@ -1,32 +1,26 @@
 @extends('layouts.dashboard')
 
 @section('dashboard-content')
+    <link rel="stylesheet" href="{{ asset('css/address-autocomplete.css') }}">
+
     <h1>AJOUTER UNE ADRESSE</h1>
 
     <div class="cube-form">
         <form method="post" action="{{ url('mon-compte/adresses/save') }}">
             @csrf
 
-            {{-- 1. BARRE DE RECHERCHE AUTOCOMPLETE --}}
-            <div class="search-container" style="position: relative; margin-bottom: 2rem;">
-                <label for="search" style="color: var(--cube-red); font-weight: 800;">Rechercher une adresse (Automatique)</label>
+            <div class="search-container">
+                <label for="search" class="search-label">Rechercher une adresse (Automatique)</label>
                 
                 <input type="text" 
                        id="search" 
                        placeholder="Commencez à taper votre adresse..." 
-                       autocomplete="off"
-                       style="font-weight: bold; border: 2px solid #ddd; padding: 15px;">
+                       autocomplete="off">
 
-                {{-- Liste des suggestions (Cachée par défaut) --}}
-                <ul id="suggestions" style="display: none; position: absolute; width: 100%; z-index: 50; background: white; border: 2px solid var(--cube-black); list-style: none; padding: 0; margin-top: 0; max-height: 200px; overflow-y: auto;">
-                    {{-- Le JS va remplir ça --}}
-                </ul>
+                <ul id="suggestions"></ul>
             </div>
 
-            <hr style="border: 0; border-top: 1px solid #eee; margin: 2rem 0;">
-
-            {{-- 2. CHAMPS DU FORMULAIRE --}}
-            {{-- J'ai ajouté les ID="..." pour que le JS puisse les trouver --}}
+            <hr class="form-separator">
             
             <div class="form-row">
                 <div class="form-col">
@@ -58,11 +52,8 @@
         </form>
     </div>
 
-    {{-- 3. LE SCRIPT JAVASCRIPT (Directement ici pour éviter les bugs de build) --}}
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            
-            // Éléments du DOM
             const searchInput = document.getElementById('search');
             const suggestionsList = document.getElementById('suggestions');
             const rueInput = document.getElementById('rue');
@@ -71,53 +62,35 @@
             const paysInput = document.getElementById('pays');
             let timeout = null;
 
-            // Fonction pour chercher l'adresse (API Gouv)
             searchInput.addEventListener('input', function () {
                 const query = this.value;
 
-                // Si moins de 3 lettres, on cache
                 if (query.length < 3) {
                     suggestionsList.style.display = 'none';
                     return;
                 }
 
-                // Debounce (Anti-spam API)
                 clearTimeout(timeout);
                 timeout = setTimeout(() => {
                     fetch(`https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(query)}&limit=5`)
                         .then(response => response.json())
                         .then(data => {
-                            suggestionsList.innerHTML = ''; // Vide la liste
+                            suggestionsList.innerHTML = '';
 
                             if (data.features.length > 0) {
                                 suggestionsList.style.display = 'block';
                                 
                                 data.features.forEach(feature => {
                                     const li = document.createElement('li');
-                                    li.style.padding = '10px 15px';
-                                    li.style.cursor = 'pointer';
-                                    li.style.borderBottom = '1px solid #eee';
+                                    li.classList.add('suggestion-item');
                                     li.textContent = feature.properties.label;
 
-                                    // Effet survol
-                                    li.addEventListener('mouseenter', () => {
-                                        li.style.backgroundColor = '#e30613';
-                                        li.style.color = 'white';
-                                    });
-                                    li.addEventListener('mouseleave', () => {
-                                        li.style.backgroundColor = 'white';
-                                        li.style.color = 'black';
-                                    });
-
-                                    // Clic sur une adresse
                                     li.addEventListener('click', () => {
-                                        // Remplissage
                                         rueInput.value = feature.properties.name;
                                         villeInput.value = feature.properties.city;
                                         cpInput.value = feature.properties.postcode;
                                         paysInput.value = "France";
                                         
-                                        // Mise à jour visuelle
                                         searchInput.value = feature.properties.label;
                                         suggestionsList.style.display = 'none';
                                     });
@@ -129,10 +102,9 @@
                             }
                         })
                         .catch(err => console.error(err));
-                }, 300); // Délai de 300ms
+                }, 300);
             });
 
-            // Fermer si on clique ailleurs
             document.addEventListener('click', function(e) {
                 if (e.target !== searchInput && e.target !== suggestionsList) {
                     suggestionsList.style.display = 'none';

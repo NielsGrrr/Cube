@@ -13,10 +13,7 @@ class Commande extends Model
     protected $primaryKey = 'idcommande';
     public $timestamps = false;
 
-    public function modelivraison()
-    {
-        return $this->belongsTo(ModelLivraison::class, 'idmodelivraison');
-    }
+    
 
     public function magasin()
     {
@@ -37,5 +34,12 @@ class Commande extends Model
     {
         return $this->belongsTo(AdresseFacturation::class, 'adr_idadresse');
     }
-    
+    public function modeLivraison()
+    {
+        return $this->belongsTo(ModeLivraison::class, 'idmodeLivraison');
+    }
+    public function articles()
+    {
+        return $this->belongsToMany(Article::class, 'estcomposeede', 'idcommande', 'idarticle');
+    }
 }

@@ -1,18 +1,15 @@
 @extends('layouts.app')
 
 @section('content')
-{{-- Utilise la classe .guest-layout pour centrer sur la page (comme le login) --}}
 <div class="guest-layout">
     
-    {{-- Utilise .auth-card pour le cadre blanc et l'ombre --}}
-    <main class="auth-card" style="max-width: 800px;"> {{-- Un peu plus large que le login car 2 colonnes --}}
+    <main class="auth-card" style="max-width: 800px;"> 
         
         <h1 class="auth-title">CRÉATION DE COMPTE</h1>
 
         <form method="POST" action="{{ route('register') }}" class="cube-form">
             @csrf
 
-            {{-- 1. CIVILITÉ --}}
             <div class="radio-group">
                 <label>Civilité</label>
                 <div class="radio-options">
@@ -29,7 +26,6 @@
                 @error('civilite') <p class="text-danger">{{ $message }}</p> @enderror
             </div>
             
-            {{-- 2. PRÉNOM & NOM --}}
             <div class="form-row">
                 <div class="form-col">
                     <label for="prenom">Prénom *</label>
@@ -44,7 +40,6 @@
                 </div>
             </div>
 
-            {{-- 3. EMAIL & DATE --}}
             <div class="form-row">
                 <div class="form-col">
                     <label for="email">E-mail *</label>
@@ -59,7 +54,6 @@
                 </div>
             </div>
 
-            {{-- 4. MOTS DE PASSE --}}
             <div class="form-row">
                 <div class="form-col">
                     <label for="motdepasse">Mot de passe *</label>
@@ -79,7 +73,6 @@
                 </div>
             </div>
             
-            {{-- 5. CHECKBOXES --}}
             <div class="checkbox-group">
                 <label>
                     <input type="checkbox" name="cgu" required>
@@ -95,12 +88,10 @@
                 </label>
             </div>
             
-            {{-- 6. BOUTON --}}
             <button type="submit" class="btn-primary btn-full">
                 CRÉER MON COMPTE
             </button>
             
-            {{-- 7. FOOTER --}}
             <div class="auth-footer">
                 <p>Vous avez déjà un compte ?</p>
                 <a href="{{ route('login') }}" class="link-register">

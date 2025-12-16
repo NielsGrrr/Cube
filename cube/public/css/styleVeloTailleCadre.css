@@ -1,0 +1,196 @@
+/* --- 1. LE FOND GRIS (Seulement sur les côtés) --- */
+.calculatorContainer {
+    background-color: #f0f0f0; /* Le gris des côtés */
+    width: 100%;
+    
+    /* CORRECTION ICI : 0 padding pour supprimer le gris en haut et en bas */
+    padding: 0; 
+    
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    box-sizing: border-box;
+}
+
+/* --- 2. LA BOITE BLANCHE CENTRALE --- */
+.calculatorWrapper {
+    background-color: white;
+    max-width: 1400px; /* Largeur max du site */
+    margin: 0 auto;    /* Centrage horizontal */
+    
+    /* On met l'espace ICI, à l'intérieur du blanc */
+    padding: 60px 40px; 
+    
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    align-items: stretch;
+    box-sizing: border-box;
+    
+    /* Style Flat (Carré) */
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* --- COLONNES --- */
+.calculatorInputsColumn, 
+.calculatorResultsColumn {
+    flex: 1;
+    min-width: 350px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- TITRES --- */
+.calculatorInputsColumn h3,
+.calculatorResultsColumn h2 {
+    font-size: 18px;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    color: #333;
+    margin-bottom: 25px;
+    
+    /* Barre turquoise */
+    border-left: 5px solid #1fbcc4; 
+    padding-left: 15px;
+}
+
+.calculatorResultsColumn h2 {
+    font-size: 20px;
+}
+
+/* --- INPUTS --- */
+.inputsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-grow: 1;
+}
+
+.inputsWrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.inputsWrapper label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.inputsWrapper input {
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    background-color: #fcfcfc;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    border-radius: 0; /* Carré */
+    transition: all 0.3s;
+}
+
+.inputsWrapper input:focus {
+    outline: none;
+    border-color: #1fbcc4;
+    background-color: white;
+}
+
+.hint {
+    font-size: 11px;
+    color: #999;
+    margin-top: 6px;
+    font-style: italic;
+}
+
+/* --- BOUTON --- */
+.calculateButton {
+    background-color: #1fbcc4; 
+    color: white;
+    border: none;
+    padding: 18px 20px;
+    
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    
+    cursor: pointer;
+    margin-top: auto; 
+    width: 100%;
+    transition: background-color 0.3s;
+    border-radius: 0; /* Carré */
+}
+
+.calculateButton:hover {
+    background-color: #17a2a9;
+}
+
+#errorMessage {
+    color: #e74c3c;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 15px;
+    text-align: center;
+    display: none;
+}
+
+/* --- RÉSULTATS --- */
+.resultsBox {
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    padding: 40px;
+    text-align: center;
+    border-radius: 0; /* Carré */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1; 
+}
+
+.resultsLabel {
+    font-size: 13px;
+    font-weight: 700;
+    color: #777;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.resultsValueContainer {
+    margin-bottom: 10px;
+}
+
+#result {
+    font-size: 70px;
+    font-weight: 900;
+    font-style: italic;
+    color: #333;
+    line-height: 1;
+    display: block;
+}
+
+.disclaimer {
+    font-size: 11px;
+    color: #aaa;
+    line-height: 1.6;
+    margin-top: 40px;
+    font-style: italic;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 20px;
+}
+
+/* --- MOBILE --- */
+@media (max-width: 900px) {
+    .calculatorWrapper {
+        flex-direction: column;
+        gap: 40px;
+        padding: 30px 20px;
+    }
+    
+    .calculateButton {
+        margin-top: 30px;
+    }
+}

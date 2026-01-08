@@ -386,7 +386,7 @@ class ContextService
 
     private function getDefaultFAQ()
     {
-        return "**FAQ:**
+        return "FAQ:
 Q: Suivre ma commande? R: 'Mon compte' > 'Mes commandes'
 Q: Délais? R: 3-5 jours
 Q: Retours? R: 14 jours
@@ -395,7 +395,7 @@ Q: Garantie? R: 2 ans";
 
     private function getGeneralSiteInfo()
     {
-        return "**CUBE France** - Vente vélos en ligne
+        return "CUBE France - Vente vélos en ligne
 Livraison France - Retrait gratuit en magasin
 Contact: contact@site.fr | 01 23 45 67 89";
     }

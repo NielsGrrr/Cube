@@ -68,12 +68,15 @@
                 <tr>
                     <th scope="col"><a href=#>A propos de CUBE Bikes</a></th>
                     <th scope="col"><a href="{{ url('/aide') }}">Besoin d'aide</a></th>
+                    
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td><a href=#>Mentions légales</a></td>
                     <td><a href=#>FAQ</a></td>
+                    <td><a href=#>Nous contacter</a></td>
+
                 </tr>
             </tbody> </table> </div>
 </footer>

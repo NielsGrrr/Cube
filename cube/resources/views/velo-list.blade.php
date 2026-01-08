@@ -1,5 +1,7 @@
 @extends('layouts.app')
+
 @section('content')
+
 {{-- Début du formulaire global de filtrage --}}
 <form action="{{ url()->current() }}" method="GET">
     {{--  Si on a des case cochées on les garde au refresh --}}
@@ -13,7 +15,6 @@
             {{-- --- DISPONIBILITÉ --- --}}
             <div class="filter-section">
                 <h3>Disponibilité</h3>
-                <!-- Permets de savoir ce que l'utilisateur à coché  -->
                 @php $dispoChecked = request('disponibilite', []); @endphp
                 
                 @foreach($disponibiliteenligne as $dispo)
@@ -21,7 +22,6 @@
                         $valeur = $dispo->disponibiliteenligne ? '1' : '0'; 
                     @endphp
                     <div class="filter-item">
-                        <!-- On récupère à partir d'un tableau crée le filtre et quand la checkbox est check on envoie le formulaire -->
                         <input type="checkbox" 
                                class="filtre-dispo" 
                                name="disponibilite[]"
@@ -40,8 +40,7 @@
             {{-- --- PROMOTION --- --}}
             <div class="filter-section expandable-filter">
                 <h3>Promotion</h3>
-                    <!-- Permets de savoir ce que l'utilisateur à coché  -->
-                @php $promoChecked = request('promotion', []); @endphp
+                    @php $promoChecked = request('promotion', []); @endphp
                 @foreach($promotion as $promo)
                     <div class="filter-item {{ $loop->iteration > 3 ? 'item-hidden' : '' }}"
                          style="{{ $loop->iteration > 3 ? 'display: none;' : '' }}">
@@ -70,7 +69,6 @@
                 @foreach($categorie as $cat)
                     <div class="filter-item {{ $loop->iteration > 3 ? 'item-hidden' : '' }}"
                          style="{{ $loop->iteration > 3 ? 'display: none;' : '' }}">
-                        {{-- Attention : name="categorie_filtre[]" pour ne pas confondre avec le paramètre 'categorie' principal --}}
                         <input type="checkbox" 
                                class="filtre-categorie" 
                                name="categorie_filtre[]" 
@@ -116,7 +114,6 @@
             {{-- --- MODÈLE --- --}}
             <div class="filter-section expandable-filter">
                 <h3>Modèle</h3>
-                <!--  Conversion en entiers pour une comparaison avec les IDs -->
                 @php
                     $modeleChecked = array_map('intval', request('modele', []));
                 @endphp
@@ -168,6 +165,7 @@
                 <a href="{{ url()->current() }}" class="btn btn-sm btn-outline-secondary">Réinitialiser les filtres</a>
             </div>
         </aside>
+
         {{-- 2. CONTENU PRINCIPAL --}}
         <div class="list-content">
             <div class="list-header">
@@ -213,9 +211,43 @@
             </div>
         </div>
         @include('filtre-velos')
+        
     </div>
 </form>
-<!-- Scrpit qui sert uniquement à afficher quand on clique sur "+VOIR PLUS" -->
+
+@if(!empty($seoContent))
+    <section class="seo-section-container">
+        <div class="container">
+            {!! $seoContent !!}
+        </div>
+    </section>
+    @else @dump("non")
+@endif
+
+<style>
+    .seo-section-container {
+        margin-top: 50px;
+        background: #f4f4f4;
+        padding: 30px 0;
+    }
+    .seo-box {
+        margin-bottom: 20px;
+        padding: 20px;
+        border-radius: 8px;
+    }
+    /* Le texte général en fond blanc */
+    .main-box {
+        background: white;
+        border-left: 5px solid #007bff; /* Bleu */
+    }
+    /* Le texte spécifique en fond un peu plus foncé ou coloré */
+    .sub-box {
+        background: #e9ecef;
+        border-left: 5px solid #28a745; /* Vert */
+        margin-left: 20px; /* Petit décalage pour montrer la hiérarchie */
+    }
+</style>
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const toggleButtons = document.querySelectorAll('.btn-toggle-filter');

@@ -145,6 +145,115 @@ class VeloController extends Controller
     }
 
 
+private function getSeoLibrary()
+    {
+        return [
+            // --- CIBLAGE PAR ID (Exemple ID 58) ---
+            58 => '
+                <div class="seo-box sub-box">
+                    <h4>Gamme Performance & Compétition</h4>
+                    <p>Vous êtes sur la catégorie Performance (ID 58). Ici, chaque gramme compte. Retrouvez nos vélos en carbone conçus pour l\'aérodynamisme et la vitesse pure.</p>
+                </div>',
+
+            // --- CIBLAGE PAR NOM : VÉLO ÉLECTRIQUE ---
+            'Vélo électrique' => [
+                'global_text' => '
+                    <div class="seo-box main-box">
+                        <h3>Pourquoi passer à l\'électrique ?</h3>
+                        <p>Le vélo à assistance électrique (VAE) révolutionne vos déplacements. Fini la transpiration avant d\'arriver au travail et les côtes insurmontables !</p>
+                    </div>',
+                
+                'sub_categories' => [
+                    'VTT' => '
+                        <div class="seo-box sub-box">
+                            <h4>Le VTT Électrique : Sport et Plaisir</h4>
+                            <p>Avec un VTT électrique, grimpez les côtes impossibles et profitez deux fois plus des descentes.</p>
+                        </div>',
+                    'Ville' => '
+                        <div class="seo-box sub-box">
+                            <h4>Le Vélo de Ville Électrique</h4>
+                            <p>Position droite, confort et praticité. Parfait pour aller au travail sans transpirer.</p>
+                        </div>'
+                ]
+            ],
+
+            // --- CIBLAGE PAR NOM : VÉLO CLASSIQUE ---
+            'Vélo' => [
+                'global_text' => '
+                    <div class="seo-box main-box">
+                        <h3>Tout savoir sur l\'univers du Vélo</h3>
+                        <p>Que vous soyez un cycliste urbain ou un sportif accompli, bien choisir son vélo est essentiel.</p>
+                    </div>',
+                'sub_categories' => [
+                    'Route' => '
+                        <div class="seo-box sub-box">
+                            <h4>Le Vélo de Route</h4>
+                            <p>Conçu pour la vitesse et la performance sur le bitume.</p>
+                        </div>',
+                    'VTT' => '
+                         <div class="seo-box sub-box">
+                            <h4>Le VTT Musculaire</h4>
+                            <p>Pour les puristes qui veulent ressentir le terrain.</p>
+                        </div>'
+                ]
+            ]
+        ];
+    }
+   
+    private function generateSeoContent($currentCategory)
+    {
+        if (!$currentCategory) return null;
+
+        $library = $this->getSeoLibrary();
+        $finalHtml = '';
+
+        // 1. VARIABLES UTILES
+        $id = $currentCategory->idcategorie; // L'ID (ex: 58)
+        $catName = $currentCategory->nomcategorie; // Le Nom (ex: Performance)
+        // On sécurise le parent au cas où on est tout en haut
+        $parentName = $currentCategory->parent ? $currentCategory->parent->nomcategorie : null;
+
+
+        // =========================================================
+        // PRIORITÉ 1 : EST-CE QU'IL Y A UN TEXTE POUR CET ID PRÉCIS ?
+        // =========================================================
+        if (isset($library[$id])) {
+            // Si on trouve la clé "58", on l'ajoute direct
+            $finalHtml .= $library[$id];
+        }
+
+
+        // =========================================================
+        // PRIORITÉ 2 : LOGIQUE PAR NOM (FAMILLE)
+        // =========================================================
+        
+        // A. Si on est sur une catégorie PARENTE connue par son nom (ex: Vélo électrique)
+        // ET qu'on n'a pas déjà mis de texte par ID (pour éviter les doublons si vous voulez)
+        if (isset($library[$catName]) && empty($finalHtml)) {
+            if (is_array($library[$catName])) {
+                $finalHtml .= $library[$catName]['global_text'];
+            } else {
+                $finalHtml .= $library[$catName]; // Cas où c'est juste un texte simple
+            }
+        }
+
+        // B. Si on est sur une SOUS-CATÉGORIE (ex: VTT enfant de Vélo élec)
+        elseif ($parentName && isset($library[$parentName]) && is_array($library[$parentName])) {
+            
+            // On ajoute le texte du PARENT (ex: Intro Vélo élec)
+            // (Optionnel : commentez cette ligne si vous voulez juste le texte de l'enfant)
+            $finalHtml .= $library[$parentName]['global_text'];
+
+            // On regarde si l'enfant est défini dans 'sub_categories' du parent
+            if (isset($library[$parentName]['sub_categories'][$catName])) {
+                $finalHtml .= $library[$parentName]['sub_categories'][$catName];
+            }
+        }
+
+        return $finalHtml;
+    }
+
+
     //--------- PAGE PAR CATEGORIE ------------------/
     public function showByCategory($id, Request $request)
     {
@@ -196,6 +305,12 @@ class VeloController extends Controller
             ->select('effetpeinture', DB::raw('COUNT(velo.idcouleur) as nombre_couleurs'))
             ->groupBy('effetpeinture')->get();
 
+
+        $currentCategory = Categorie::with('parent')->find($id);
+
+        $seoContent = $this->generateSeoContent($currentCategory);
+
+
         return view("velo-list", [
             'velos' => $velos,
             'disponibiliteenligne' => $disponibiliteenligne,
@@ -204,6 +319,7 @@ class VeloController extends Controller
             'effets' => $effets,
             'modele' => $modele,
             'usage' => $usage,
+            'seoContent' => $seoContent,
             'promotion' => $promotion
         ]);
     }
@@ -310,6 +426,14 @@ class VeloController extends Controller
 
         return redirect('/admin/velos')->with('status', 'Vélo ajouté avec succès !');
     }
+
+
+
+
+  
+
+
+
 
 
 

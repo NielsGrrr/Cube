@@ -24,11 +24,9 @@
             <a href="{{ url('/client/list') }}"
                 class="admin-link {{ Request::is('*client/list') ? 'active' : '' }}">Clients</a>
 
-            <div>
-                <a href="{{ url('/') }}" class="admin-link" style="background: #f3f4f6; color: black;">
-                    ← Retour au site
-                </a>
-            </div>
+            <a href="{{ url('/') }}" class="admin-link" style="background: #f3f4f6; color: black;">
+                ← Retour au site
+            </a>
         </aside>
 
         <main class="admin-main">

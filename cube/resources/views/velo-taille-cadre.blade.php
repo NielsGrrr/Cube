@@ -5,19 +5,20 @@
     <div class="calculatorWrapper">
         
         <div class="calculatorInputsColumn">
+            {{-- FORMULAIRE OU L'UTILISATEUR RENSEIGNE SA TAILLE --}}
             <h3>TROUVEZ VOTRE TAILLE</h3>
 
             <div class="inputsContainer">
                 <div class="inputsWrapper">
                     <label for="taille">Votre taille (cm)</label>
-                    <input type="number" id="taille" placeholder="ex : 175" min="100" max="220">
+                    <input type="number" id="taille" placeholder="ex : 175" min="80" max="220">
                 </div>
 
                 <button onclick="calculateFrameSize()" class="calculateButton">
                     CALCULER LA DIMENSION DU CADRE
                 </button>
 
-                <p id="errorMessage">Veuillez remplir les champs correctement.</p>
+                <p id="errorMessage">Veuillez saisir votre taille correctement. (Uniquement des chiffres, en centimètre)</p>
             </div>
         </div>
 
@@ -74,16 +75,13 @@
         }
 
         if (availableSizes.includes(recommendedSize)) {
-            // CAS 1 : La taille existe
             resultDiv.innerText = recommendedSize;
-            resultDiv.style.fontSize = "70px"; // On remet la grosse police
+            resultDiv.style.fontSize = "70px";
             resultDiv.style.color = "#333";
             resultDiv.style.fontWeight = "900";
         } else {
-            // CAS 2 : La taille n'existe pas pour ce vélo
             resultDiv.innerText = "Aucune dimension correspondante n'a malheureusement été trouvée.";
             
-            // Ajustement du style pour que le long message soit lisible
             resultDiv.style.fontSize = "16px"; 
             resultDiv.style.lineHeight = "1.5";
             resultDiv.style.fontWeight = "600";

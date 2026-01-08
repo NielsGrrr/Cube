@@ -22,4 +22,12 @@ class Categorie extends Model
     {
         return $this->belongsTo(Categorie::class, 'cat_idcategorie');
     }
+
+    public function velos() {
+        return $this->hasMany(
+            Velo::class,
+            'idcategorie',
+            'idcategorie'
+        );
+    }
 }

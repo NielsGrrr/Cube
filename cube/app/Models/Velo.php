@@ -153,5 +153,5 @@ public function motcles()
             'idarticle',
             'idarticle'
         );
-    } 
+    }
 }

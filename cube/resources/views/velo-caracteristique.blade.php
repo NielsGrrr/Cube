@@ -35,8 +35,6 @@
 
     @if($nomPieces->isNotEmpty())
         <h2 id="titrePartieGeo" class="titreficheTechnique">GÉOMÉTRIE</h2>
-
-        <div class="geometrieContainer">
             <div class="tableResponsive">
                 <table class="tableGeo">
                     <thead>
@@ -67,7 +65,6 @@
                     </tbody>
                 </table>
             </div>
-        </div>
     @endif
 @endif
 
@@ -75,9 +72,8 @@
 <p id="desc">
     {{$velo->description}}
 </p>
+
 <h2 id="titrePartieResume" class="titreficheTechnique">EN RESUME</h2>
 <p id="resume">
-
     {{$velo->resume}}
-
 </p>

@@ -22,9 +22,12 @@ class VeloDetailController extends Controller
 {
   public function view($id)
   {
+    //envoie les infos des différents fonctions dans la vue
     return view('velo-view', ['infos' => $this->getInfos($id), 'caracteristiques' => $this->getCaracteristiques($id), 'photos' => $this->getPhotos($id)]);
   }
 
+  //récupère les caractéristiques d'un vélo (table estcaracterisepar) en passant par l'article,
+  //avec les nom de caractéristiques associés et leur type, pour l'affichage dans la fiche technique
   private function getCaracteristiques($id){
     $velo = Velo::findOrFail($id);
     $caracteristiques = Velo::with([
@@ -33,6 +36,7 @@ class VeloDetailController extends Controller
     return $caracteristiques;
   }
 
+  //récupère les infos des tables reliées au vélo
   private function getInfos($id) {
     $infos = Velo::with([
       'taille',
@@ -56,6 +60,7 @@ class VeloDetailController extends Controller
     return $infos;
   }
 
+  //récupère les photos d'un vélo en passant par l'article qui lui est associé
   private function getPhotos($id) {
     $photos = Velo::with('article.photos')
         ->findOrFail($id);

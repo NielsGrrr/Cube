@@ -11,43 +11,57 @@ class AccessoireController extends Controller
 {
     public function index(Request $request)
     {
+        
         $accessoire = Accessoire::query();
 
+     
+        
+        // Prix Min et Max global de la BDD
         $minPrix = Accessoire::min('prix');
         $maxPrix = Accessoire::max('prix');
 
+        $disponibiliteenligne = Accessoire::select('disponibiliteenligne', DB::raw('COUNT(*) as nombre_disponibiliteenligne'))
+            ->groupBy('disponibiliteenligne')
+            ->get();
+
+        $matiere = Accessoire::select('accessoire.idmatiere','matiere.nommatiere', DB::raw('COUNT(*) as nombre_matiere'))
+            ->join('matiere', 'matiere.idmatiere', '=', 'accessoire.idmatiere')
+            ->groupBy('matiere.nommatiere', 'accessoire.idmatiere')
+            ->get();
+
+        $taille = Accessoire::select('accessoire.idtaille','taille.libelletaille', DB::raw('COUNT(*) as nombre_taille'))
+            ->join('taille', 'taille.idtaille', '=', 'accessoire.idtaille')
+            ->groupBy('taille.libelletaille', 'accessoire.idtaille')
+            ->get();
+
+   
+        // Filtre Prix de l'input user
         $prixMin = $request->get('prix_min');
         $prixMax = $request->get('prix_max');
 
         if ($prixMin) {
             $accessoire->where('prix', '>=', $prixMin);
         }
-
         if ($prixMax) {
             $accessoire->where('prix', '<=', $prixMax);
         }
 
         $dispoRecup = $request->input('dispo', []);
-
         if (!empty($dispoRecup)) {
             $accessoire->whereIn('disponibiliteenligne', $dispoRecup);
         }
 
-
         $matieresSelectionnees = $request->input('matiere');
-
         if (!empty($matieresSelectionnees)) {
             $accessoire->whereIn('idmatiere', $matieresSelectionnees);
         }
 
         $tailleSelectionnees = $request->input('taille');
-
         if (!empty($tailleSelectionnees)) {
             $accessoire->whereIn('idtaille', $tailleSelectionnees);
         }
 
-
-
+       //------------Tri-------------------/
         $sort = $request->get('tri', 'default'); 
 
         switch ($sort) {
@@ -74,28 +88,8 @@ class AccessoireController extends Controller
                 break;
         }
 
-
-    
-        $disponibiliteenligne = Accessoire::select('disponibiliteenligne', DB::raw('COUNT(*) as nombre_disponibiliteenligne'))
-            ->groupBy('disponibiliteenligne')
-            ->get();
-
-
-
-        $matiere = Accessoire::select('accessoire.idmatiere','matiere.nommatiere', DB::raw('COUNT(*) as nombre_matiere'))
-        ->join('matiere', 'matiere.idmatiere', '=', 'accessoire.idmatiere')
-        ->groupBy('matiere.nommatiere', 'accessoire.idmatiere')
-        ->get();
-
-        $taille = Accessoire::select('accessoire.idtaille','taille.libelletaille', DB::raw('COUNT(*) as nombre_taille'))
-        ->join('taille', 'taille.idtaille', '=', 'accessoire.idtaille')
-        ->groupBy('taille.libelletaille', 'accessoire.idtaille')
-        ->get();
-        
-        
-
+       // On récupère et envoie les données
         $accessoires = $accessoire->get();
-
 
         return view("accessoire-list", [
             'accessoires' => $accessoires, 
@@ -104,51 +98,70 @@ class AccessoireController extends Controller
             'maxPrix' => $maxPrix,
             'matiere' => $matiere, 
             'taille' => $taille,
-
-
         ]);
     }
 
     public function showByCategory($id, Request $request)
     {
+       
         $sousCategories = Categorie::where('cat_idcategorie', $id)->pluck('idcategorie')->toArray();
         $categoriesIds = array_merge([$id], $sousCategories);
 
         $accessoire = Accessoire::query();
         $accessoire->whereIn('idcategorie', $categoriesIds);
 
-        $minPrix = Accessoire::min('prix');
+      
+        
+        // Prix Min et Max Global BDD
+        $minPrix = Accessoire::min('prix'); 
         $maxPrix = Accessoire::max('prix');
 
+        $disponibiliteenligne = Accessoire::whereIn('idcategorie', $categoriesIds)
+            ->select('disponibiliteenligne', DB::raw('COUNT(*) as nombre_disponibiliteenligne'))
+            ->groupBy('disponibiliteenligne')
+            ->get();
+
+        $matiere = Accessoire::whereIn('idcategorie', $categoriesIds)
+            ->select('accessoire.idmatiere','matiere.nommatiere', DB::raw('COUNT(*) as nombre_matiere'))
+            ->join('matiere', 'matiere.idmatiere', '=', 'accessoire.idmatiere')
+            ->groupBy('matiere.nommatiere', 'accessoire.idmatiere')
+            ->get();
+
+        $taille = Accessoire::whereIn('idcategorie', $categoriesIds)
+            ->select('accessoire.idtaille','taille.libelletaille', DB::raw('COUNT(*) as nombre_taille'))
+            ->join('taille', 'taille.idtaille', '=', 'accessoire.idtaille')
+            ->groupBy('taille.libelletaille', 'accessoire.idtaille')
+            ->get();
+
+        
+
+        // Filtre Prix de l'input utilisateur
         $prixMin = $request->get('prix_min');
         $prixMax = $request->get('prix_max');
 
         if ($prixMin) {
             $accessoire->where('prix', '>=', $prixMin);
         }
-
         if ($prixMax) {
             $accessoire->where('prix', '<=', $prixMax);
         }
 
         $dispoRecup = $request->input('dispo', []);
-
         if (!empty($dispoRecup)) {
             $accessoire->whereIn('disponibiliteenligne', $dispoRecup);
         }
-        $matieresSelectionnees = $request->input('matiere');
 
+        $matieresSelectionnees = $request->input('matiere');
         if (!empty($matieresSelectionnees)) {
             $accessoire->whereIn('idmatiere', $matieresSelectionnees);
         }
 
         $tailleSelectionnees = $request->input('taille');
-
         if (!empty($tailleSelectionnees)) {
             $accessoire->whereIn('idtaille', $tailleSelectionnees);
         }
 
-
+        //-----------------Tri-----------------------/
         $sort = $request->get('tri', 'default');
 
         switch ($sort) {
@@ -175,26 +188,8 @@ class AccessoireController extends Controller
                 break;
         }
 
+      //----------------On récupère et on envoie les données-------------------/
         $accessoires = $accessoire->get();
-
-        $disponibiliteenligne = Accessoire::whereIn('idcategorie', $categoriesIds)
-            ->select('disponibiliteenligne', DB::raw('COUNT(*) as nombre_disponibiliteenligne'))
-            ->groupBy('disponibiliteenligne')
-            ->get();
-
-
-        $matiere = Accessoire::whereIn('idcategorie', $categoriesIds)
-        ->select('accessoire.idmatiere','matiere.nommatiere', DB::raw('COUNT(*) as nombre_matiere'))
-        ->join('matiere', 'matiere.idmatiere', '=', 'accessoire.idmatiere')
-        ->groupBy('matiere.nommatiere', 'accessoire.idmatiere')
-        ->get();
-
-        $taille = Accessoire::whereIn('idcategorie', $categoriesIds)
-        ->select('accessoire.idtaille','taille.libelletaille', DB::raw('COUNT(*) as nombre_taille'))
-        ->join('taille', 'taille.idtaille', '=', 'accessoire.idtaille')
-        ->groupBy('taille.libelletaille', 'accessoire.idtaille')
-        ->get();
-
 
         return view("accessoire-list", [
             'accessoires' => $accessoires,
@@ -203,10 +198,11 @@ class AccessoireController extends Controller
             'maxPrix' => $maxPrix,
             'taille' => $taille,
             'matiere' => $matiere,
-
         ]);
     }
 
+
+    // Fonction pour tester /
     public function disponibilite()
     {
         $disponibiliteenligne = Accessoire::select('disponibiliteenligne', DB::raw('COUNT(*) as nombre_disponibiliteenligne'))

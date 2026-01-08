@@ -11,6 +11,8 @@ use App\Models\Taille;
 use App\Models\Couleur;
 use App\Models\Batterie;
 use App\Models\CodePromo;
+use App\Models\Commande;
+use App\Models\LignePanier;
 
 class StripeController extends Controller
 {
@@ -62,8 +64,8 @@ class StripeController extends Controller
         $intent = PaymentIntent::create([
             'amount' => $montantADebiter,
             'currency' => 'eur',
-            //Active toutes les méthodes de paiement activer depuis le compte Stripe
-            'automatic_payment_methods' => ['enabled' => true], 
+            //Active toutes les méthodes de paiement activées depuis le compte Stripe
+            'automatic_payment_methods' => ['enabled' => true]
         ]);
 
         return view('paiement', [
@@ -79,9 +81,20 @@ class StripeController extends Controller
     //Afficher la page de succès ou d'erreur après le paiement
     public function success(Request $request)
     {
+        $panierCookie = json_decode(Cookie::get('panier', '[]'), true) ?? [];
+        $prixTotal = 0;
+        foreach ($panierCookie as $item) {
+            $article = Article::find($item['idarticle']);
+            $quantite = $item['quantite'];
+            $prixTotal = $prixTotal + $article['prix'] * $quantite;
+        };
+        $fraisLivraison = 0;
+        if ($prixTotal > 0 && $prixTotal < 50)
+            $fraisLivraison = 6;
+
         //Si l'URL renvoie une erreur, on revient en arrière
         if ($request->input('redirect_status') === 'failed') {
-            return redirect()->route('paiement.index')->with('error');
+            return view('echec');
         }
         //On vérifie le statut du paiement via l'API Stripe
         try {
@@ -89,15 +102,44 @@ class StripeController extends Controller
             $intent = PaymentIntent::retrieve($request->input('payment_intent'));
             //On vérifie le satut du paiement
             if ($intent->status !== 'succeeded') {
-                return redirect()->route('paiement.index')->with('error');
+                return view('echec');
             }
         } catch (\Exception $e) {
             //Une exception est levée, on revient en arrière
-            return redirect()->route('paiement.index')->with('error');
+            return view('echec');
         }
+
+        $idClient = auth()->id();
+
+        $commande = Commande::create([
+            'idnommagasin' => null,
+            'idmodelivraison' => 1,
+            'idadresse' => 1,
+            'adr_idadresse' => null,
+            'idclient' => $idClient,
+            'fraisdeport' => $fraisLivraison
+        ]);
+
+        //On retire les quantités dans le stock
+        foreach ($panierCookie as $item) {
+            $article = Article::find($item['idarticle']);
+            $quantite = $item['quantite'];
+            $lignePanier = LignePanier::create([
+                'idarticle' => $item['idarticle'],
+                'idclient' => $idClient,
+                'idcommande' => $commande->idcommande,
+                'qtepanier' => $item['quantite']
+            ]);
+            
+            if ($article) {
+                $article->decrement('qtestock', $quantite);
+            }
+        }
+        
         Cookie::queue(Cookie::forget('panier'));
         Cookie::queue(Cookie::forget('codepromo'));
 
+        
         return view('success');
     }
 }

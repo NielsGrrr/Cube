@@ -17,11 +17,14 @@
             <div class="admin-logo">CUBE ADMIN</div>
 
             <a href="{{ url('/admin') }}" class="admin-link {{ Request::is('*admin') ? 'active' : '' }}">Dashboard</a>
-            <a href="{{ url('/admin/velos') }}" class="admin-link {{ Request::is('*admin/velos') ? 'active' : '' }}">Gérer les Vélos</a>
-            <a href="{{ url('/client/list') }}" class="admin-link {{ Request::is('*client/list') ? 'active' : '' }}">Clients</a>
-            <a href="#" class="admin-link">Commandes</a>
+            <a href="{{ url('/admin/velos') }}"
+                class="admin-link {{ Request::is('*admin/velos') ? 'active' : '' }}">Vélos</a>
+            <a href="{{ url('/admin/accessoires') }}"
+                class="admin-link {{ Request::is('*admin/accessoires') ? 'active' : '' }}">Accessoires</a>
+            <a href="{{ url('/client/list') }}"
+                class="admin-link {{ Request::is('*client/list') ? 'active' : '' }}">Clients</a>
 
-            <div style="margin-top: auto;">
+            <div>
                 <a href="{{ url('/') }}" class="admin-link" style="background: #f3f4f6; color: black;">
                     ← Retour au site
                 </a>

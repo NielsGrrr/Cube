@@ -63,19 +63,45 @@
                 <div>
                     <h1>Récapitulatif</h1>
                 <div>
-                    <h2>Panier</h2><p>{{$prixTotal }} €</p>
-                    <h2>Remise</h2><p>{{ $remise }} €</p>
-                    <h2>Livraison</h2><p>{{$fraisLivraison}} €</p>
-                    <h2>Total TTC</h2><p>{{$prixTotal + $fraisLivraison - $remise}} €</p>
+                    <div class="ligneRecap">
+                        <h2>Panier</h2>
+                        <p>{{$prixTotal }} €</p> 
+                    </div>
+                    <div class="ligneRecap">
+                        <h2 style="white-space: nowrap; display: flex; align-items: center;">
+                            Remise
+                            <x-infobulle style="display: inline-block;" tooltip="La remise est calculée à partir du code promo sélectionné"/>
+                        </h2>
+                        <p>{{ $remise }} €</p>
+                    </div>
+                    <div class="ligneRecap">
+                        
+                        <h2 style="white-space: nowrap; display: flex; align-items: center;">
+                            Livraison
+                            <x-infobulle style="display: inline-block;" tooltip="Frais de port calculés à partir de la valeur de votre panier (offerts dès 50€)"/>
+                        </h2>
+                        <p>{{$fraisLivraison}} €</p>
+                    </div>
+                    <div class="ligneRecap total">
+                        <h2>Total TTC</h2>
+                        <p>{{$prixTotal + $fraisLivraison - $remise}} €</p>
+                    </div>
                 </div>
                 @if($prixTotal > 0)
-                    <a href="{{ route('paiement.index') }}" id="butValid">Valider panier</a>
+                    @auth
+                        <a href="{{ route('paiement.index') }}" id="butValid">Valider panier</a>
+                    @else
+                        <a href="{{ route('login') }}" id="butValid">Se connecter pour valider le panier</a>
+                    @endauth
                 @endif
                 </div>
             </div>
             
             <div class="sDivPanier">
-                <h1>Code promo</h1>
+                <h1 style="white-space: nowrap; display: flex; align-items: center;">
+                    Code promo 
+                    <x-infobulle style="display: inline-block;" tooltip="Un code promo offre une remise sur votre panier (non cumulable)"/>
+                </h1>
                 <div>
                     <form action="{{ route('panier.codepromo') }}" method="POST">
                         @csrf
@@ -85,6 +111,11 @@
                     @if (session('errPromo'))
                         <div style="color: red; margin-top: 5px;">
                             <p>Le code promo est invalide ou un code promo plus intéressant est déjà validé</p>
+                        </div>
+                    @endif
+                    @if (session('validPromo'))
+                        <div style="color: green; margin-top: 5px;">
+                                <p>Le code promo est appliqué</p>
                         </div>
                     @endif
                 </div>

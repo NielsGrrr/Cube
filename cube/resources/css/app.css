@@ -1,17 +1,16 @@
-/* resources/css/app.css */
-
-/* 1. IMPORTS */
 @import './dashboard.css';
 @import './forms.css';
 @import './liste.css';
 @import './admin.css';
 
-/* 2. TAILWIND */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* 3. VARIABLES CUBE */
+html {
+    scroll-behavior: smooth;
+}
+
 :root {
     --cube-red: #e30613;
     --cube-black: #0d0d0d;
@@ -22,7 +21,6 @@
     --border-color: #e5e5e5;
 }
 
-/* 4. RESET GLOBAL & TYPO */
 body {
     font-family: 'DIN Next', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
     background-color: var(--cube-gray-bg);
@@ -54,7 +52,6 @@ a {
     font-weight: 700;
 }
 
-/* --- 5. HEADER (CORRIGÉ) --- */
 header {
     background-color: #ffffff;
     height: 80px;
@@ -68,22 +65,42 @@ header {
     z-index: 100;
 }
 
-.header-logo h1 {
-    font-size: 2rem;
-    font-weight: 900;
-    font-style: italic;
-    color: var(--cube-black);
-    margin: 0;
-    letter-spacing: -1px;
-    line-height: 1;
+.header-logo {
+    display: flex;
+    align-items: center;
+    /* Vertically center the logo */
+    height: 100%;
+    /* Take full height of the header */
+    margin-right: 2rem;
+    /* Add space between logo and navigation */
+    flex-shrink: 0;
+    /* Prevent the logo from shrinking on small screens */
 }
 
-/* --- NAVIGATION & MEGA MENU CUBE --- */
+.header-logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
 
-/* 1. La Barre de Navigation */
+.header-logo img {
+    display: block;
+    height: 40px;
+    /* Fixed height to fit nicely inside the 80px header */
+    width: auto;
+    /* Maintain aspect ratio */
+    max-width: 100%;
+    object-fit: contain;
+    transition: opacity 0.2s;
+}
+
+.header-logo a:hover img {
+    opacity: 0.8;
+    /* Subtle hover effect */
+}
+
 .header-nav {
     height: 100%;
-    /* Prend toute la hauteur du header */
     display: flex;
     align-items: center;
 }
@@ -91,7 +108,6 @@ header {
 .header-nav>ul {
     display: flex;
     gap: 2rem;
-    /* Espacement entre VÉLOS, ÉQUIPEMENTS... */
     list-style: none;
     margin: 0;
     padding: 0;
@@ -101,36 +117,28 @@ header {
 .header-nav>ul>li {
     height: 100%;
     display: flex;
-    /* Pour centrer verticalement le lien */
     align-items: center;
     position: static;
-    /* IMPORTANT : Permet au menu de prendre toute la largeur de l'écran */
 }
 
-/* Liens Principaux (VÉLOS, ETC.) */
 .header-nav>ul>li>a {
     font-size: 0.95rem;
     font-weight: 800;
-    /* Extra gras */
     text-transform: uppercase;
     color: var(--cube-black);
     text-decoration: none;
     font-style: italic;
-    /* Style CUBE */
     padding: 0 5px;
     position: relative;
     height: 100%;
-    /* Prend toute la hauteur pour le hover */
     display: flex;
     align-items: center;
 }
 
-/* Soulignement Rouge (Barre qui apparait au survol) */
 .header-nav>ul>li>a::after {
     content: '';
     position: absolute;
     bottom: 0;
-    /* Tout en bas du header */
     left: 0;
     width: 0;
     height: 4px;
@@ -142,47 +150,34 @@ header {
     width: 100%;
 }
 
-/* 2. LE MEGA MENU (Le panneau qui s'ouvre) */
 .header-nav>ul>li>ul {
     display: none;
-    /* Caché par défaut */
     position: absolute;
     top: 80px;
-    /* Hauteur du header */
     left: 0;
     width: 100%;
-    /* Prend toute la largeur de l'écran */
     background: white;
     border-top: 1px solid #eee;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     padding: 40px 10%;
-    /* Espacement interne */
     z-index: 999;
     flex-direction: row;
-    /* Colonnes côte à côte */
     justify-content: flex-start;
     gap: 50px;
-    /* Espace entre les colonnes */
     align-items: flex-start;
 }
 
-/* Affichage au survol */
 .header-nav>ul>li:hover>ul {
     display: flex;
 }
 
-/* 3. Les Colonnes du Mega Menu */
-/* On suppose que votre HTML a des <li> qui servent de colonnes */
 .header-nav>ul>li>ul>li {
     list-style: none;
     flex: 1;
-    /* Chaque colonne prend de la place */
     max-width: 250px;
 }
 
-/* Titres des colonnes (ex: VTT, SPORT...) */
 .header-nav>ul>li>ul>li>span,
-/* Si vous utilisez span pour le titre */
 .header-nav>ul>li>ul>li>a:first-child {
     font-weight: 900;
     font-size: 1rem;
@@ -191,12 +186,10 @@ header {
     display: block;
     margin-bottom: 15px;
     border-bottom: 2px solid var(--cube-red);
-    /* Petit trait rouge sous le titre */
     padding-bottom: 5px;
     width: fit-content;
 }
 
-/* Liens dans les colonnes */
 .header-nav>ul>li>ul>li ul li a {
     font-size: 0.9rem;
     color: #555;
@@ -206,7 +199,6 @@ header {
     display: block;
     transition: color 0.2s;
     border: none;
-    /* Pas de trait */
 }
 
 .header-nav>ul>li>ul>li ul li a:hover {
@@ -214,10 +206,8 @@ header {
     padding-left: 5px;
 }
 
-/* IMAGE DANS LE MENU (Si vous en avez une) */
 .menu-image {
     flex: 2;
-    /* Prend plus de place */
     max-width: 400px;
     height: auto;
 }
@@ -270,59 +260,43 @@ header {
     align-items: center;
 }
 
-/* --- PAGE GDPR / DONNÉES PERSONNELLES --- */
-
 .gdpr-container {
     padding: 40px 5%;
-    /* Marge confortable sur les côtés */
     min-height: calc(100vh - 80px);
-    /* Prend toute la hauteur moins le header */
     background-color: var(--cube-gray-bg);
-    /* Fond gris clair défini dans app.css */
 }
 
-/* 2. Titres (Surcharge des h1/h2 globaux pour cette page) */
 .gdpr-title {
-    /* Le style italic/uppercase/black est déjà hérité de app.css */
     font-size: 3rem;
-    /* Très gros comme sur la maquette */
     line-height: 1.1;
     margin-bottom: 20px;
     max-width: 900px;
 }
 
-/* Ajustement pour le h2 un peu plus petit */
 h2.gdpr-title {
     font-size: 2.5rem;
     margin-top: 40px;
-    /* Espace entre les sections */
 }
 
-/* 3. Textes */
 .gdpr-text {
     font-size: 1rem;
     color: #4b5563;
-    /* Gris foncé lisible */
     line-height: 1.6;
     max-width: 800px;
-    /* Empêche les lignes trop longues */
     margin-bottom: 30px;
 }
 
-/* 4. Bouton Export (Style CUBE) */
 .btn-export {
     background-color: var(--cube-black);
     color: #ffffff;
     padding: 15px 30px;
     font-weight: 800;
-    /* Extra gras */
     font-size: 0.9rem;
     text-transform: uppercase;
     text-decoration: none;
     display: inline-block;
     border: 1px solid var(--cube-black);
     transition: all 0.3s ease;
-    /* Pas de border-radius pour rester carré "CUBE" */
 }
 
 .btn-export:hover {
@@ -332,7 +306,6 @@ h2.gdpr-title {
     cursor: pointer;
 }
 
-/* 5. Lien Bleu */
 .link-blue {
     color: var(--cube-blue);
     font-weight: 600;
@@ -345,7 +318,60 @@ h2.gdpr-title {
     text-decoration: underline;
 }
 
-/* --- 8. TARTEAUCITRON --- */
+/* INFOS BULLES */
+
+.infoBulle {
+    position: relative;
+    cursor: help;
+}
+
+.infoBulle::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.infoBulle::before {
+    content: "";
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+.infoBulle:hover::after {
+    opacity: 1;
+    visibility: visible;
+    bottom: 135%;
+}
+
+.infoBulle:hover::before {
+    opacity: 1;
+    visibility: visible;
+    bottom: 125%;
+}
+
 #tarteaucitronRoot #tarteaucitron {
     background-color: #ffffff !important;
     color: var(--cube-dark) !important;

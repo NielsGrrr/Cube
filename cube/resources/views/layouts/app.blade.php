@@ -1,3 +1,4 @@
+<!DOCTYPE html>  
 <html lang="en">
 
 <head>
@@ -12,7 +13,7 @@
     <header>
         <div class="header-logo">
             <a href="{{ url('/') }}">
-                <img src="{{ asset('img/logo.png') }}">
+                <img alt ="logo_site" src="{{ asset('img/logo.png') }}">
             </a>
         </div>
 
@@ -30,7 +31,7 @@
                    id="searchInput" 
                    placeholder="Rechercher un vélo..." 
                    class="search-input"
-                   style="width: 0; opacity: 0; transition: all 0.4s ease; border: none; padding: 0;"
+                   style="width: 200; opacity: 1;  border: 1px; padding: 0;"
             >
 
             <button type="button" id="searchIconBtn" class="icon-btn" style="background:none; border:none; cursor:pointer;">
@@ -53,34 +54,111 @@
     </main>
 </body>
 
+
+
+
+
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; {{ date('Y') }} Mon Site Velo. Tahane Farlane Réservés.</p>
+        
+        <table style="width: 100%;"> 
+            <thead>
+                <tr>
+                    <th scope="col"><a href=#>A propos de CUBE Bikes</a></th>
+                    <th scope="col"><a href="{{ url('/aide') }}">Besoin d'aide</a></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><a href=#>Mentions légales</a></td>
+                    <td><a href=#>FAQ</a></td>
+                </tr>
+            </tbody> </table> </div>
+</footer>
+
+<style>
+    .site-footer {
+        background-color: #333;
+        color: white;
+        padding: 40px 0;
+        margin-top: 50px;
+    }
+    .site-footer .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    .site-footer table {
+        margin-top: 20px;
+        text-align: center; /* Centre le texte dans les cellules */
+    }
+    
+    /* Correction du sélecteur (thead au lieu de .thead) */
+    thead {
+        color: #ddd; 
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+    
+    td, th {
+        padding: 10px; /* Ajoute un peu d'espace dans les cellules */
+        color: #ddd; 
+
+    }
+
+    
+
+    .footer-links a {
+        color: #ddd;
+        margin: 0 10px;
+        text-decoration: none;
+    }
+</style>
+
+
+
+
+
+
+
+
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const btn = document.getElementById('searchIconBtn');
-        const input = document.getElementById('searchInput');
         const form = document.getElementById('searchForm');
+        const input = document.getElementById('searchInput');
 
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-
-            if (input.style.width === '0px' || input.style.width === '' || input.style.width === '0') {
-                input.style.width = '200px'; // On l'agrandit
-                input.style.opacity = '1';
-                input.style.padding = '5px';
-                input.style.border = '1px solid #ccc';
-                input.focus();
-            } else {
-                if (input.value.trim() !== '') {
-                    form.submit();
-                } else {
-                    input.style.width = '0';
-                    input.style.opacity = '0';
-                    input.style.padding = '0';
-                    input.style.border = 'none';
-                }
+        form.addEventListener('submit', function(e) {
+            if (input.value.trim() === '') {
+                e.preventDefault(); 
             }
         });
     });
 </script>
 
+<script>
+    var botmanWidget = {
+        aboutText: 'VéloBot',
+        introMessage: "👋 Bonjour ! Je suis VéloBot. Posez-moi vos questions sur nos vélos et accessoires ! Commencez par un simple bonjour !",
+        title: 'VéloBot',
+        mainColor: '#FF0000',
+        bubbleBackground: '#FF0000',
+        headerTextColor: '#fff',
+        bubbleAvatarUrl: '', // URL de ton logo si tu veux
+        desktopHeight: 450,
+        desktopWidth: 370,
+        mobileHeight: '100%',
+        mobileWidth: '100%',
+        frameEndpoint: '/botman/chat',
+        chatServer: '/botman',
+        userId: null, // Auto-généré
+        alwaysUseFloatingButton: false,
+        displayMessageTime: true,
+        requestTimeout: 60000,
+    };
+</script>
+<script src='https://cdn.jsdelivr.net/npm/botman-web-widget@0/build/js/widget.js'></script>
 
 </html>

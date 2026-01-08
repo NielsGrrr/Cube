@@ -47,10 +47,8 @@
     document.addEventListener("DOMContentLoaded", async () => {
         // Initialisation stripe avec clé publique
         const stripe = Stripe("{{ env('STRIPE_KEY') }}");
-
         const elements = stripe.elements({ clientSecret: "{{ $clientSecret }}" });
         elements.create('payment').mount('#divModePaiement');
-
         const form = document.getElementById('formPaiement');
         const submitBtn = document.getElementById('submit');
 

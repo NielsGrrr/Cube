@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html>
 <head>
     <title>Filtres</title>
@@ -7,7 +7,7 @@
     <h1>Filtres</h1>
 
         <form action="{{ url()->current() }}" method="GET">
-
+        {{--  Si on a des case cochées on les garde au refresh --}}
         @if(request()->has('tri'))
             <input type="hidden" name="tri" value="{{ request('tri') }}">
         @endif
@@ -46,6 +46,8 @@
         <hr style="margin: 20px 0;">
         
         <h3>Taille</h3>
+        
+        <!-- Permets de savoir ce que l'utilisateur à coché  -->
         @php
             $TailleCoches = request('taille', []);
         @endphp
@@ -70,6 +72,8 @@
         <hr style="margin: 20px 0;">
         
         <h3>Matiere</h3>
+        
+        <!-- Permets de savoir ce que l'utilisateur à coché  -->
         @php
             $matieresCochees = request('matiere', []);
         @endphp
@@ -121,7 +125,7 @@
                 </label>
             </div>
         @endforeach
-
+            <!-- On garde le bouton appliquer filtre pour les prix -->
             <button type="submit" style="margin-top: 10px;">Appliquer les filtres</button>
 
     </form>

@@ -30,4 +30,16 @@
             </form>
         @endif
     </div>
+
+
 </div>
+
+@if(session('produitAdd'))
+    <div class="popup-validation">
+        <p>✅ {{ session('produitAdd') }}</p>
+        <div class="popup-actions">
+            <a href="{{ route('panier.index') }}" class="btn-link">Voir le panier</a>
+            <a href="#" onclick="this.parentElement.parentElement.style.display='none'; return false;" class="btn-close">Continuer</a>
+        </div>
+    </div>
+@endif

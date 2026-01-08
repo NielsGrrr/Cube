@@ -44,7 +44,7 @@ class PanierController extends Controller
             ];
         }
         Cookie::queue('panier', json_encode($panier), 60*24*30);
-        return redirect()->back();
+        return redirect()->back()->with('produitAdd', 'Le vélo a été ajouté au panier');
     }
 
 
@@ -71,7 +71,7 @@ class PanierController extends Controller
             ];
         }
         Cookie::queue('panier', json_encode($panier), 60*24*30);
-        return response()->json(['message' => 'Article ajouté au panier']);
+        return response()->back()->with('produitAdd', 'Le vélo a été ajouté au panier');
     }
 
     //Afficher le panier
@@ -87,7 +87,9 @@ class PanierController extends Controller
             $taille = isset($item['idTaille']) ? Taille::find($item['idTaille']) : null;
             $couleur = isset($item['idCouleur']) ? Couleur::find($item['idCouleur']) : null;
             $batterie = isset($item['idBatterie']) ? Batterie::find($item['idbatterie']) : null;
-            $quantite = $item['quantite'];
+            $quantite = intval($item['quantite']);
+            $prixUnitaire = floatval($article->prix);
+            $prixTotal = $prixTotal + ($article['prix'] * $quantite);
             $panier[] = [
                 'article' => $article,
                 'taille' => $taille,
@@ -95,8 +97,6 @@ class PanierController extends Controller
                 'batterie' => $batterie,
                 'quantite' => $quantite
             ];
-            //On ajoute le prix de cette ligne au prix total 
-            $prixTotal = $prixTotal + $article['prix'] * $quantite;
         };
         //On crée des frais de livraison de 6 euros si le panier est rempli mais qu'il a un nb item < 50 
         if ($prixTotal >= 50 || $prixTotal == 0){
@@ -196,7 +196,7 @@ class PanierController extends Controller
                     'remise' => $nouvelleRemise
                 ];
                 Cookie::queue('codepromo', json_encode($data), 60*24*30);
-                return redirect()->back();
+                return redirect()->back()->with('validPromo', true);
             }
         }
         return redirect()->back()->with('errPromo', true);

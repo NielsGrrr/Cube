@@ -8,13 +8,15 @@
         <h1 class="auth-title">CRÉATION DE COMPTE</h1>
 
         <form method="POST" action="{{ route('register') }}" class="cube-form">
+            <p class="input-help">* Champs obligatoires</p>
+            <br>
             @csrf
 
             <div class="radio-group">
-                <label>Civilité</label>
+                <label for="civilite">Civilité *</label>
                 <div class="radio-options">
                     @foreach($civilites as $civ)
-                        <label>
+                        <label for="civilite-{{ $civ->idcivilite }}">
                             <input type="radio" 
                                    name="civilite" 
                                    value="{{ $civ->idcivilite }}" 
@@ -44,11 +46,12 @@
                 <div class="form-col">
                     <label for="email">E-mail *</label>
                     <input type="email" name="email" value="{{ old('email') }}" class="highlight-input">
+                    <small class="input-help">Format : exemple@domaine.com</small>
                     @error('email') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
 
                 <div class="form-col">
-                    <label for="datenaissance">Date de naissance</label>
+                    <label for="datenaissance">Date de naissance *</label>
                     <input type="date" name="datenaissance" value="{{ old('datenaissance') }}">
                     @error('datenaissance') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>

@@ -1,6 +1,3 @@
-/* resources/css/forms.css */
-
-/* --- 1. STRUCTURE & GRILLE --- */
 form {
     max-width: 100%;
 }
@@ -13,7 +10,6 @@ label {
     color: #444;
 }
 
-/* Grille 2 colonnes */
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -22,12 +18,10 @@ label {
     align-items: start;
 }
 
-/* Force une seule colonne (utile pour login) */
 .form-row.single-col {
     grid-template-columns: 1fr;
 }
 
-/* Colonne verticale (Label + Input + Erreur) */
 .form-col {
     display: flex;
     flex-direction: column;
@@ -35,7 +29,6 @@ label {
     width: 100%;
 }
 
-/* --- 2. CHAMPS TEXTE (Inputs) --- */
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -61,13 +54,11 @@ input:focus {
     ring: 0 !important;
 }
 
-/* Fond jaune pâle pour l'autofill */
 .highlight-input {
     background-color: #fffbe6;
     padding-left: 10px;
 }
 
-/* Texte d'aide */
 .input-help {
     font-size: 0.75rem;
     color: #999;
@@ -75,9 +66,6 @@ input:focus {
     display: block;
 }
 
-/* --- 3. BOUTONS --- */
-
-/* Style de base commun aux boutons */
 .btn-primary,
 .btn-black,
 input[type="submit"],
@@ -91,15 +79,12 @@ button[type="submit"] {
     cursor: pointer;
     transition: background-color 0.2s;
     display: inline-flex;
-    /* Important pour l'alignement */
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    /* Pour les liens <a> */
     text-align: center;
 }
 
-/* BOUTON ROUGE (Action principale) */
 .btn-primary,
 input[type="submit"],
 button[type="submit"] {
@@ -113,7 +98,6 @@ button[type="submit"]:hover {
     background-color: #b0040e;
 }
 
-/* BOUTON NOIR (Action secondaire / Reset) */
 .btn-black {
     background-color: var(--cube-black);
     color: white;
@@ -121,28 +105,22 @@ button[type="submit"]:hover {
 
 .btn-black:hover {
     background-color: #333;
-    /* Un peu plus clair au survol */
 }
 
-/* CONTENEUR D'ACTIONS (Pour l'alignement) */
 .form-actions {
     margin-top: 2rem;
     display: flex;
     justify-content: space-between;
-    /* Écarte les boutons (un à gauche, un à droite) */
     align-items: center;
     flex-wrap: wrap;
-    /* Permet de passer à la ligne sur mobile */
     gap: 1rem;
 }
 
-/* Bouton pleine largeur */
 .btn-full {
     width: 100%;
     margin-top: 0;
 }
 
-/* --- 4. RADIOS (Civilité) --- */
 .radio-group {
     display: flex;
     flex-direction: column;
@@ -151,7 +129,6 @@ button[type="submit"]:hover {
 }
 
 .radio-group>label {
-    text-transform: uppercase;
     margin-bottom: 0.5rem;
 }
 
@@ -182,14 +159,12 @@ button[type="submit"]:hover {
     background: transparent;
 }
 
-/* --- 5. CHECKBOXES --- */
 .checkbox-group {
     margin-top: 1.5rem;
     padding-top: 1rem;
     border-top: 1px solid #eee;
 }
 
-/* Variante clean sans bordure (pour le login) */
 .checkbox-group.clean {
     margin-top: 0;
     padding-top: 0;
@@ -208,7 +183,6 @@ button[type="submit"]:hover {
     font-weight: normal;
 }
 
-/* Ajustement pour la variante clean */
 .checkbox-group.clean label {
     margin-bottom: 0;
     gap: 10px;
@@ -233,9 +207,6 @@ button[type="submit"]:hover {
     color: var(--cube-black);
 }
 
-/* --- 6. PAGE LOGIN / REGISTER (Layout Spécifique) --- */
-
-/* Le conteneur principal qui centre tout */
 .guest-layout {
     min-height: 80vh;
     display: flex;
@@ -247,7 +218,6 @@ button[type="submit"]:hover {
     width: 100%;
 }
 
-/* La carte blanche du formulaire */
 .auth-card {
     width: 100%;
     max-width: 500px;
@@ -257,7 +227,6 @@ button[type="submit"]:hover {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 }
 
-/* Le titre (CONNEXION) */
 .auth-title {
     text-align: center;
     margin-bottom: 2.5rem;
@@ -267,7 +236,6 @@ button[type="submit"]:hover {
     font-style: italic;
 }
 
-/* Ligne d'options (Se souvenir / MDP oublié) */
 .auth-options {
     display: flex;
     justify-content: space-between;
@@ -286,7 +254,6 @@ button[type="submit"]:hover {
     color: var(--cube-black);
 }
 
-/* Footer (Lien inscription) */
 .auth-footer {
     text-align: center;
     margin-top: 2rem;
@@ -314,7 +281,6 @@ button[type="submit"]:hover {
     border-bottom-color: var(--cube-red);
 }
 
-/* --- 7. ALERTES & ERREURS --- */
 .text-danger {
     color: var(--cube-red);
     font-size: 0.8rem;
@@ -336,19 +302,10 @@ button[type="submit"]:hover {
     margin: 0;
 }
 
-/* --- 8. UTILITAIRES DE MARGE --- */
 .mb-2 {
     margin-bottom: 2rem;
 }
 
 .mb-1-5 {
     margin-bottom: 1.5rem;
-}
-
-/* --- 9. RESPONSIVE --- */
-@media (max-width: 768px) {
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
 }

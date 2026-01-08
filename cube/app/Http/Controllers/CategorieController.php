@@ -46,5 +46,43 @@ class CategorieController extends Controller
             
         return view("categorie-millesime", ['millesime' => $millesime]);
     }
-    
+    public function storeCategorie(Request $request)
+    {
+        // 1. Validation des données reçues
+        // 'nom' est obligatoire.
+        // 'cat_idcategorie' peut être null (pour le niveau 1) ou un entier existant (pour 2 et 3).
+        $validated = $request->validate([
+            'nom' => 'required|string|max:150', 
+            'cat_idcategorie' => 'nullable|integer|exists:categorie,idcategorie' 
+        ]);
+
+        try {
+            // 2. Création de l'objet
+            $categorie = new Categorie();
+            
+            $categorie->nomcategorie = $request->input('nom');
+            
+            // Gestion propre du parent (NULL ou ID)
+            // Si le champ est vide ou null, on met explicitement NULL pour SQL
+            $categorie->cat_idcategorie = $request->input('cat_idcategorie') ?: null;
+
+            // 3. Sauvegarde
+            $categorie->save();
+
+            // 4. Réponse JSON pour le JavaScript
+            // Le JS attend 'id' et 'nom' pour créer la nouvelle option dans la liste
+            return response()->json([
+                'id' => $categorie->idcategorie,
+                'nom' => $categorie->nomcategorie,
+                'message' => 'Catégorie créée avec succès'
+            ], 200);
+
+        } catch (\Exception $e) {
+            // En cas d'erreur SQL ou autre, on renvoie une erreur 500 visible dans la console
+            return response()->json([
+                'error' => 'Erreur lors de la sauvegarde : ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
 }

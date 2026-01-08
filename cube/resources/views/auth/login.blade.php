@@ -42,7 +42,7 @@
                 <div class="checkbox-group clean">
                     <label>
                         <input type="checkbox" name="remember">
-                        <span>Se souvenir de moi</span>
+                        <span>Se souvenir de moi</span> <x-infobulle tooltip="Votre session restera active même après la fermeture du navigateur" />
                     </label>
                 </div>
 

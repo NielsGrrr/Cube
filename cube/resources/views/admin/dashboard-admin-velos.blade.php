@@ -5,9 +5,8 @@
     {{-- En-tête : Titre + Bouton d'ajout --}}
     <div class="page-header">
         <h1 class="page-title">Gestion des Vélos</h1>
-        
-        {{-- Le bouton appelle une route pour créer (ou ouvre une modale) --}}
-        <a href="{{ url('/admin/velos/create') }}" class="btn-primary">
+
+        <a href="{{ url('/admin/velos/ajouter') }}" class="btn-primary">
             <span>+</span> Ajouter un nouveau vélo
         </a>
     </div>
@@ -27,18 +26,24 @@
             <tbody>
                 @foreach ($velos as $velo)
                     <tr>
-                        {{-- Image --}}
+                        {{-- Image (Public/img) --}}
                         <td>
-                            @if($velo->image)
-                                <img src="{{ asset($velo->image) }}" alt="Velo" class="table-img">
+                            @if($velo->article && $velo->article->photos->isNotEmpty())
+                                {{-- On ajoute le dossier 'img/' devant le nom du fichier --}}
+                                <img src="{{ asset('img/' . $velo->article->photos->first()->lienphoto) }}" 
+                                     class="table-img" 
+                                     alt="Velo">
                             @else
-                                <div class="table-img" style="display: flex; align-items: center; justify-content: center; color: #9ca3af;">No img</div>
+                                <div style="width: 50px; height: 50px; background: #f3f4f6; color: #9ca3af; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; border-radius: 6px;">
+                                    No IMG
+                                </div>
                             @endif
                         </td>
 
-                        {{-- Nom et Description --}}
+                        {{-- Nom --}}
                         <td>
                             <div style="font-weight: 700; font-size: 1rem;">{{ $velo->nomarticle }}</div>
+                            <div style="font-size: 0.85rem; color: #666;">Ref: {{ $velo->article->reference ?? 'N/A' }}</div>
                         </td>
 
                         {{-- Prix --}}
@@ -46,32 +51,47 @@
                             {{ number_format($velo->prix, 2, ',', ' ') }} €
                         </td>
 
-                        {{-- Stock avec condition de couleur --}}
+                        {{-- Stock --}}
                         <td>
-                            @if($velo->stock > 5)
-                                <span class="badge badge-success">{{ $velo->stock }} en stock</span>
-                            @elseif($velo->stock > 0)
-                                <span class="badge badge-warning">Plus que {{ $velo->stock }}</span>
+                            @if($velo->qtestock > 20)
+                                <span class="badge badge-success">{{ $velo->qtestock }} en stock</span>
+                            @elseif($velo->qtestock > 0)
+                                <span class="badge badge-warning">Plus que {{ $velo->qtestock }}</span>
                             @else
                                 <span class="badge badge-danger">Rupture</span>
                             @endif
                         </td>
 
-                        {{-- Actions --}}
-                        <td style="text-align: right;">
-                            <a href="#" class="action-btn">Éditer</a>
-                            {{-- Tu pourras transformer ceci en formulaire DELETE plus tard --}}
-                            <a href="#" class="action-btn" style="color: #ef4444;">Supprimer</a>
+                        {{-- Actions (Éditer / Supprimer) --}}
+                        <td>
+                            <div class="actions-cell">
+                                {{-- Lien Éditer --}}
+                                <a href="{{ url('/admin/velos/' . $velo->idarticle) }}" class="action-btn">
+                                    Éditer
+                                </a>
+                                
+                                {{-- Formulaire Supprimer --}}
+                                <form action="{{ url('/admin/velos/delete/' . $velo->idarticle) }}" method="POST"
+                                    onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce vélo ?');"
+                                    style="margin: 0;">
+                                    @csrf
+                                    @method('DELETE')
+                                    
+                                    <button type="submit" class="btn-delete">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
-        
-        {{-- Si aucun vélo n'existe --}}
+
+        {{-- Message si vide --}}
         @if($velos->isEmpty())
             <div style="padding: 40px; text-align: center; color: #6b7280;">
-                Aucun vélo trouvé. Commencez par en ajouter un !
+                Aucun vélo trouvé.
             </div>
         @endif
     </div>

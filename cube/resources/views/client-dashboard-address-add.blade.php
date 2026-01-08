@@ -1,27 +1,27 @@
 @extends('layouts.dashboard')
 
+{{-- Page d'ajout d'adresses --}}
 @section('dashboard-content')
     <link rel="stylesheet" href="{{ asset('css/address-autocomplete.css') }}">
 
     <h1>AJOUTER UNE ADRESSE</h1>
 
+    {{-- Formulaire d'ajout d'adresse --}}
     <div class="cube-form">
         <form method="post" action="{{ url('mon-compte/adresses/save') }}">
             @csrf
 
+            {{-- Recherche d'adresse via API gouv--}}
             <div class="search-container">
                 <label for="search" class="search-label">Rechercher une adresse (Automatique)</label>
-                
-                <input type="text" 
-                       id="search" 
-                       placeholder="Commencez à taper votre adresse..." 
-                       autocomplete="off">
+
+                <input type="text" id="search" placeholder="Commencez à taper votre adresse..." autocomplete="off">
 
                 <ul id="suggestions"></ul>
             </div>
 
             <hr class="form-separator">
-            
+
             <div class="form-row">
                 <div class="form-col">
                     <label>Rue *</label>
@@ -52,6 +52,7 @@
         </form>
     </div>
 
+    {{-- Script de recherche d'adresse via API gouv --}}
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const searchInput = document.getElementById('search');
@@ -79,7 +80,7 @@
 
                             if (data.features.length > 0) {
                                 suggestionsList.style.display = 'block';
-                                
+
                                 data.features.forEach(feature => {
                                     const li = document.createElement('li');
                                     li.classList.add('suggestion-item');
@@ -90,7 +91,7 @@
                                         villeInput.value = feature.properties.city;
                                         cpInput.value = feature.properties.postcode;
                                         paysInput.value = "France";
-                                        
+
                                         searchInput.value = feature.properties.label;
                                         suggestionsList.style.display = 'none';
                                     });
@@ -105,7 +106,7 @@
                 }, 300);
             });
 
-            document.addEventListener('click', function(e) {
+            document.addEventListener('click', function (e) {
                 if (e.target !== searchInput && e.target !== suggestionsList) {
                     suggestionsList.style.display = 'none';
                 }

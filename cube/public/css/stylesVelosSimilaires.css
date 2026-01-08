@@ -1,18 +1,21 @@
 .similaireGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    display: flex;
+    flex-wrap: wrap;
     gap: 30px;
+    justify-content: flex-start;
+    width: 100%;
 }
 
 .similaireCard {
-    background: white;
-    border: 1px solid #eee;
+    background-color: white;
+    border: 1px solid #e0e0e0;
     padding: 20px;
-    position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    align-items: center;
+    text-align: center;
+    width: 300px; 
+    transition: all 0.3s ease;
 }
 
 .badgeNew {

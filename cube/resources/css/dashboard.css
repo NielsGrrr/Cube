@@ -1,17 +1,13 @@
-/* resources/css/dashboard.css */
-
-/* --- 1. LAYOUT GLOBAL --- */
 .dashboard-container {
     display: flex;
-    min-height: calc(100vh - 80px); /* Full height minus header */
+    min-height: calc(100vh - 80px);
     background-color: var(--cube-gray-bg);
     width: 100%;
 }
 
-/* --- 2. SIDEBAR NOIRE (GAUCHE) --- */
 .dashboard-sidebar {
-    width: 300px; /* Fixed width */
-    flex-shrink: 0; /* Don't shrink */
+    width: 300px;
+    flex-shrink: 0;
     background-color: var(--cube-black);
     color: white;
     padding: 3rem 0;
@@ -19,7 +15,6 @@
     flex-direction: column;
 }
 
-/* User Info */
 .dashboard-sidebar .user-info {
     padding: 0 2rem;
     margin-bottom: 4rem;
@@ -30,7 +25,7 @@
     color: white;
     margin-bottom: 0.5rem;
     font-style: normal;
-    text-transform: none; /* Respect case (Niels S.) */
+    text-transform: none;
     font-weight: 700;
 }
 
@@ -49,7 +44,6 @@
     color: white;
 }
 
-/* Navigation Menu */
 .dashboard-sidebar nav ul {
     list-style: none;
     padding: 0;
@@ -62,7 +56,7 @@
     align-items: center;
     padding: 1rem 2rem;
     color: white;
-    font-weight: 900; /* Extra Bold */
+    font-weight: 900;
     font-style: italic;
     font-size: 1.1rem;
     text-transform: uppercase;
@@ -71,14 +65,12 @@
     border-left: 0px solid transparent;
 }
 
-/* Hover & Active State */
 .dashboard-sidebar nav ul li a:hover,
 .dashboard-sidebar nav ul li a.active {
     color: var(--cube-red);
     background-color: rgba(255, 255, 255, 0.05);
 }
 
-/* Arrow right (>) */
 .dashboard-sidebar nav ul li a::after {
     content: '›';
     font-size: 1.5rem;
@@ -87,22 +79,17 @@
     line-height: 1;
 }
 
-/* --- 3. CONTENU PRINCIPAL (DROITE) --- */
 .dashboard-content-area {
     flex-grow: 1;
     padding: 3rem 4rem;
-    background-color: var(--cube-gray-bg); /* Use variable for consistency */
+    background-color: var(--cube-gray-bg);
 }
 
-/* Optional: If you want forms inside dashboard to be white cards */
 .dashboard-content-area form {
     background-color: white;
     padding: 2rem;
-    /* Optional shadow or border if you want a card look */
-    /* box-shadow: 0 2px 10px rgba(0,0,0,0.03); */
 }
 
-/* Page Title */
 .dashboard-content-area h1 {
     font-size: 2rem;
     color: var(--cube-black);
@@ -111,7 +98,6 @@
     font-weight: 900;
 }
 
-/* Breadcrumb (ACCUEIL > VOTRE COMPTE) */
 .dashboard-breadcrumb {
     font-size: 0.75rem;
     font-weight: 700;
@@ -119,14 +105,19 @@
     color: #888;
     margin-bottom: 2rem;
 }
-.dashboard-breadcrumb a { color: #888; text-decoration: none; }
-.dashboard-breadcrumb .current { color: var(--cube-black); }
 
+.dashboard-breadcrumb a {
+    color: #888;
+    text-decoration: none;
+}
 
-/* --- 4. DASHBOARD HOME GRID (4 Cartes) --- */
+.dashboard-breadcrumb .current {
+    color: var(--cube-black);
+}
+
 .dashboard-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* 2 equal columns */
+    grid-template-columns: 1fr 1fr;
     gap: 2rem;
     margin-bottom: 2rem;
 }
@@ -136,7 +127,6 @@
     max-width: 50%;
 }
 
-/* White Card Style */
 .dashboard-card {
     background-color: white;
     padding: 3rem 2rem;
@@ -146,7 +136,7 @@
     justify-content: center;
     text-align: center;
     min-height: 220px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
     transition: transform 0.2s;
 }
 
@@ -190,7 +180,10 @@
     align-items: center;
     gap: 5px;
 }
-.card-link:hover { text-decoration: underline; }
+
+.card-link:hover {
+    text-decoration: underline;
+}
 
 .card-link .arrow {
     color: var(--cube-red);
@@ -203,7 +196,8 @@
     color: var(--cube-black);
 }
 
-.card-title-link, .card-title-text {
+.card-title-link,
+.card-title-text {
     font-weight: 900;
     text-transform: uppercase;
     font-size: 1rem;
@@ -211,8 +205,6 @@
     text-decoration: none;
 }
 
-
-/* --- 5. PAGE ADRESSES (Cartes spécifiques) --- */
 .address-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -225,14 +217,14 @@
     padding: 2rem;
     border: 1px solid #e5e5e5;
     position: relative;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
 }
 
 .address-card h3 {
     font-size: 1.1rem;
     margin-bottom: 1.5rem;
     color: var(--cube-black);
-    font-style: normal; /* Not italic */
+    font-style: normal;
 }
 
 .address-details {
@@ -260,14 +252,14 @@
     transition: color 0.2s;
 }
 
-.action-btn.edit:hover, .action-btn.delete:hover {
+.action-btn.edit:hover,
+.action-btn.delete:hover {
     text-decoration: underline;
     color: var(--cube-red);
 }
 
-/* Bouton "Créer une adresse" (Style spécifique large) */
 .btn-create-address {
-    background-color: #d9534f; /* Red-Orange from screenshot */
+    background-color: #d9534f;
     color: white;
     padding: 1rem 2rem;
     font-weight: 600;
@@ -279,11 +271,17 @@
     border: none;
     transition: background 0.2s;
 }
-.btn-create-address:hover { background-color: var(--cube-red); }
-.btn-create-address::before { content: '+'; font-size: 1.2rem; font-weight: bold; }
 
+.btn-create-address:hover {
+    background-color: var(--cube-red);
+}
 
-/* --- 6. FORMULAIRE ADRESSE (Autocomplete) --- */
+.btn-create-address::before {
+    content: '+';
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
 .search-container {
     position: relative;
     margin-bottom: 2rem;
@@ -303,7 +301,7 @@
     z-index: 1000;
     max-height: 250px;
     overflow-y: auto;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
     display: none;
 }
 
@@ -330,28 +328,32 @@
     padding: 15px;
     font-weight: bold;
 }
+
 #search:focus {
     border-color: var(--cube-black);
     outline: none;
 }
 
-
-/* --- RESPONSIVE MOBILE --- */
 @media (max-width: 900px) {
     .dashboard-container {
         flex-direction: column;
     }
+
     .dashboard-sidebar {
         width: 100%;
         height: auto;
         padding: 2rem 0;
     }
+
     .dashboard-content-area {
         padding: 2rem;
     }
-    .dashboard-grid, .address-list {
+
+    .dashboard-grid,
+    .address-list {
         grid-template-columns: 1fr;
     }
+
     .dashboard-grid.single-row {
         max-width: 100%;
     }

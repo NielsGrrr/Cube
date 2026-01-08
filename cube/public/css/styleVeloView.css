@@ -26,7 +26,6 @@
     background-color : #EFEFEF;
     padding: 30px;
     min-width: 350px;
-
     position: sticky;
     top: 20px;
     height: fit-content;
@@ -62,7 +61,8 @@
     height: 100%;
     object-fit: contain;
 }
-.carousel-slide img:hover{
+
+.carousel-slide img:hover {
     cursor: zoom-in;
 }
 
@@ -157,7 +157,8 @@
 
 .caracteristiques,
 #desc,
-#resume {
+#resume,
+.tableResponsive {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.4s ease-out, padding 0.4s ease-out;
@@ -168,7 +169,8 @@
 
 .caracteristiques.show,
 #desc.show,
-#resume.show {
+#resume.show,
+.tableResponsive.show {
     max-height: 3000px;
     padding: 1.5rem;
     border-top: 1px solid #e0e0e0;
@@ -234,35 +236,6 @@
     margin-bottom: 1rem;
 }
 
-@media (max-width: 768px) {
-    .titreficheTechnique {
-        font-size: 1rem;
-        padding: 1rem;
-    }
-    
-    .titreficheTechnique::after {
-        right: 1rem;
-        font-size: 1.5rem;
-    }
-    
-    .caracteristique-nom,
-    .caracteristique-valeur {
-        display: block;
-        width: 100%;
-        padding: 0.5rem 0;
-    }
-    
-    .caracteristique-nom {
-        font-weight: 600;
-        padding-bottom: 0.3rem;
-    }
-    
-    .caracteristique-valeur {
-        padding-top: 0;
-        padding-bottom: 0.8rem;
-    }
-}
-
 .image-modal {
     display: none;
     position: fixed;
@@ -286,6 +259,17 @@
     max-height: 90%;
     object-fit: contain;
     animation: zoomIn 0.3s;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+    user-select: none;
+}
+
+.modal-content.zoomed {
+    cursor: grab;
+}
+
+.modal-content.zoomed:active {
+    cursor: grabbing;
 }
 
 @keyframes zoomIn {
@@ -341,39 +325,25 @@
     right: 20px;
 }
 
-.modal-content {
-    max-width: 90%;
-    max-height: 90%;
-    object-fit: contain;
-    animation: zoomIn 0.3s;
-    cursor: zoom-in;
-    transition: transform 0.3s ease;
-    user-select: none;
-}
-
-.modal-content.zoomed {
-    cursor: grab;
-}
-
-.modal-content.zoomed:active {
-    cursor: grabbing;
-}
-
-#veloSimilaireContainer {
+#velosSimilairesContainer {
+    width: 100%;
     max-width: 1400px;
     margin: 0 auto;
-    padding: 0 20px 40px 20px;
-    background: white;
+    padding: 0 20px;
+    box-sizing: border-box;
+    margin-top: 50px;
+    margin-bottom: 5px;
 }
 
-.veloSimilaireSection {
-    width: 100%;
-    margin-top: 40px;;
-    padding-top: 40px;
-    border-top: 1px solid #e0e0e0;
+#velosSimilairesContainer h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    padding-left: 10px;
 }
 
-/* Bouton 360° sur le carrousel */
 .btn-360 {
     position: absolute;
     bottom: 60px;
@@ -406,12 +376,6 @@
     height: 24px;
 }
 
-/* Positionne le bouton sur le carrousel */
-.carousel {
-    position: relative;
-}
-
-/* Modal 360° */
 .modal-360 {
     display: none;
     position: fixed;
@@ -584,40 +548,8 @@
     color: #666;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .btn-360 {
-        bottom: 50px;
-        right: 10px;
-        padding: 10px 15px;
-        font-size: 14px;
-    }
-    
-    .btn-360 svg {
-        width: 20px;
-        height: 20px;
-    }
-    
-    .modal-360-content {
-        width: 95%;
-        margin: 10px;
-    }
-    
-    .modal-360-header {
-        padding: 15px 20px;
-    }
-    
-    .modal-360-header h3 {
-        font-size: 1.1rem;
-    }
-}
-
-/* GEOMETRIE */
-
-.geometrieContainer {
+.tableResponsive {
     width: 100%;
-    margin-top: 40px;
-    margin-bottom: 60px;
     font-family: 'Montserrat', sans-serif;
 }
 
@@ -625,7 +557,6 @@
     overflow-x: auto;
     border: 1px solid #eee;
 }
-
 
 .tableGeo {
     width: 100%;
@@ -677,6 +608,67 @@
 .tableGeo tbody tr:hover {
     background-color: #fafafa;
 }
+
 .tableGeo tbody tr:hover td.geoLabel {
     background-color: #fafafa;
+}
+
+@media (max-width: 768px) {
+    .titreficheTechnique {
+        font-size: 1rem;
+        padding: 1rem;
+    }
+    
+    .titreficheTechnique::after {
+        right: 1rem;
+        font-size: 1.5rem;
+    }
+    
+    .caracteristique-nom,
+    .caracteristique-valeur {
+        display: block;
+        width: 100%;
+        padding: 0.5rem 0;
+    }
+    
+    .caracteristique-nom {
+        font-weight: 600;
+        padding-bottom: 0.3rem;
+    }
+    
+    .caracteristique-valeur {
+        padding-top: 0;
+        padding-bottom: 0.8rem;
+    }
+    
+    .btn-360 {
+        bottom: 50px;
+        right: 10px;
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    .btn-360 svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .modal-360-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .modal-360-header {
+        padding: 15px 20px;
+    }
+    
+    .modal-360-header h3 {
+        font-size: 1.1rem;
+    }
+}
+
+#calculateurTailleContainer {
+    width: 100%;
+    clear: both;
+    background-color: #f0f0f0;
 }

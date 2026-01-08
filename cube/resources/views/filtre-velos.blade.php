@@ -53,9 +53,10 @@
     min-width: 250px;
     border: 1px solid #ddd;
  
+    visibility: hidden;
     display: none; 
     opacity: 0;
-    transition: opacity 0.2s ease-in-out;
+    transition: all 0.2s ease-in-out;
 }
 
 
@@ -78,6 +79,12 @@
     background-color: #f5f5f5;
 }
 
+.dropdown:hover .dropdown-menu {
+        display: block;
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+    }
 
 
 </style>

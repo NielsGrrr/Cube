@@ -15,6 +15,8 @@ use App\Http\Controllers\SiteController;
 use App\Http\Controllers\ModeleController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\StripeController;
+use App\Http\Controllers\BotManController;
+use App\Http\Controllers\AideController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +28,21 @@ use App\Http\Controllers\StripeController;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+
+Route::match(['get', 'post'], '/botman', [BotManController::class, 'handle']);
+
+Route::get('/test-mistral', function() {
+    $mistral = app(\App\Services\MistralService::class);
+    $context = app(\App\Services\ContextService::class);
+    
+    $smartContext = $context->getSmartContext("Bonjour, quels vélos avez-vous ?");
+    $response = $mistral->chat("Bonjour, quels vélos avez-vous ?", [], $smartContext);
+    
+    return response()->json([
+        'response' => $response,
+        'context_length' => strlen($smartContext),
+    ]);
+});
 
 Route::get('/', [SiteController::class, "index"]);
 Route::get('/contact', [SiteController::class, 'contact']);
@@ -59,6 +76,14 @@ Route::middleware('auth')->group(function () {
 Route::middleware('admin')->group(function () {
     Route::get('/admin', [AdminController::class, 'dashboard']);
     Route::get('/admin/velos', [AdminController::class, 'velos']);
+    Route::get('/admin/velos/ajouter', [AdminController::class, 'veloAdd']);
+    Route::post('/admin/velos/create', [VeloController::class, 'store']);
+    Route::post('/admin/quick-create/modele', [ModeleController::class, 'storeModele']);
+    Route::post('/admin/quick-create/categorie', [CategorieController::class, 'storeCategorie']);
+    Route::get('/admin/velos/{id}', [AdminController::class, 'veloEdit']);
+    Route::post('/admin/velos/update/{id}', [VeloController::class, 'update']);
+    Route::delete('/admin/velos/delete/{id}', [VeloController::class, 'delete']);
+    Route::get('/admin/accessoires', [AdminController::class, 'accessoires']);
     Route::get('/client/list', [ClientController::class, "index"]);
 });
 
@@ -84,13 +109,13 @@ Route::get('/Vélos Électriques/{id}', [VeloController::class, "showByCategory"
 
 Route::get('/modele', [ModeleController::class, "FoncModele"]);
 
-
+Route::get('/commande/{id}', [ClientController::class, 'show'])->name('commande.show');
 Route::get('/Accessoires', [AccessoireController::class, "index"])->name('accessoires.index');
 Route::get('/Accessoires/{id}', [AccessoireController::class, "showByCategory"])->name('accessoires.category');
 
 
 
-Route::get('/panier', [PanierController::class, 'index']);
+Route::get('/panier', [PanierController::class, 'index'])->name('panier.index');
 Route::post('/panier/addVelo', [PanierController::class, 'addVelo'])->name('panier.addVelo');
 Route::post('/panier/addAccessoire', [PanierController::class, 'addAccessoire'])->name('panier.addAccessoire');
 Route::post('/panier/addQuantite/{idarticle}/{idCouleur}/{idTaille}', [PanierController::class, 'addQuantite'])->name('panier.plus');
@@ -101,5 +126,9 @@ Route::post('/panier/codePromo', [PanierController::class, 'codePromo'])->name('
 
 Route::get('/paiement', [StripeController::class, 'index'])->name('paiement.index');
 Route::get('/paiement/success', [StripeController::class, 'success'])->name('paiement.succes');
+Route::get('/paiement/echec', [StripeController::class, 'echec'])->name('paiement.echec');
+
+
+Route::get('/aide', [AideController::class, 'index']);
 
 require __DIR__ . '/auth.php';

@@ -21,12 +21,11 @@ class Article extends Model
     {
         return $this->belongsToMany(
             MotCle::class,
-            'faitreferencea', 
+            'faitreferencea',
             'idarticle',      
             'idmotcle'       
         );
     }
-
 
     public function accessoire() {
         return $this->belongsTo(Velo::class, 'reference', 'reference');

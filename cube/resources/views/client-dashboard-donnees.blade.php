@@ -1,10 +1,10 @@
 @extends('layouts.dashboard')
 
+{{-- Page de gestion des données personnelles --}}
 @section('dashboard-content')
 
     <div class="gdpr-container">
 
-        {{-- FIL D'ARIANE --}}
         <div class="dashboard-breadcrumb">
             <a href="{{ url('/') }}">ACCUEIL</a>
             <span class="separator">></span>

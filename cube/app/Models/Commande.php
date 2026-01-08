@@ -13,7 +13,14 @@ class Commande extends Model
     protected $primaryKey = 'idcommande';
     public $timestamps = false;
 
-    
+    protected $fillable = [
+        'idnommagasin', 
+        'idmodelivraison', 
+        'idadresse', 
+        'adr_idadresse', 
+        'idclient', 
+        'fraisdeport'
+    ];
 
     public function magasin()
     {
@@ -25,11 +32,7 @@ class Commande extends Model
         return $this->belongsTo(Client::class, 'idclient');
     }
 
-    public function adresselivraison()
-    {
-        return $this->belongsTo(AdresseLivraison::class, 'idadresse');
-    }
-
+  
     public function adressefacturation()
     {
         return $this->belongsTo(AdresseFacturation::class, 'adr_idadresse');
@@ -40,6 +43,12 @@ class Commande extends Model
     }
     public function articles()
     {
-        return $this->belongsToMany(Article::class, 'estcomposeede', 'idcommande', 'idarticle');
+        return $this->belongsToMany(Article::class, 'lignepanier', 'idcommande', 'idarticle')
+            ->withPivot('qtepanier');
+    }
+
+    public function histo()
+    {
+        return $this->belongsToMany(DateHisto::class, 'Est', 'idcommande', 'iddate');
     }
 }

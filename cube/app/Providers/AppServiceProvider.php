@@ -14,7 +14,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(MistralService::class);
+        $this->app->singleton(ContextService::class);
     }
 
     /**

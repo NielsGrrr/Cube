@@ -1,5 +1,6 @@
 @extends('layouts.dashboard')
 
+{{-- Page de modification des données personnelles --}}
 @section('dashboard-content')
 @php
     $client = Auth::user();

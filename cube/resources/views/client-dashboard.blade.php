@@ -57,10 +57,13 @@
                 <a href="{{ url('/mon-compte/donnees') }}" class="card-title-link">
                     MES DONNÉES PERSONNELLES
                 </a>
-                <a href="{{ url('/mon-compte/delete') }}" class="text-danger" "
-                            onclick=" return confirm('ATTENTION : Cette action est irréversible.\n\nÊtes-vous sûr de
-                    vouloir supprimer définitivement votre compte et toutes vos données ?');">
-                    Demander la suppression de mes données
+                <a href="{{ url('/mon-compte/reinitialiser-mdp') }}" class="card-link">
+                    Réinitialiser mon mot de passe
+                </a>
+                <a href="{{ url('/mon-compte/delete') }}" 
+                class="text-danger" 
+                onclick="return confirm('ATTENTION : Cette action est irréversible.\n\nÊtes-vous sûr de vouloir supprimer définitivement votre compte et toutes vos données ?');">
+                    Supprimer définitivement mon compte client
                 </a>
             </div>
         </div>

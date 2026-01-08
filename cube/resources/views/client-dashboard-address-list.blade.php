@@ -1,12 +1,13 @@
 @extends('layouts.dashboard')
 
+{{-- Page de liste des adresses --}}
 @section('dashboard-content')
 
     <div class="address-list">
         @foreach($client->adresses as $adresse)
             <div class="address-card">
                 <h3>MON ADRESSE</h3>
-                
+
                 <div class="address-details">
                     <strong>{{ $client->prenomclient }} {{ $client->nomclient }}</strong><br>
                     {{ $adresse->rue }}<br>
@@ -15,13 +16,14 @@
                 </div>
 
                 <div class="address-actions">
-                    <a href="{{ url('/mon-compte/adresses/edit/'.$adresse->idadresse) }}" class="action-btn edit">
+                    {{-- Mettre à jour une adresse --}}
+                    <a href="{{ url('/mon-compte/adresses/edit/' . $adresse->idadresse) }}" class="action-btn edit">
                         Mettre à jour
                     </a>
-                    
-                    <a href="{{ url('/mon-compte/adresses/delete/'.$adresse->idadresse) }}" 
-                       class="action-btn delete"
-                       onclick="return confirm('Supprimer cette adresse ?')">
+
+                    {{-- Supprimer une adresse --}}
+                    <a href="{{ url('/mon-compte/adresses/delete/' . $adresse->idadresse) }}" class="action-btn delete"
+                        onclick="return confirm('Supprimer cette adresse ?')">
                         Supprimer
                     </a>
                 </div>
@@ -29,6 +31,7 @@
         @endforeach
     </div>
 
+    {{-- Ajouter une adresse --}}
     <a href="{{ url('/mon-compte/adresses/ajouter') }}" class="btn-create-address">
         Créer une nouvelle adresse
     </a>

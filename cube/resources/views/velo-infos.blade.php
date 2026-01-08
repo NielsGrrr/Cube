@@ -27,7 +27,7 @@
     <div class="sizeSection">
         <div class="sizeHeader">
             <h3>TAILLE</h3>
-            <a href="#">QUELLE EST MA TAILLE DE CADRE ?</a>
+            <a href="#calculateurTailleContainer" class="scroll-Link">QUELLE EST MA TAILLE DE CADRE ?</a>
         </div>
         <div id="sizeButtons">
             @foreach($infos->tailles->unique('idtaille') as $taille)
@@ -48,18 +48,26 @@
 
     {{-- DISPONIBILITE --}}
     <div id="dispoSection">
-        <div>
+        <div class="dispoRow">
             @if($infos->disponibiliteenligne)
-                <span>Disponible en ligne</span>             
+                <span class="textGreen">● Disponible en ligne </span>
+                
+                <x-infobulle tooltip="Ce vélo est disponible à la vente sur notre site web !"/>
             @else
-                <span>Indisponible en ligne</span>
+                <span class="textRed">● Indisponible en ligne</span>
+
+                <x-infobulle tooltip="Ce vélo n'est pas disponible à la vente sur notre site web."/>
             @endif
         </div>
-        <div>
+        <div class="dispoRow">
             @if($infos->magasins->isNotEmpty())
-                <span>Disponible en magasin</span>
+                <span class="textGreen">● Disponible en magasin</span>
+
+                <x-infobulle tooltip="Ce vélo est disponible à la vente dans au moins un de nos magasins partenaires !"/>
             @else
-                <span>Indisponible en magasin</span>
+                <span class="textRed">● Indisponible en magasin</span>
+
+                <x-infobulle tooltip="Ce vélo n'est disponible à la vente dans aucun de nos magasins partenaires."/>
             @endif
         </div>
     </div>
@@ -81,6 +89,16 @@
             VOIR LES DISPONIBILITÉS 
         </button>
     </div>
+
+    @if(session('produitAdd'))
+        <div class="popup-validation">
+            <p>✅ {{ session('produitAdd') }}</p>
+            <div class="popup-actions">
+                <a href="{{ route('panier.index') }}" class="btn-link">Voir le panier</a>
+                <a href="#" onclick="this.parentElement.parentElement.style.display='none'; return false;" class="btn-close">Continuer</a>
+            </div>
+        </div>
+    @endif
 
     <hr>
 

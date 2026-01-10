@@ -113,7 +113,7 @@
         <select name="idtaille" required style="width: 100%; padding: 10px; border: 1px solid #ddd;">
             <option value="">-- Choisir une taille --</option>
             @foreach($tailles as $t)
-                <option value="{{ $t->idtaille }}">{{ $t->nomtaille ?? $t->taille ?? 'Taille '.$t->idtaille }}</option>
+                <option value="{{ $t->idtaille }}">{{ $t->libelletaille }}</option>
             @endforeach
         </select>
     </div>

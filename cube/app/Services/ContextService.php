@@ -31,11 +31,9 @@ class ContextService
                 'client_id' => $client ? $client->idclient : null
             ]);
 
-            // Toujours inclure les infos générales
             $context[] = "# INFORMATIONS GÉNÉRALES\n" . $this->getGeneralSiteInfo();
             $context[] = "# FAQ\n" . $this->getDefaultFAQ();
 
-            // Vérifier d'abord les commandes
             if ($this->isAboutCommands($questionLower)) {
                 Log::info('Détection: question sur les commandes');
                 
@@ -54,7 +52,6 @@ class ContextService
                     $context[] = "# INFORMATION\nLe client n'est pas connecté. Pour consulter vos commandes, veuillez vous connecter à votre compte.";
                 }
             }
-            // Autres détections
             elseif ($this->isAboutElectricBikes($questionLower)) {
                 Log::info('Détection: vélos électriques');
                 $context[] = "# VÉLOS ÉLECTRIQUES\n" . $this->getElectricBikesInfo();
@@ -95,8 +92,7 @@ class ContextService
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
-            
-            // Retourner un contexte minimal en cas d'erreur
+
             return $this->getGeneralSiteInfo() . "\n\n" . $this->getDefaultFAQ();
         }
     }
@@ -122,8 +118,7 @@ class ContextService
     {
         try {
             Log::info('Récupération commandes client', ['client_id' => $client->idclient]);
-            
-            // Vérifier d'abord si des commandes existent
+
             $count = Commande::where('idclient', $client->idclient)->count();
             
             Log::info('Nombre de commandes trouvées', ['count' => $count]);
@@ -131,9 +126,7 @@ class ContextService
             if ($count === 0) {
                 return "Aucune commande trouvée pour ce client.\n\nVous pouvez passer votre première commande en parcourant notre catalogue !";
             }
-
-            // Récupérer les commandes SANS les relations d'abord pour tester
-            $commandes = Commande::where('idclient', $client->idclient)
+                $commandes = Commande::where('idclient', $client->idclient)
                 ->orderBy('idcommande', 'desc')
                 ->limit(5)
                 ->get();
@@ -144,14 +137,12 @@ class ContextService
             foreach ($commandes as $commande) {
                 $info .= "━━━━━━━━━━━━━━━━━━━━\n";
                 $info .= "• **Commande #" . $commande->idcommande . "**\n";
-                
-                // Frais de port
+
                 if ($commande->fraisdeport !== null) {
                     $frais = $commande->fraisdeport > 0 ? "{$commande->fraisdeport}€" : "Gratuit";
                     $info .= "  Frais de port: {$frais}\n";
                 }
-                
-                // Essayer de récupérer le mode de livraison (peut échouer)
+
                 try {
                     if ($commande->modeLivraison) {
                         $info .= "  Mode: {$commande->modeLivraison->nommodelivraison}\n";
@@ -159,8 +150,7 @@ class ContextService
                 } catch (\Exception $e) {
                     Log::warning('Relation modeLivraison échouée', ['error' => $e->getMessage()]);
                 }
-                
-                // Articles via query builder (plus sûr)
+
                 try {
                     $articles = DB::table('lignepanier')
                         ->join('article', 'lignepanier.idarticle', '=', 'article.idarticle')

@@ -89,7 +89,7 @@
             {{-- CAS VIDE --}}
             <div class="empty-state">
                 <p>Vous n'avez pas encore passé de commande.</p>
-                <a href="{{ url('/Velos') }}" class="btn-primary">DÉCOUVRIR NOS VÉLOS</a>
+                <a href="{{ url('/Vélos') }}" class="btn-primary">DÉCOUVRIR NOS VÉLOS</a>
             </div>
         @endif
     </div>

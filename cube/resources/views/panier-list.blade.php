@@ -68,7 +68,7 @@
                         <p>{{$prixTotal }} €</p> 
                     </div>
                     <div class="ligneRecap">
-                        <h2 style="white-space: nowrap; display: flex; align-items: center;">
+                        <h2 style="white-space: nowrap; display: flex; align-items: center; gap: 10px;">
                             Remise
                             <x-infobulle style="display: inline-block;" tooltip="La remise est calculée à partir du code promo sélectionné"/>
                         </h2>
@@ -76,9 +76,9 @@
                     </div>
                     <div class="ligneRecap">
                         
-                        <h2 style="white-space: nowrap; display: flex; align-items: center;">
+                        <h2 style="white-space: nowrap; display: flex; align-items: center; gap: 10px;">
                             Livraison
-                            <x-infobulle style="display: inline-block;" tooltip="Frais de port calculés à partir de la valeur de votre panier (offerts dès 50€)"/>
+                            <x-infobulle style="display: inline-block;" tooltip="Frais de port selon montant du panier (offerts dès 50€)"/>
                         </h2>
                         <p>{{$fraisLivraison}} €</p>
                     </div>
@@ -98,9 +98,9 @@
             </div>
             
             <div class="sDivPanier">
-                <h1 style="white-space: nowrap; display: flex; align-items: center;">
-                    Code promo 
-                    <x-infobulle style="display: inline-block;" tooltip="Un code promo offre une remise sur votre panier (non cumulable)"/>
+                <h1 style="white-space: nowrap; display: flex; align-items: center; gap: 10px;">
+                    Code promo
+                    <x-infobulle style="display: inline-block;" tooltip="Applique une remise sur votre panier (non cumulable)"/>
                 </h1>
                 <div>
                     <form action="{{ route('panier.codepromo') }}" method="POST">

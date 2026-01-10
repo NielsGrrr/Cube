@@ -31,13 +31,13 @@
             <div class="form-row">
                 <div class="form-col">
                     <label for="prenom">Prénom *</label>
-                    <input type="text" name="prenom" value="{{ old('prenom') }}">
+                    <input type="text" name="prenom" value="{{ old('prenom') }}" placeholder="Votre prénom">
                     @error('prenom') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
 
                 <div class="form-col">
                     <label for="nom">Nom *</label>
-                    <input type="text" name="nom" value="{{ old('nom') }}">
+                    <input type="text" name="nom" value="{{ old('nom') }}" placeholder="Votre nom">
                     @error('nom') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
             </div>
@@ -45,7 +45,7 @@
             <div class="form-row">
                 <div class="form-col">
                     <label for="email">E-mail *</label>
-                    <input type="email" name="email" value="{{ old('email') }}" class="highlight-input">
+                    <input type="email" name="email" value="{{ old('email') }}" class="highlight-input" placeholder="Votre e-mail">
                     <small class="input-help">Format : exemple@domaine.com</small>
                     @error('email') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
@@ -60,7 +60,7 @@
             <div class="form-row">
                 <div class="form-col">
                     <label for="motdepasse">Mot de passe *</label>
-                    <input type="password" name="motdepasse">
+                    <input type="password" name="motdepasse" placeholder="Votre mot de passe">
                     <small class="input-help">Au moins 12 caractères</small>
                     <small class="input-help">Au moins une majuscule</small>
                     <small class="input-help">Au moins une minuscule</small>
@@ -71,7 +71,7 @@
             
                 <div class="form-col">
                     <label for="motdepasse_confirmation">Confirmer le mot de passe *</label>
-                    <input type="password" name="motdepasse_confirmation">
+                    <input type="password" name="motdepasse_confirmation" placeholder="Confirmer votre mot de passe">
                     @error('motdepasse_confirmation') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
             </div>

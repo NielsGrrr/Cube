@@ -31,13 +31,13 @@ use App\Http\Controllers\AideController;
 
 Route::match(['get', 'post'], '/botman', [BotManController::class, 'handle']);
 
-Route::get('/test-mistral', function() {
+Route::get('/test-mistral', function () {
     $mistral = app(\App\Services\MistralService::class);
     $context = app(\App\Services\ContextService::class);
-    
+
     $smartContext = $context->getSmartContext("Bonjour, quels vélos avez-vous ?");
     $response = $mistral->chat("Bonjour, quels vélos avez-vous ?", [], $smartContext);
-    
+
     return response()->json([
         'response' => $response,
         'context_length' => strlen($smartContext),
@@ -47,6 +47,7 @@ Route::get('/test-mistral', function() {
 Route::get('/', [SiteController::class, "index"]);
 Route::get('/contact', [SiteController::class, 'contact']);
 Route::post('/contact/message', [SiteController::class, 'message']);
+Route::get('/cgu', [SiteController::class, 'cgu']);
 
 Route::get('/dashboard', function () {
     return redirect('/mon-compte');
@@ -130,5 +131,6 @@ Route::get('/paiement/echec', [StripeController::class, 'echec'])->name('paiemen
 
 
 Route::get('/aide', [AideController::class, 'index']);
+Route::get('/politique-confidentialite', [AideController::class, 'confidentialite']);
 
 require __DIR__ . '/auth.php';

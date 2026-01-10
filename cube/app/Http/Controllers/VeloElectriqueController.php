@@ -23,7 +23,8 @@ class VeloElectriqueController extends Controller
         $categoriesIds = array_merge([$categorieId], $sousCategories);
         
         $query->whereIn('idcategorie', $categoriesIds);
-    }
+        
+        }
 
         $sort = $request->get('tri', 'default');
 
@@ -49,7 +50,7 @@ class VeloElectriqueController extends Controller
         }
 
       
-        $velosElectriques = $query->with(['categorie', 'millesime', 'couleur'])->get();
+        $velosElectriques = $query->with(['categorie', 'millesime', 'couleur', 'article.photos'])->get();
 
 
    

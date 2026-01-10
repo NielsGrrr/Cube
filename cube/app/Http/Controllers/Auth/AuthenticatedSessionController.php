@@ -18,6 +18,13 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
+        $previousUrl = url()->previous();
+        $currentUrl = url()->current();
+
+        if ($previousUrl != $currentUrl && $previousUrl != route('login')) {
+            session(['url.intended' => $previousUrl]);
+        }
+
         return view('auth.login');
     }
 
@@ -30,7 +37,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        $id = \Illuminate\Support\Facades\Auth::id();
+        $id = Auth::id();
         $client = Client::findOrFail($id);
         $client->update([
             'datederniereactivite' => now(),

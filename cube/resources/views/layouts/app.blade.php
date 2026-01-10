@@ -1,4 +1,4 @@
-<!DOCTYPE html>  
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -13,7 +13,7 @@
     <header>
         <div class="header-logo">
             <a href="{{ url('/') }}">
-                <img alt ="logo_site" src="{{ asset('img/logo.png') }}">
+                <img alt="logo_site" src="{{ asset('img/logo.png') }}">
             </a>
         </div>
 
@@ -23,22 +23,19 @@
 
             <a href="#" class="store-locator">Choisir un magasin</a>
 
-          <div class="search-wrapper" style="display: inline-flex; align-items: center; margin: 0 10px;">
-        <form action="{{ route('velos.search') }}" method="GET" id="searchForm" style="display: flex; align-items: center;">
-            
-            <input type="text" 
-                   name="q" 
-                   id="searchInput" 
-                   placeholder="Rechercher un vélo..." 
-                   class="search-input"
-                   style="width: 200; opacity: 1;  border: 1px; padding: 0;"
-            >
+            <div class="search-wrapper" style="display: inline-flex; align-items: center; margin: 0 10px;">
+                <form action="{{ route('velos.search') }}" method="GET" id="searchForm"
+                    style="display: flex; align-items: center;">
 
-            <button type="button" id="searchIconBtn" class="icon-btn" style="background:none; border:none; cursor:pointer;">
-                <span>🔍</span>
-            </button>
-        </form>
-    </div>
+                    <input type="text" name="q" id="searchInput" placeholder="Rechercher un vélo..."
+                        class="search-input" style="width: 200; opacity: 1;  border: 1px; padding: 0;">
+
+                    <button type="button" id="searchIconBtn" class="icon-btn"
+                        style="background:none; border:none; cursor:pointer;">
+                        <span>🔍</span>
+                    </button>
+                </form>
+            </div>
 
             <a href="{{ route('login') }}" class="icon-btn" title="Se connecter">
                 <span>👤</span>
@@ -61,24 +58,27 @@
 
 <footer class="site-footer">
     <div class="container">
-        <p>&copy; {{ date('Y') }} Mon Site Velo. Tahane Farlane Réservés.</p>
-        
-        <table style="width: 100%;"> 
+        <p>&copy; {{ date('Y') }} CUBE Bikes. Tous droits reservés.</p>
+
+        <table style="width: 100%;">
             <thead>
                 <tr>
                     <th scope="col"><a href=#>A propos de CUBE Bikes</a></th>
                     <th scope="col"><a href="{{ url('/aide') }}">Besoin d'aide</a></th>
-                    
+                    <th scope="col"><a href="{{ url('/politique-confidentialite') }}">Politique de confidentialite</a></th>
+
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td><a href=#>Mentions légales</a></td>
-                    <td><a href=#>FAQ</a></td>
-                    <td><a href=#>Nous contacter</a></td>
+                    
+                    <td><a href="{{ url('/contact') }}">Nous contacter</a></td>
 
                 </tr>
-            </tbody> </table> </div>
+            </tbody>
+        </table>
+    </div>
 </footer>
 
 <style>
@@ -88,30 +88,35 @@
         padding: 40px 0;
         margin-top: 50px;
     }
+
     .site-footer .container {
         max-width: 1200px;
         margin: 0 auto;
         text-align: center;
     }
+
     .site-footer table {
         margin-top: 20px;
-        text-align: center; /* Centre le texte dans les cellules */
+        text-align: center;
+        /* Centre le texte dans les cellules */
     }
-    
+
     /* Correction du sélecteur (thead au lieu de .thead) */
     thead {
-        color: #ddd; 
+        color: #ddd;
         font-weight: bold;
         font-size: 1.1em;
     }
-    
-    td, th {
-        padding: 10px; /* Ajoute un peu d'espace dans les cellules */
-        color: #ddd; 
+
+    td,
+    th {
+        padding: 10px;
+        /* Ajoute un peu d'espace dans les cellules */
+        color: #ddd;
 
     }
 
-    
+
 
     .footer-links a {
         color: #ddd;
@@ -129,13 +134,13 @@
 
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('searchForm');
         const input = document.getElementById('searchInput');
 
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', function (e) {
             if (input.value.trim() === '') {
-                e.preventDefault(); 
+                e.preventDefault();
             }
         });
     });

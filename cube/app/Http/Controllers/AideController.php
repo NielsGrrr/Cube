@@ -9,7 +9,10 @@ use App\Models\Categoriequestion;
 class AideController extends Controller
 {
     public function index(){
-        return view('aide-view', ['categories'=>$categories = Categoriequestion::with('Questions')->get()]);
+        return view('aide-view', ['categoriesQuestion'=>Categoriequestion::with('Questions')->get()]);
     }
 
+    public function confidentialite(){
+        return view('politique-confidentialite');
+    }
 }

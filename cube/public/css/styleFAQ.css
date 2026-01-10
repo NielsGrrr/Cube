@@ -1,0 +1,144 @@
+/* --- Variables Style CUBE --- */
+:root {
+    --cube-black: #1a1a1a;    /* Noir profond */
+    --cube-blue: #ff0000;     /* Bleu électrique typique de la marque */
+    --cube-grey: #f0f0f0;     /* Gris très clair pour les fonds */
+    --cube-border: #dcdcdc;   /* Gris pour les lignes */
+    --text-body: #4a4a4a;
+}
+
+/* --- Base --- */
+body {
+    background-color: #ffffff;
+    font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif; /* Police technique */
+    color: var(--cube-black);
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1000px; /* Plus large pour un look moderne */
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* --- Titre Principal --- */
+h1 {
+    text-transform: uppercase;
+    font-weight: 900; /* Très gras */
+    font-size: 3rem;
+    letter-spacing: 2px; /* Espacement des lettres */
+    margin-bottom: 60px;
+    text-align: center;
+    color: var(--cube-black);
+    position: relative;
+}
+
+/* Petite ligne bleue sous le titre principal */
+h1::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--cube-blue);
+    margin: 20px auto 0;
+}
+
+/* --- Titres de Catégories --- */
+.category-title {
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--cube-black);
+    margin-top: 50px;
+    margin-bottom: 20px;
+    padding-left: 15px;
+    border-left: 4px solid var(--cube-blue); /* Marqueur visuel à gauche */
+    line-height: 1.2;
+}
+
+/* --- Accordéon (Details) --- */
+details {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--cube-border); /* Juste une ligne de séparation */
+    margin: 0;
+    transition: background-color 0.3s ease;
+}
+
+/* Suppression des bordures arrondies pour le look "Cube" */
+details:first-of-type {
+    border-top: 1px solid var(--cube-border);
+}
+
+details:hover {
+    background-color: var(--cube-grey);
+}
+
+details[open] {
+    background-color: #fff; /* Reste blanc quand ouvert */
+}
+
+/* --- La Question (Summary) --- */
+summary {
+    padding: 25px 15px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--cube-black);
+    transition: color 0.2s;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Changement de couleur au survol */
+summary:hover {
+    color: var(--cube-blue);
+}
+
+/* --- L'icône (Chevron) --- */
+summary::after {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-right: 2px solid var(--cube-black);
+    border-bottom: 2px solid var(--cube-black);
+    transform: rotate(45deg); /* Flèche vers le bas */
+    transition: transform 0.3s ease, border-color 0.2s;
+    margin-left: 20px;
+}
+
+/* Quand ouvert : on tourne la flèche et on la met en bleu */
+details[open] summary::after {
+    transform: rotate(225deg); /* Flèche vers le haut */
+    border-color: var(--cube-blue);
+    margin-top: 5px; /* Petit ajustement optique */
+}
+
+details[open] summary {
+    color: var(--cube-blue);
+}
+
+/* --- La Réponse (.answer) --- */
+.answer {
+    padding: 0 15px 30px 15px;
+    color: var(--text-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 90%; /* Pour éviter les lignes trop longues à lire */
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .container {
+        padding: 30px 15px;
+    }
+}

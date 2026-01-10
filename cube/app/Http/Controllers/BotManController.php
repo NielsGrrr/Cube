@@ -14,8 +14,6 @@ use Illuminate\Support\Facades\Auth;
 
 class BotManController extends Controller
 {
-    // On garde le constructeur pour l'injection standard, 
-    // mais on utilisera app() dans les méthodes pour la sécurité BotMan
     public function __construct()
     {
     }
@@ -23,14 +21,7 @@ class BotManController extends Controller
     public function handle()
     {
         $botman = app('botman');
-        
-        // On récupère une instance propre du controller pour les closures
         $controller = app(\App\Http\Controllers\BotManController::class);
-
-        // ------------------------------------------------------
-        // 1. REGEX STRICTE POUR BONJOUR
-        // ------------------------------------------------------
-        // Empêche de bloquer "Bonjour je cherche un vélo"
         $botman->hears('^(?i)(bonjour|salut|hello|hey|start|hi)(?:\s*[!.]?)?$', function($botman) use ($controller) {
             try {
                 $botman->userStorage()->delete();
@@ -41,9 +32,6 @@ class BotManController extends Controller
             }
         });
 
-        // ------------------------------------------------------
-        // 2. COMMANDES UTILITAIRES
-        // ------------------------------------------------------
         $botman->hears('^(?i)(reset|nouveau|recommencer|reinitialiser)(?:\s*[!.]?)?$', function($botman) {
             $botman->userStorage()->delete();
             $botman->reply("✅ Conversation réinitialisée ! Posez-moi votre question.");
@@ -57,9 +45,6 @@ class BotManController extends Controller
             $botman->reply("✅ Le bot fonctionne !");
         });
 
-        // ------------------------------------------------------
-        // 3. FALLBACK (IA)
-        // ------------------------------------------------------
         $botman->fallback(function($botman) use ($controller) {
             // On redirige simplement vers la fonction centrale
             $userMessage = $botman->getMessage()->getText();
@@ -69,10 +54,6 @@ class BotManController extends Controller
         $botman->listen();
     }
 
-    /**
-     * LOGIQUE CENTRALE DE L'INTELLIGENCE ARTIFICIELLE
-     * Cette fonction est publique pour être appelée par le fallback ET les boutons
-     */
     public function replyWithMistral($botman, $userMessage)
     {
         try {
@@ -141,8 +122,6 @@ class BotManController extends Controller
             $client = Auth::guard('web')->user();
             $buttons = [];
 
-            // --- Logique des boutons ---
-
             // 1. Commandes
             $isAboutOrders = strpos($questionLower, 'commande') !== false || 
                            strpos($questionLower, 'suivi') !== false ||
@@ -176,10 +155,8 @@ class BotManController extends Controller
             // Création de la question avec boutons
             $questionObj = Question::create('🔗 Actions rapides :')->addButtons($buttons);
 
-            // --- LE FIX EST ICI : GESTION DE LA RÉPONSE ---
             $botman->ask($questionObj, function(Answer $answer) use ($botman) {
                 
-                // Cas A : L'utilisateur a cliqué sur un bouton
                 if ($answer->isInteractiveMessageReply()) {
                     // Les boutons URL sont gérés par le navigateur.
                     // Ici on gère juste les boutons "value" comme 'stop'
@@ -208,15 +185,27 @@ class BotManController extends Controller
     public function greet($botman)
     {
         $client = Auth::guard('web')->user();
-        
         $greeting = "Bonjour";
+
         if ($client) {
             $greeting .= " <strong>{$client->prenomclient}</strong>";
         }
         
-        $greeting .= " ! 👋 Je suis <strong>VéloBot</strong>.<br>";
-        $greeting .= "Je peux vous aider à choisir un vélo, vérifier les stocks ou suivre vos commandes.<br><br>";
-        $greeting .= "<strong>Posez-moi votre question !</strong>";
+        $greeting .= " ! 👋 Je suis <strong>VéloBot</strong>, votre assistant virtuel.<br><br>";
+        $greeting .= "Je peux vous aider à :<br>";
+        $greeting .= "🚴 Choisir le vélo parfait<br>";
+        $greeting .= "📦 Vérifier les stocks<br>";
+        $greeting .= "🏪 Trouver un magasin<br>";
+
+        if ($client) {
+            $greeting .= "📋 Suivre vos commandes<br>";
+            $greeting .= "👤 Gérer votre compte<br>";
+        } else {
+            $greeting .= "🔐 Connectez-vous pour suivre vos commandes<br>";
+        }
+        
+        $greeting .= "💬 Répondre à vos questions<br><br>";
+        $greeting .= "<strong>Posez-moi votre question</strong> ou tapez 'aide' !";
 
         $botman->reply($greeting);
     }
@@ -226,10 +215,31 @@ class BotManController extends Controller
      */
     public function showMenu($botman)
     {
-        $menu = "📋 <strong>AIDE</strong><br>";
-        $menu .= "• \"Je cherche un VTT\"<br>";
-        $menu .= "• \"Suivre ma commande\"<br>";
-        $menu .= "• \"Horaires magasins\"<br>";
+        $client = Auth::guard('web')->user();
+        
+        $menu = "📋 <strong>GUIDE D'UTILISATION</strong><br><br>";
+        $menu .= "<strong>Exemples de questions :</strong><br>";
+        $menu .= "• \"Je cherche un vélo électrique pour la ville\"<br>";
+        $menu .= "• \"Quels VTT avez-vous en stock ?\"<br>";
+        $menu .= "• \"Combien coûte le modèle X ?\"<br>";
+        $menu .= "• \"Où sont vos magasins ?\"<br>";
+        $menu .= "• \"Comment choisir ma taille de cadre ?\"<br>";
+        
+        // Questions sur les commandes uniquement si connecté
+        if ($client) {
+            $menu .= "• \"Où en est ma commande ?\"<br>";
+            $menu .= "• \"Quelle est ma dernière commande ?\"<br>";
+            $menu .= "• \"Historique de mes achats\"<br>";
+        }
+        
+        $menu .= "<br><strong>Commandes utiles :</strong><br>";
+        $menu .= "• <code>reset</code> → Recommencer la conversation<br>";
+        $menu .= "• <code>aide</code> → Afficher ce menu<br>";
+        
+        if (!$client) {
+            $menu .= "<br>ℹ️ <strong>Connectez-vous pour accéder au suivi de commandes !</strong>";
+        }
+
         $botman->reply($menu);
     }
 }

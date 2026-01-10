@@ -2,30 +2,35 @@
 
 @section('content')
 
-<link rel="stylesheet" href="{{ asset('css/styleContact.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/styleContact.css') }}">
 
     <div class="contact-container">
 
-    @if (session('status'))
-    <div class="alert-success" style="background: #d4edda; color: #155724; padding: 15px; margin-bottom: 20px; border: 1px solid #c3e6cb;">
-        {{ session('status') }}
-    </div>
-@endif
+        @if (session('status'))
+            <div class="alert-success">
+                {{ session('status') }}
+            </div>
+        @endif
+
+        {{-- Section Formulaire --}}
         <div class="contact-form-section">
 
-            <form action="{{ url('/contact/message') }}" method="POST"> @csrf
+            <form action="{{ url('/contact/message') }}" method="POST" enctype="multipart/form-data">
+                @csrf
 
+                {{-- Objet --}}
                 <div class="form-row single-col mb-1-5">
                     <div class="form-col">
                         <label for="objet">Objet</label>
-                        <select name="objet" id="objet"
-                            style="width: 100%; padding: 10px 0; border: none; border-bottom: 1px solid #ddd; background: transparent; font-size: 0.95rem; font-weight: 500; outline: none;">
-                            <option value="service-clients">1. Service Clients</option>
-                            <option value="sav">2. Service Après-Vente</option>
+                        <select name="objet" id="objet">
+                            <option value="service-clients">Service Client</option>
+                            <option value="sav">Service Après-Vente</option>
+                            <option value="other">Autre</option>
                         </select>
                     </div>
                 </div>
 
+                {{-- Email --}}
                 <div class="form-row single-col mb-1-5">
                     <div class="form-col">
                         <label for="email">Adresse e-mail*</label>
@@ -34,6 +39,7 @@
                     </div>
                 </div>
 
+                {{-- Nom & Prénom --}}
                 <div class="form-row mb-1-5">
                     <div class="form-col">
                         <label for="nom">Nom*</label>
@@ -47,6 +53,7 @@
                     </div>
                 </div>
 
+                {{-- Téléphone --}}
                 <div class="form-row single-col mb-1-5">
                     <div class="form-col">
                         <label for="telephone">Téléphone*</label>
@@ -55,6 +62,7 @@
                     </div>
                 </div>
 
+                {{-- Message --}}
                 <div class="form-row single-col mb-1-5">
                     <div class="form-col">
                         <label for="message">Message*</label>
@@ -63,16 +71,16 @@
                     </div>
                 </div>
 
-                <div class="mb-2">
-                    <label
-                        style="display: flex; align-items: center; gap: 10px; color: #999; cursor: pointer; font-weight: normal;">
-                        <span
-                            style="font-size: 1.2rem; border: 1px solid #ccc; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">+</span>
+                {{-- Pièce Jointe --}}
+                <div class="mb-2 file-upload-wrapper">
+                    <label>
+                        <span class="file-upload-icon">+</span>
                         Ajouter vos pièces jointes
-                        <input type="file" style="display: none;">
+                        <input type="file" name="attachment">
                     </label>
                 </div>
 
+                {{-- Checkbox RGPD --}}
                 <div class="checkbox-group clean mb-2">
                     <label>
                         <input type="checkbox" name="rgpd" required>
@@ -83,9 +91,9 @@
                     </label>
                 </div>
 
-                <p class="text-danger" style="margin-bottom: 20px;">*Merci de compléter les champs obligatoires</p>
+                <p class="text-danger form-required-note">*Merci de compléter les champs obligatoires</p>
 
-                <button type="submit" class="btn-primary" style="background-color: #444; padding: 15px 30px;">
+                <button type="submit" class="btn-primary">
                     <span>▶</span> Envoyer
                 </button>
 
@@ -93,11 +101,11 @@
         </div>
 
 
+        {{-- Section Sidebar (Droite) --}}
         <div class="contact-sidebar">
             <h2 class="sidebar-title">CONTACTEZ LE MAGASIN LE PLUS PROCHE</h2>
 
-            <a href="#" class="btn-primary btn-full"
-                style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <a href="#" class="btn-primary btn-full">
                 <span>▶</span> Trouver votre magasin
             </a>
         </div>

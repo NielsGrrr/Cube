@@ -1,69 +1,65 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="guest-layout">
-    
-    <main class="auth-card">
-        
-        <h1 class="auth-title">CONNEXION</h1>
+    <div class="guest-layout">
 
-        <form method="POST" action="{{ route('login') }}" class="cube-form">
-            @csrf
+        <main class="auth-card">
 
-            @if ($errors->any())
-                <div class="alert-error">
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li class="text-danger">{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+            <h1 class="auth-title">CONNEXION</h1>
 
-            <div class="form-row single-col">
-                <div class="form-col">
-                    <label for="email">E-mail</label>
-                    <input type="email" 
-                           name="email" 
-                           value="{{ old('email') }}" 
-                           class="highlight-input" 
-                           required autofocus>
-                </div>
-            </div>
+            <form method="POST" action="{{ route('login') }}" class="cube-form">
+                @csrf
 
-            <div class="form-col mb-2">
-                <label for="password">Mot de passe</label>
-                <input type="password" 
-                       name="password" 
-                       required>
-            </div>
-
-            <div class="auth-options">
-                <div class="checkbox-group clean">
-                    <label>
-                        <input type="checkbox" name="remember">
-                        <span>Se souvenir de moi</span> <x-infobulle tooltip="Votre session restera active même après la fermeture du navigateur" />
-                    </label>
-                </div>
-
-                @if (Route::has('password.request'))
-                    <a href="{{ route('password.request') }}" class="link-forgot">
-                        Mot de passe oublié ?
-                    </a>
+                @if ($errors->any())
+                    <div class="alert-error">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li class="text-danger">{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
                 @endif
-            </div>
 
-            <button type="submit" class="btn-primary btn-full">
-                ACCÉDER À MON COMPTE
-            </button>
-            <div class="auth-footer">
-                <p>Pas encore client ?</p>
-                <a href="{{ route('register') }}" class="link-register">
-                    Créer un compte maintenant
-                </a>
-            </div>
+                <div class="form-row single-col">
+                    <div class="form-col">
+                        <label for="email">E-mail</label>
+                        <input type="email" name="email" value="{{ old('email') }}" class="highlight-input"
+                            placeholder="Votre e-mail" required autofocus>
+                    </div>
+                </div>
 
-        </form>
-    </main>
-</div>
+                <div class="form-col mb-2">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" name="password" placeholder="Votre mot de passe" required>
+                </div>
+
+                <div class="auth-options">
+                    <div class="checkbox-group clean">
+                        <label>
+                            <input type="checkbox" name="remember">
+                            <span>Se souvenir de moi</span> <x-infobulle
+                                tooltip="Votre session restera active même après la fermeture du navigateur" />
+                        </label>
+                    </div>
+
+                    @if (Route::has('password.request'))
+                        <a href="{{ route('password.request') }}" class="link-forgot">
+                            Mot de passe oublié ?
+                        </a>
+                    @endif
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">
+                    ACCÉDER À MON COMPTE
+                </button>
+                <div class="auth-footer">
+                    <p>Pas encore client ?</p>
+                    <a href="{{ route('register') }}" class="link-register">
+                        Créer un compte maintenant
+                    </a>
+                </div>
+
+            </form>
+        </main>
+    </div>
 @endsection

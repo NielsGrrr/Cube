@@ -42,4 +42,9 @@ public function millesime() {
             'idcouleur'
         );
     }
+
+    public function article()
+    {
+        return $this->hasOne(Article::class, 'reference', 'reference');
+    }
 }

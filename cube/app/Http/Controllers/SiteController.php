@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail; 
+use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactMail;
 
 class SiteController extends Controller
@@ -36,5 +36,10 @@ class SiteController extends Controller
 
         // 3. Retour avec message de succès
         return redirect()->back()->with('status', 'Votre message a bien été envoyé !');
+    }
+
+    public function cgu()
+    {
+        return view('cgu');
     }
 }

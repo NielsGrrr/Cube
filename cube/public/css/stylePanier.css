@@ -116,10 +116,9 @@ h1 {
 }
 
 #butValid{
-    margin-top: 20px;
     background-color: red;
     color: white;
-    padding: 5px;
+    padding: 10px;
     border-radius: 5px;
 }
 

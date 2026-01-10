@@ -1,0 +1,120 @@
+/* --- Variables Style CUBE --- */
+:root {
+    --cube-black: #1a1a1a;
+    --cube-red: #e30613;      /* Le rouge DA que vous avez choisi */
+    --cube-grey: #f8f9fa;
+    --cube-border: #dcdcdc;
+    --text-body: #4a4a4a;
+}
+
+.privacy-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    background-color: #ffffff;
+}
+
+.privacy-container h1 {
+    text-transform: uppercase;
+    font-weight: 900;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    margin-bottom: 60px;
+    text-align: center;
+    color: var(--cube-black);
+}
+
+.privacy-container h1::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--cube-red);
+    margin: 20px auto 0;
+}
+
+/* --- Accordéon (Details) --- */
+.privacy-container details {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--cube-border);
+    transition: background-color 0.3s ease;
+}
+
+.privacy-container details:first-of-type {
+    border-top: 1px solid var(--cube-border);
+}
+
+.privacy-container details:hover {
+    background-color: var(--cube-grey);
+}
+
+.privacy-container summary {
+    padding: 25px 15px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--cube-black);
+    text-transform: uppercase;
+}
+
+.privacy-container summary::-webkit-details-marker { display: none; }
+
+.privacy-container summary::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--cube-black);
+    border-bottom: 2px solid var(--cube-black);
+    transform: rotate(45deg);
+    transition: all 0.3s ease;
+}
+
+.privacy-container details[open] summary {
+    color: var(--cube-red);
+}
+
+.privacy-container details[open] summary::after {
+    transform: rotate(225deg);
+    border-color: var(--cube-red);
+}
+
+/* --- Contenu Interne --- */
+.privacy-content {
+    padding: 0 15px 40px 15px;
+    color: var(--text-body);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.privacy-content h3 {
+    color: var(--cube-black);
+    text-transform: uppercase;
+    font-size: 1rem;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.privacy-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.privacy-content ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+.privacy-content ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 2px;
+    background-color: var(--cube-red);
+}

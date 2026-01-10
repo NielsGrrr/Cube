@@ -608,7 +608,8 @@ private function getSeoLibrary()
         // 1. Validation stricte selon votre structure SQL
         $request->validate([
             // Clés étrangères (ids)
-            'idmateriau' => 'required|integer',
+            'nommateriau' => 'required|string',
+            'formecadre' => 'required|string',
             'idcouleur' => 'required|integer',
             'tailles' => 'required|array', // On valide un tableau
             'tailles.*' => 'integer|exists:taille,idtaille', // Chaque élément doit être un ID valide
@@ -630,8 +631,17 @@ private function getSeoLibrary()
             'image' => 'nullable|image|max:2048',
         ]);
 
+        // Résolution de l'ID Matériau
+        $cadre = \App\Models\Cadre::where('nommateriau', $request->input('nommateriau'))
+                                  ->where('formecadre', $request->input('formecadre'))
+                                  ->first();
+
+        if (!$cadre) {
+            return back()->withErrors(['materiau' => "La combinaison Matériau/Forme n'existe pas."])->withInput();
+        }
+
         // 2. Enregistrement sécurisé (Transaction)
-        DB::transaction(function () use ($request) {
+        DB::transaction(function () use ($request, $cadre) {
 
             $idGenere = DB::table('article')->insertGetId(
                 [
@@ -652,7 +662,7 @@ private function getSeoLibrary()
             // Note : Si 'idarticle' n'est pas auto-incrémenté, il faut le générer ici !
             // Exemple : $velo->idarticle = Article::max('idarticle') + 1;
 
-            $velo->idmateriau = $request->input('idmateriau');
+            $velo->idmateriau = $cadre->idmateriau;
             $velo->idcouleur = $request->input('idcouleur');
             
             // On prend la première taille sélectionnée comme "principale" pour la colonne idtaille (si elle existe encore)
@@ -690,12 +700,14 @@ private function getSeoLibrary()
 
             // --- B. Gestion de la Photo (Table 'photo' séparée) ---
             if ($request->hasFile('image')) {
-                $path = $request->file('image')->store('velos', 'public');
-                $url = 'storage/' . $path;
+                $filename = time() . '_' . $request->file('image')->getClientOriginalName();
+                $request->file('image')->move(public_path('img/velos'), $filename);
+                $url = 'velos/' . $filename;
 
                 DB::table('photo')->insert([
                     'idarticle' => $velo->idarticle, // Lien via l'ID du vélo créé
-                    'lienphoto' => $url
+                    'lienphoto' => $url,
+                    'positionphoto' => 1
                 ]);
             }
         });
@@ -706,7 +718,7 @@ private function getSeoLibrary()
 
 
 
-  
+
 
 
 
@@ -747,7 +759,8 @@ private function getSeoLibrary()
             'qtestock' => 'required|integer|min:0',
             'idmodele' => 'required|exists:modele,idmodele',
             'idmillesime' => 'required|exists:millesime,idmillesime',
-            'idmateriau' => 'required|exists:cadre,idmateriau',
+            'nommateriau' => 'required|string',
+            'formecadre' => 'required|string',
             'idcouleur' => 'required|exists:couleur,idcouleur',
             'idcategorie' => 'required|exists:categorie,idcategorie',
             'tailles' => 'required|array',
@@ -758,7 +771,16 @@ private function getSeoLibrary()
         $velo = Velo::findOrFail($id);
         $article = $velo->article;
 
-        DB::transaction(function () use ($request, $velo, $article) {
+        // Résolution de l'ID Matériau
+        $cadre = \App\Models\Cadre::where('nommateriau', $request->input('nommateriau'))
+                                  ->where('formecadre', $request->input('formecadre'))
+                                  ->first();
+
+        if (!$cadre) {
+            return back()->withErrors(['materiau' => "La combinaison Matériau/Forme n'existe pas."])->withInput();
+        }
+
+        DB::transaction(function () use ($request, $velo, $article, $cadre) {
             // 2. Update Article
             $article->update([
                 'nomarticle' => $request->input('nomarticle'),
@@ -775,7 +797,7 @@ private function getSeoLibrary()
                 'reference' => $request->input('reference'), // Keep reference in sync
                 'idmodele' => $request->input('idmodele'),
                 'idmillesime' => $request->input('idmillesime'),
-                'idmateriau' => $request->input('idmateriau'),
+                'idmateriau' => $cadre->idmateriau,
                 'idcouleur' => $request->input('idcouleur'),
                 'idcategorie' => $request->input('idcategorie'),
                 'idtaille' => $request->input('tailles')[0] ?? null,

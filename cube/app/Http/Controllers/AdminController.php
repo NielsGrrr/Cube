@@ -54,7 +54,11 @@ class AdminController extends Controller
     {
         $modeles = Modele::all()->sortBy('nommodele');
         $millesimes = Millesime::all()->sortBy('annee');
-        $materiaux = Cadre::all()->sortBy('nomcadre');
+        
+        // Séparation Matériau / Forme
+        $nomMateriaux = Cadre::select('nommateriau')->distinct()->orderBy('nommateriau')->pluck('nommateriau');
+        $formeCadres = Cadre::select('formecadre')->distinct()->orderBy('formecadre')->pluck('formecadre');
+        
         $couleurs = Couleur::all()->sortBy('nomcouleur');
         $tailles = Taille::all()->sortBy('idtaille');
         $categories = Categorie::all()->sortBy('nomcategorie');
@@ -65,6 +69,6 @@ class AdminController extends Controller
         // 2. Pour créer une catégorie de Niveau 3, on doit choisir un parent de Niveau 2 (Enfant de racine).
         $parentsPourNiv3 = Categorie::petitsEnfants()->get();
 
-        return compact('modeles', 'millesimes', 'materiaux', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3');
+        return compact('modeles', 'millesimes', 'nomMateriaux', 'formeCadres', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3');
     }
 }

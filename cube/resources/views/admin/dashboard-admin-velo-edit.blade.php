@@ -94,12 +94,22 @@
             <div class="form-row">
                 <div class="form-col">
                     <label>Matériau *</label>
-                    <select name="idmateriau" required style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                    <select name="nommateriau" required style="width: 100%; padding: 10px; border: 1px solid #ddd;">
                         <option value="">-- Choisir un matériau --</option>
-                        @foreach($materiaux as $mat)
-                             @php $idMat = $mat->idmateriau ?? $mat->idcadre; @endphp
-                            <option value="{{ $idMat }}" {{ $velo->idmateriau == $idMat ? 'selected' : '' }}>
-                                {{ $mat->nommateriau ?? $mat->nomcadre }}
+                        @foreach($nomMateriaux as $mat)
+                            <option value="{{ $mat }}" {{ $velo->cadre->nommateriau == $mat ? 'selected' : '' }}>
+                                {{ $mat }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="form-col">
+                    <label>Forme du cadre *</label>
+                    <select name="formecadre" required style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                        <option value="">-- Choisir une forme --</option>
+                        @foreach($formeCadres as $forme)
+                            <option value="{{ $forme }}" {{ $velo->cadre->formecadre == $forme ? 'selected' : '' }}>
+                                {{ $forme }}
                             </option>
                         @endforeach
                     </select>

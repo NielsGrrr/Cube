@@ -87,11 +87,19 @@
             <div class="form-row">
                 <div class="form-col">
                     <label>Matériau *</label>
-                    <select name="idmateriau" required style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                    <select name="nommateriau" required style="width: 100%; padding: 10px; border: 1px solid #ddd;">
                         <option value="">-- Choisir un matériau --</option>
-                        @foreach($materiaux as $mat)
-                             {{-- Adapte selon tes colonnes (idcadre vs idmateriau) --}}
-                            <option value="{{ $mat->idmateriau ?? $mat->idcadre }}">{{ $mat->nommateriau ?? $mat->nomcadre ?? 'Matériau' }}</option>
+                        @foreach($nomMateriaux as $mat)
+                            <option value="{{ $mat }}">{{ $mat }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="form-col">
+                    <label>Forme du cadre *</label>
+                    <select name="formecadre" required style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                        <option value="">-- Choisir une forme --</option>
+                        @foreach($formeCadres as $forme)
+                            <option value="{{ $forme }}">{{ $forme }}</option>
                         @endforeach
                     </select>
                 </div>

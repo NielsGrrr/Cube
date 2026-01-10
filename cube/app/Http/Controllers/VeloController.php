@@ -738,44 +738,70 @@ private function getSeoLibrary()
     }
     public function update(Request $request, $id)
     {
+        // 1. Validation
         $request->validate([
+            'nomarticle' => 'required|string|max:255',
+            'reference' => 'required|string|max:50',
+            'prix' => 'required|numeric|min:0',
+            'poids' => 'required|numeric|min:0',
+            'qtestock' => 'required|integer|min:0',
+            'idmodele' => 'required|exists:modele,idmodele',
+            'idmillesime' => 'required|exists:millesime,idmillesime',
+            'idmateriau' => 'required|exists:cadre,idmateriau',
+            'idcouleur' => 'required|exists:couleur,idcouleur',
+            'idcategorie' => 'required|exists:categorie,idcategorie',
             'tailles' => 'required|array',
             'tailles.*' => 'integer|exists:taille,idtaille',
+            'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
-        $velo = Velo::find($id);
-        
-        // Préparation des données pour l'update du vélo
-        $data = $request->except(['tailles', 'image', '_token', '_method']);
-        
-        // Mise à jour de la colonne idtaille (principale)
-        $tailles = $request->input('tailles');
-        $data['idtaille'] = $tailles[0] ?? null;
-        
-        // Gestion explicite des booléens (checkbox)
-        $data['disponibiliteenligne'] = $request->has('disponibiliteenligne');
+        $velo = Velo::findOrFail($id);
+        $article = $velo->article;
 
-        $velo->update($data);
+        DB::transaction(function () use ($request, $velo, $article) {
+            // 2. Update Article
+            $article->update([
+                'nomarticle' => $request->input('nomarticle'),
+                'reference' => $request->input('reference'),
+                'prix' => $request->input('prix'),
+                'poids' => $request->input('poids'),
+                'qtestock' => $request->input('qtestock'),
+                'description' => $request->input('description'),
+                'disponibiliteenligne' => $request->has('disponibiliteenligne'),
+            ]);
 
-        // Sync des tailles (Many-to-Many)
-        $velo->tailles()->sync($request->input('tailles'));
+            // 3. Update Velo
+            $velo->update([
+                'reference' => $request->input('reference'), // Keep reference in sync
+                'idmodele' => $request->input('idmodele'),
+                'idmillesime' => $request->input('idmillesime'),
+                'idmateriau' => $request->input('idmateriau'),
+                'idcouleur' => $request->input('idcouleur'),
+                'idcategorie' => $request->input('idcategorie'),
+                'idtaille' => $request->input('tailles')[0] ?? null,
+            ]);
 
-        // Gestion des images multiples
-        if ($request->hasFile('images')) {
-            foreach($request->file('images') as $image) {
-                $path = $image->store('velos', 'public');
-                $url = 'storage/' . $path;
-                
-                // Calcul de la prochaine position
-                $maxPos = Photo::where('idarticle', $velo->idarticle)->max('positionphoto') ?? 0;
+            // 4. Sync Tailles
+            $velo->tailles()->sync($request->input('tailles'));
 
-                Photo::create([
-                    'idarticle' => $velo->idarticle,
-                    'lienphoto' => $url,
-                    'positionphoto' => $maxPos + 1
-                ]);
+            // 5. Handle Images
+            if ($request->hasFile('images')) {
+                foreach($request->file('images') as $image) {
+                    $filename = time() . '_' . $image->getClientOriginalName();
+                    $image->move(public_path('img/velos'), $filename);
+                    
+                    $url = 'velos/' . $filename;
+                    
+                    $maxPos = Photo::where('idarticle', $velo->idarticle)->max('positionphoto') ?? 0;
+
+                    Photo::create([
+                        'idarticle' => $velo->idarticle,
+                        'lienphoto' => $url,
+                        'positionphoto' => $maxPos + 1
+                    ]);
+                }
             }
-        }
+        });
 
         return redirect('/admin/velos')->with('status', 'Vélo modifié avec succès !');
     }

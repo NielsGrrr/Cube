@@ -35,7 +35,7 @@ class Categorie extends Model
      * Scope pour récupérer les catégories racines (Niveau 1).
      * Ces catégories peuvent être parents de catégories de Niveau 2.
      */
-    public function enfants($query)
+    public function scopeEnfants($query)
     {
         return $query->whereNull('cat_idcategorie')->orderBy('nomcategorie');
     }
@@ -44,7 +44,7 @@ class Categorie extends Model
      * Scope pour récupérer les catégories de Niveau 2 (Enfants de racines).
      * Ces catégories peuvent être parents de catégories de Niveau 3.
      */
-    public function petitsEnfants($query)
+    public function scopePetitsEnfants($query)
     {
         // On récupère d'abord les IDs des racines
         $idsRacines = self::enfants()->pluck('idcategorie');

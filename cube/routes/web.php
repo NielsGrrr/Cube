@@ -82,7 +82,7 @@ Route::middleware('admin')->group(function () {
     Route::post('/admin/quick-create/modele', [ModeleController::class, 'storeModele']);
     Route::post('/admin/quick-create/categorie', [CategorieController::class, 'storeCategorie']);
     Route::get('/admin/velos/{id}', [AdminController::class, 'veloEdit']);
-    Route::post('/admin/velos/update/{id}', [VeloController::class, 'update']);
+    Route::put('/admin/velos/{id}', [VeloController::class, 'update']);
     Route::delete('/admin/velos/delete/{id}', [VeloController::class, 'delete']);
     Route::get('/admin/accessoires', [AdminController::class, 'accessoires']);
     Route::post('/admin/photos/reorder', [VeloController::class, 'reorderPhotos']);

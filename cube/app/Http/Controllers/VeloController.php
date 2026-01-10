@@ -609,7 +609,8 @@ private function getSeoLibrary()
             // Clés étrangères (ids)
             'idmateriau' => 'required|integer',
             'idcouleur' => 'required|integer',
-            'idtaille' => 'required|integer',
+            'tailles' => 'required|array', // On valide un tableau
+            'tailles.*' => 'integer|exists:taille,idtaille', // Chaque élément doit être un ID valide
             'idmodele' => 'required|integer',
             'idmillesime' => 'required|integer',
             'idcategorie' => 'required|integer',
@@ -652,7 +653,13 @@ private function getSeoLibrary()
 
             $velo->idmateriau = $request->input('idmateriau');
             $velo->idcouleur = $request->input('idcouleur');
-            $velo->idtaille = $request->input('idtaille');
+            
+            // On prend la première taille sélectionnée comme "principale" pour la colonne idtaille (si elle existe encore)
+            // Sinon, on peut mettre null si la colonne est nullable, ou une valeur par défaut.
+            // Ici, on suppose qu'on doit remplir idtaille pour la compatibilité.
+            $tailles = $request->input('tailles');
+            $velo->idtaille = $tailles[0] ?? null; 
+
             $velo->idmodele = $request->input('idmodele');
             $velo->idmillesime = $request->input('idmillesime');
             $velo->idcategorie = $request->input('idcategorie');
@@ -675,6 +682,10 @@ private function getSeoLibrary()
 
             $velo->idarticle = $idGenere;
             $velo->save();
+
+            // --- C. Gestion des Tailles (Relation Many-to-Many) ---
+            // On attache les tailles sélectionnées dans la table pivot 'peutavoir'
+            $velo->tailles()->attach($request->input('tailles'));
 
             // --- B. Gestion de la Photo (Table 'photo' séparée) ---
             if ($request->hasFile('image')) {

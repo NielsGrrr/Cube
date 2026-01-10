@@ -30,7 +30,18 @@
                         <td>
                             @if($velo->article && $velo->article->photos->isNotEmpty())
                                 {{-- On ajoute le dossier 'img/' devant le nom du fichier --}}
-                                <img src="{{ asset('img/' . $velo->article->photos->first()->lienphoto) }}" 
+                                @php
+                                    $image = null;
+                                @endphp
+                                @foreach($velo->article->photos as $photo)
+                                    @if($photo->positionphoto == 1)
+                                        @php
+                                            $image = $photo->lienphoto;
+                                        @endphp
+                                    @endif
+                                @endforeach
+
+                                <img src="{{ asset('img/' . $image) }}" 
                                      class="table-img" 
                                      alt="Velo">
                             @else

@@ -85,6 +85,8 @@ Route::middleware('admin')->group(function () {
     Route::post('/admin/velos/update/{id}', [VeloController::class, 'update']);
     Route::delete('/admin/velos/delete/{id}', [VeloController::class, 'delete']);
     Route::get('/admin/accessoires', [AdminController::class, 'accessoires']);
+    Route::post('/admin/photos/reorder', [VeloController::class, 'reorderPhotos']);
+    Route::delete('/admin/photos/{id}', [VeloController::class, 'deletePhoto']);
     Route::get('/client/list', [ClientController::class, "index"]);
 });
 

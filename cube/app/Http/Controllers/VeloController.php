@@ -8,6 +8,7 @@ use App\Models\Millesime;
 use App\Models\Couleur;
 use App\Models\Usage;
 use App\Models\Modele;
+use App\Models\Photo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -759,17 +760,21 @@ private function getSeoLibrary()
         // Sync des tailles (Many-to-Many)
         $velo->tailles()->sync($request->input('tailles'));
 
-        // Gestion de l'image si nouvelle upload
-        if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('velos', 'public');
-            $url = 'storage/' . $path;
-            
-            // Mise à jour ou création de la photo
-            // Note: Ceci est une simplification. Idéalement on gère ça mieux.
-            DB::table('photo')->updateOrInsert(
-                ['idarticle' => $velo->idarticle],
-                ['lienphoto' => $url]
-            );
+        // Gestion des images multiples
+        if ($request->hasFile('images')) {
+            foreach($request->file('images') as $image) {
+                $path = $image->store('velos', 'public');
+                $url = 'storage/' . $path;
+                
+                // Calcul de la prochaine position
+                $maxPos = Photo::where('idarticle', $velo->idarticle)->max('positionphoto') ?? 0;
+
+                Photo::create([
+                    'idarticle' => $velo->idarticle,
+                    'lienphoto' => $url,
+                    'positionphoto' => $maxPos + 1
+                ]);
+            }
         }
 
         return redirect('/admin/velos')->with('status', 'Vélo modifié avec succès !');
@@ -780,5 +785,28 @@ private function getSeoLibrary()
         $velo = Velo::find($id);
         $velo->delete();
         return redirect('/admin/velos')->with('status', 'Vélo supprimé avec succès !');
+    }
+
+    public function reorderPhotos(Request $request)
+    {
+        $order = $request->input('order');
+        if(is_array($order)) {
+            foreach($order as $index => $id) {
+                Photo::where('idphoto', $id)->update(['positionphoto' => $index + 1]);
+            }
+        }
+        return response()->json(['success' => true]);
+    }
+
+    public function deletePhoto($id)
+    {
+        $photo = Photo::find($id);
+        if($photo) {
+            // Optionnel : Supprimer le fichier physique si nécessaire
+            // Storage::disk('public')->delete(str_replace('storage/', '', $photo->lienphoto));
+            $photo->delete();
+            return response()->json(['success' => true]);
+        }
+        return response()->json(['success' => false], 404);
     }
 }

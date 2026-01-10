@@ -42,6 +42,6 @@ class Article extends Model
         return $this->hasMany(
             Photo::class,
             'idarticle'
-        );
+        )->orderBy('positionphoto');
     }
 }

@@ -174,21 +174,30 @@
             {{-- Image & Dispo --}}
             <div class="form-row" style="margin-top: 20px;">
                 <div class="form-col">
-                    <label>Image (Laisser vide pour garder l'actuelle)</label>
+                    <label>Images du vélo</label>
+                    
+                    {{-- Zone d'upload multiple --}}
                     <div class="mb-2 file-upload-wrapper">
                         <label style="border: 2px dashed #ccc; padding: 20px; width: 100%; text-align: center; cursor: pointer;">
-                            <span class="file-upload-icon">↻</span> Changer la photo
-                            <input type="file" name="image" style="display: none;" onchange="previewImage(event)">
+                            <span class="file-upload-icon">+</span> Ajouter des photos
+                            <input type="file" name="images[]" multiple style="display: none;" onchange="previewImages(event)">
                         </label>
                     </div>
+
+                    {{-- Grille des images existantes (Sortable) --}}
+                    <div id="photos-grid" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                        @if($velo->article && $velo->article->photos->isNotEmpty())
+                            @foreach($velo->article->photos as $photo)
+                                <div class="photo-item" data-id="{{ $photo->idphoto }}" style="position: relative; width: 100px; height: 100px; border: 1px solid #ddd; cursor: move;">
+                                    <img src="{{ asset('img/' . $photo->lienphoto) }}" style="width: 100%; height: 100%; object-fit: cover;">
+                                    <button type="button" onclick="deletePhoto({{ $photo->idphoto }}, this)" style="position: absolute; top: 0; right: 0; background: red; color: white; border: none; width: 20px; height: 20px; line-height: 20px; text-align: center; cursor: pointer;">&times;</button>
+                                </div>
+                            @endforeach
+                        @endif
+                    </div>
                     
-                    {{-- Prévisualisation : On affiche l'image actuelle par défaut --}}
-                    @php 
-                        $currentImg = ($velo->article && $velo->article->photos->isNotEmpty()) 
-                            ? asset('img/' . $velo->article->photos->first()->lienphoto) 
-                            : null;
-                    @endphp
-                    <img id="preview" src="{{ $currentImg ?? '#' }}" alt="Aperçu" style="max-width: 150px; display: {{ $currentImg ? 'block' : 'none' }}; margin-top: 10px; border: 1px solid #ddd;">
+                    {{-- Prévisualisation des nouvelles images --}}
+                    <div id="new-images-preview" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;"></div>
                 </div>
                 <div class="form-col">
                     <label>Options</label>
@@ -253,7 +262,84 @@
 
 
     {{-- --- JAVASCRIPT --- --}}
+    {{-- SortableJS pour le Drag & Drop --}}
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    
     <script>
+    // --- GESTION DES PHOTOS ---
+    
+    // 1. Prévisualisation des nouvelles images
+    function previewImages(event) {
+        const previewContainer = document.getElementById('new-images-preview');
+        previewContainer.innerHTML = ''; // Reset
+        
+        const files = event.target.files;
+        if (files) {
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.width = '80px';
+                    img.style.height = '80px';
+                    img.style.objectFit = 'cover';
+                    img.style.border = '1px dashed #ccc';
+                    previewContainer.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
+        }
+    }
+
+    // 2. Suppression d'une photo existante (Ajax)
+    function deletePhoto(id, btn) {
+        if(!confirm('Supprimer cette photo ?')) return;
+        
+        fetch(`/admin/photos/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success) {
+                btn.parentElement.remove();
+            } else {
+                alert('Erreur lors de la suppression');
+            }
+        });
+    }
+
+    // 3. Drag & Drop (SortableJS)
+    document.addEventListener('DOMContentLoaded', function() {
+        const grid = document.getElementById('photos-grid');
+        if(grid) {
+            new Sortable(grid, {
+                animation: 150,
+                onEnd: function (evt) {
+                    // On récupère le nouvel ordre
+                    const orderedIds = Array.from(grid.children).map(item => item.getAttribute('data-id'));
+                    
+                    // Envoi au serveur
+                    fetch('/admin/photos/reorder', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
+                        },
+                        body: JSON.stringify({ order: orderedIds })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('Ordre mis à jour');
+                    });
+                }
+            });
+        }
+    });
+
+    // --- (Le reste du JS existant) ---
     const rawData = @json($categories);
     const allCategories = Array.isArray(rawData) ? rawData : Object.values(rawData || {});
 

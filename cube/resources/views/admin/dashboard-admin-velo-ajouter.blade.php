@@ -138,7 +138,7 @@
             
             {{-- 1. Choix Univers --}}
             <div style="flex: 1;">
-                <select id="select-univers" onchange="onUniversChange()" style="width: 100%; padding: 10px; border: 1px solid #ddd; background-color: #f8f9fa;">
+                <select id="select-univers" onchange="onUniversChange()" class="category-select">
                     <option value="">1. Univers...</option>
                     @foreach($categories as $cat)
                         @if(!$cat->parent)
@@ -150,7 +150,7 @@
 
             {{-- 2. Choix Famille --}}
             <div style="flex: 1;">
-                <select id="select-famille" onchange="onFamilleChange()" disabled style="width: 100%; padding: 10px; border: 1px solid #ddd; opacity: 0.6;">
+                <select id="select-famille" onchange="onFamilleChange()" disabled class="category-select">
                     <option value="">2. Famille...</option>
                     @foreach($categories as $cat)
                         @if($cat->parent)
@@ -166,7 +166,7 @@
 
             {{-- 3. Choix Sous-Famille --}}
             <div style="flex: 1;">
-                <select id="select-sous-cat" onchange="onSousCatChange()" disabled style="width: 100%; padding: 10px; border: 1px solid #ddd; opacity: 0.6;">
+                <select id="select-sous-cat" onchange="onSousCatChange()" disabled class="category-select">
                     <option value="">3. Sous-cat...</option>
                     @foreach($categories as $cat)
                         @if($cat->parent)

@@ -151,17 +151,17 @@
                     <div style="display: flex; gap: 10px; align-items: flex-start;">
                         {{-- Les selects sont vides au départ, le JS va les remplir et les sélectionner --}}
                         <div style="flex: 1;">
-                            <select id="select-univers" onchange="onUniversChange()" style="width: 100%; padding: 10px; border: 1px solid #ddd; background-color: #f8f9fa;">
+                            <select id="select-univers" onchange="onUniversChange()" class="category-select">
                                 <option value="">1. Univers...</option>
                             </select>
                         </div>
                         <div style="flex: 1;">
-                            <select id="select-famille" onchange="onFamilleChange()" disabled style="width: 100%; padding: 10px; border: 1px solid #ddd; opacity: 0.6;">
+                            <select id="select-famille" onchange="onFamilleChange()" disabled class="category-select">
                                 <option value="">2. Famille...</option>
                             </select>
                         </div>
                         <div style="flex: 1;">
-                            <select id="select-sous-cat" onchange="onSousCatChange()" disabled style="width: 100%; padding: 10px; border: 1px solid #ddd; opacity: 0.6;">
+                            <select id="select-sous-cat" onchange="onSousCatChange()" disabled class="category-select">
                                 <option value="">3. Sous-cat...</option>
                             </select>
                         </div>

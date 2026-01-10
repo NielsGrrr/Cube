@@ -56,7 +56,7 @@ class AdminController extends Controller
         $millesimes = Millesime::all()->sortBy('annee');
         $materiaux = Cadre::all()->sortBy('nomcadre');
         $couleurs = Couleur::all()->sortBy('nomcouleur');
-        $tailles = Taille::all()->sortBy('nomtaille');
+        $tailles = Taille::all()->sortBy('idtaille');
         $categories = Categorie::all()->sortBy('nomcategorie');
 
         // 1. Pour créer une catégorie de Niveau 2, on doit choisir un parent de Niveau 1 (Racine).

@@ -42,7 +42,7 @@ class AdminController extends Controller
 
     public function veloEdit($id)
     {
-        $velo = Velo::findOrFail($id);
+        $velo = Velo::with('tailles')->findOrFail($id);
         $data = $this->getVeloFormData();
         return view("admin.dashboard-admin-velo-edit", array_merge(['velo' => $velo], $data));
     }

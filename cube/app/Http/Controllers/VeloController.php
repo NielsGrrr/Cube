@@ -737,8 +737,41 @@ private function getSeoLibrary()
     }
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'tailles' => 'required|array',
+            'tailles.*' => 'integer|exists:taille,idtaille',
+        ]);
+
         $velo = Velo::find($id);
-        $velo->update($request->all());
+        
+        // Préparation des données pour l'update du vélo
+        $data = $request->except(['tailles', 'image', '_token', '_method']);
+        
+        // Mise à jour de la colonne idtaille (principale)
+        $tailles = $request->input('tailles');
+        $data['idtaille'] = $tailles[0] ?? null;
+        
+        // Gestion explicite des booléens (checkbox)
+        $data['disponibiliteenligne'] = $request->has('disponibiliteenligne');
+
+        $velo->update($data);
+
+        // Sync des tailles (Many-to-Many)
+        $velo->tailles()->sync($request->input('tailles'));
+
+        // Gestion de l'image si nouvelle upload
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('velos', 'public');
+            $url = 'storage/' . $path;
+            
+            // Mise à jour ou création de la photo
+            // Note: Ceci est une simplification. Idéalement on gère ça mieux.
+            DB::table('photo')->updateOrInsert(
+                ['idarticle' => $velo->idarticle],
+                ['lienphoto' => $url]
+            );
+        }
+
         return redirect('/admin/velos')->with('status', 'Vélo modifié avec succès !');
     }
 

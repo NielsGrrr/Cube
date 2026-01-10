@@ -120,15 +120,16 @@
             {{-- Ligne 3 : Taille & Catégorie (Système en Cascade) --}}
             <div class="form-row">
                 <div class="form-col">
-                    <label>Taille *</label>
-                    <select name="idtaille" required style="width: 100%; padding: 10px; border: 1px solid #ddd;">
-                        <option value="">-- Choisir une taille --</option>
+                    <label>Tailles disponibles *</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; border: 1px solid #ddd; background: white; border-radius: 4px;">
                         @foreach($tailles as $t)
-                            <option value="{{ $t->idtaille }}" {{ $velo->idtaille == $t->idtaille ? 'selected' : '' }}>
-                                {{ $t->nomtaille ?? $t->taille }}
-                            </option>
+                            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                <input type="checkbox" name="tailles[]" value="{{ $t->idtaille }}" 
+                                    {{ (is_array(old('tailles')) && in_array($t->idtaille, old('tailles'))) || (!old('tailles') && $velo->tailles->contains($t->idtaille)) ? 'checked' : '' }}>
+                                <span>{{ $t->libelletaille }}</span>
+                            </label>
                         @endforeach
-                    </select>
+                    </div>
                 </div>
                 
                 <div class="form-col" style="flex: 2;">

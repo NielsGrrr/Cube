@@ -30,58 +30,41 @@ class AdminController extends Controller
     }
     public function veloAdd()
     {
-        $modeles = Modele::all()->sortBy('nommodele');
-        $millesimes = Millesime::all()->sortBy('annee');
-        $materiaux = Cadre::all()->sortBy('nomcadre');
-        $couleurs = Couleur::all()->sortBy('nomcouleur');
-        $tailles = Taille::all()->sortBy('nomtaille');
-        $categories = Categorie::all()->sortBy('nomcategorie');
-        // 1. Pour créer une catégorie de Niveau 2, on doit choisir un parent de Niveau 1.
-        // Les parents de Niv 1 sont ceux qui n'ont PAS de parent (NULL).
-        $parentsPourNiv2 = Categorie::whereNull('cat_idcategorie')
-            ->orderBy('nomcategorie')
-            ->get();
-
-        // 2. Pour créer une catégorie de Niveau 3, on doit choisir un parent de Niveau 2.
-        // Les parents de Niv 2 sont ceux dont le parent EST dans la liste des racines.
-        // (C'est-à-dire : Les enfants des racines).
-        $idsRacines = $parentsPourNiv2->pluck('idcategorie');
-
-        $parentsPourNiv3 = Categorie::whereIn('cat_idcategorie', $idsRacines)
-            ->distinct('nomcategorie')
-            ->orderBy('nomcategorie')
-            ->get();
-        return view("admin.dashboard-admin-velo-ajouter", compact('modeles', 'millesimes', 'materiaux', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3'));
+        $data = $this->getVeloFormData();
+        return view("admin.dashboard-admin-velo-ajouter", $data);
     }
+
     public function accessoires()
     {
         $accessoires = Accessoire::all();
         return view("admin.dashboard-admin-accessoires", compact('accessoires'));
     }
+
     public function veloEdit($id)
     {
-        $velo = Velo::find($id);
+        $velo = Velo::findOrFail($id);
+        $data = $this->getVeloFormData();
+        return view("admin.dashboard-admin-velo-edit", array_merge(['velo' => $velo], $data));
+    }
+
+    /**
+     * Récupère toutes les données nécessaires pour les formulaires d'ajout/édition de vélo.
+     */
+    private function getVeloFormData()
+    {
         $modeles = Modele::all()->sortBy('nommodele');
         $millesimes = Millesime::all()->sortBy('annee');
         $materiaux = Cadre::all()->sortBy('nomcadre');
         $couleurs = Couleur::all()->sortBy('nomcouleur');
         $tailles = Taille::all()->sortBy('nomtaille');
         $categories = Categorie::all()->sortBy('nomcategorie');
-        // 1. Pour créer une catégorie de Niveau 2, on doit choisir un parent de Niveau 1.
-        // Les parents de Niv 1 sont ceux qui n'ont PAS de parent (NULL).
-        $parentsPourNiv2 = Categorie::whereNull('cat_idcategorie')
-            ->orderBy('nomcategorie')
-            ->get();
 
-        // 2. Pour créer une catégorie de Niveau 3, on doit choisir un parent de Niveau 2.
-        // Les parents de Niv 2 sont ceux dont le parent EST dans la liste des racines.
-        // (C'est-à-dire : Les enfants des racines).
-        $idsRacines = $parentsPourNiv2->pluck('idcategorie');
+        // 1. Pour créer une catégorie de Niveau 2, on doit choisir un parent de Niveau 1 (Racine).
+        $parentsPourNiv2 = Categorie::enfants()->get();
 
-        $parentsPourNiv3 = Categorie::whereIn('cat_idcategorie', $idsRacines)
-            ->distinct('nomcategorie')
-            ->orderBy('nomcategorie')
-            ->get();
-        return view("admin.dashboard-admin-velo-edit", compact('velo', 'modeles', 'millesimes', 'materiaux', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3'));
+        // 2. Pour créer une catégorie de Niveau 3, on doit choisir un parent de Niveau 2 (Enfant de racine).
+        $parentsPourNiv3 = Categorie::petitsEnfants()->get();
+
+        return compact('modeles', 'millesimes', 'materiaux', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3');
     }
 }

@@ -13,6 +13,18 @@ class Article extends Model
     protected $primaryKey = "idarticle";
     public $timestamps = false;
 
+    protected $fillable = [
+        'nomarticle',
+        'prix',
+        'poids',
+        'reference',
+        'disponibiliteenligne',
+        'idcategorie',
+        'qtestock',
+        'pourcentpromotion',
+        'description',
+    ];
+
     public function velo() {
         return $this->belongsTo(Velo::class, 'reference', 'reference');
     }

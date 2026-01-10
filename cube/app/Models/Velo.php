@@ -14,6 +14,24 @@ class Velo extends Model
     protected $primaryKey = "idarticle";
     public $timestamps = false;
 
+    protected $fillable = [
+        'idarticle',
+        'idmateriau',
+        'idcouleur',
+        'idtaille',
+        'idmodele',
+        'idmillesime',
+        'idcategorie',
+        'qtestock',
+        'pourcentpromotion',
+        'reference',
+        'nomarticle',
+        'prix',
+        'poids',
+        'description',
+        'disponibiliteenligne',
+    ];
+
     public function taille() {
         return $this->belongsTo(
             Taille::class,

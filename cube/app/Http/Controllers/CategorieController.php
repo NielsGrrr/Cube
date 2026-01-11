@@ -48,8 +48,11 @@ class CategorieController extends Controller
     }
     public function storeCategorie(Request $request)
     {
+        $nomCategorie = $request->input('nom');
+        $nomCategorie = mb_strtolower($nomCategorie);
+        $nomCategorie = mb_convert_case($nomCategorie, MB_CASE_TITLE, 'UTF-8');
         $request->merge([
-            'nomcategorie' => strtoupper($request->input('nom'))
+            'nomcategorie' => $nomCategorie
         ]);
         $validated = $request->validate([
             'nomcategorie' => 'required|string|max:150|unique:categorie,nomcategorie', 

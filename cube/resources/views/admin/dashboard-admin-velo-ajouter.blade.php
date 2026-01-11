@@ -104,13 +104,13 @@
                     </select>
                 </div>
                 <div class="form-col">
-                    <label>Couleur *</label>
-                    <select name="idcouleur" required style="width: 100%; padding: 10px; border: 1px solid #ddd;">
-                        <option value="">-- Choisir une couleur --</option>
+                    <label>Couleurs *</label>
+                    <select name="idcouleur[]" required multiple style="width: 100%; padding: 10px; border: 1px solid #ddd; height: 100px;">
                         @foreach($couleurs as $coul)
                             <option value="{{ $coul->idcouleur }}">{{ $coul->nomcouleur ?? $coul->nom ?? 'Couleur '.$coul->idcouleur }}</option>
                         @endforeach
                     </select>
+                    <small style="color: #666;">Maintenez Ctrl (ou Cmd) pour sélectionner plusieurs couleurs.</small>
                 </div>
             </div>
 

@@ -611,7 +611,11 @@ private function getSeoLibrary()
             // Clés étrangères (ids)
             'nommateriau' => 'required|string',
             'formecadre' => 'required|string',
-            'idcouleur' => 'required|integer',
+            
+            // COULEURS MULTIPLES
+            'idcouleur' => 'required|array', 
+            'idcouleur.*' => 'integer|exists:couleur,idcouleur',
+
             'tailles' => 'required|array', // On valide un tableau
             'tailles.*' => 'integer|exists:taille,idtaille', // Chaque élément doit être un ID valide
             'idmodele' => 'required|integer',
@@ -662,7 +666,10 @@ private function getSeoLibrary()
 
             // --- A. Données obligatoires ---
             $velo->idmateriau = $cadre->idmateriau;
-            $velo->idcouleur = $request->input('idcouleur');
+            
+            // Pour la colonne idcouleur principale (si elle existe encore et est obligatoire), on prend la première
+            $couleurs = $request->input('idcouleur');
+            $velo->idcouleur = $couleurs[0] ?? null; 
             
             $tailles = $request->input('tailles');
             $velo->idtaille = $tailles[0] ?? null; 
@@ -686,13 +693,21 @@ private function getSeoLibrary()
             $velo->idarticle = $idGenere;
             $velo->save();
 
-            // --- C. Gestion des Tailles (Relation Many-to-Many) ---
-            // On attache les tailles sélectionnées dans la table pivot 'peutavoir'
-            // IMPORTANT : La table 'peutavoir' requiert 'idmateriau' ET 'idcouleur'
-            $velo->tailles()->attach($request->input('tailles'), [
-                'idmateriau' => $velo->idmateriau,
-                'idcouleur' => $velo->idcouleur
-            ]);
+            // --- C. Gestion des Tailles & Couleurs (Relation Many-to-Many) ---
+            // On doit créer une entrée pour chaque combinaison Taille / Couleur
+            // Et on doit remplir 'vel_idtaille' (qui semble être une copie de idtaille)
+            
+            foreach($tailles as $tailleId) {
+                foreach($couleurs as $couleurId) {
+                    // On utilise attach ou insert directement pour éviter les doublons si nécessaire
+                    // Ici on suppose que la combinaison (article, taille, couleur) est unique
+                    $velo->tailles()->attach($tailleId, [
+                        'idmateriau' => $velo->idmateriau,
+                        'idcouleur' => $couleurId,
+                        'vel_idtaille' => $tailleId // On suppose que c'est l'ID de la taille
+                    ]);
+                }
+            }
 
             // --- B. Gestion des Photos (Multiple) ---
             if ($request->hasFile('images')) {
@@ -762,7 +777,10 @@ private function getSeoLibrary()
             'idmillesime' => 'required|exists:millesime,idmillesime',
             'nommateriau' => 'required|string',
             'formecadre' => 'required|string',
-            'idcouleur' => 'required|exists:couleur,idcouleur',
+            
+            'idcouleur' => 'required|array',
+            'idcouleur.*' => 'integer|exists:couleur,idcouleur',
+            
             'idcategorie' => 'required|exists:categorie,idcategorie',
             'tailles' => 'required|array',
             'tailles.*' => 'integer|exists:taille,idtaille',
@@ -794,22 +812,34 @@ private function getSeoLibrary()
             ]);
 
             // 3. Update Velo
+            $couleurs = $request->input('idcouleur');
+            
             $velo->update([
                 'reference' => $request->input('reference'), // Keep reference in sync
                 'idmodele' => $request->input('idmodele'),
                 'idmillesime' => $request->input('idmillesime'),
                 'idmateriau' => $cadre->idmateriau,
-                'idcouleur' => $request->input('idcouleur'),
+                'idcouleur' => $couleurs[0] ?? null, // On garde la première comme principale
                 'idcategorie' => $request->input('idcategorie'),
                 'idtaille' => $request->input('tailles')[0] ?? null,
             ]);
 
-            // 4. Sync Tailles
-            // IMPORTANT : On doit aussi passer 'idmateriau' ET 'idcouleur' lors du sync
-            $velo->tailles()->syncWithPivotValues($request->input('tailles'), [
-                'idmateriau' => $cadre->idmateriau,
-                'idcouleur' => $request->input('idcouleur')
-            ]);
+            // 4. Sync Tailles & Couleurs
+            // On détache tout d'abord
+            $velo->tailles()->detach();
+            
+            $tailles = $request->input('tailles');
+            
+            // On recrée les combinaisons
+            foreach($tailles as $tailleId) {
+                foreach($couleurs as $couleurId) {
+                    $velo->tailles()->attach($tailleId, [
+                        'idmateriau' => $cadre->idmateriau,
+                        'idcouleur' => $couleurId,
+                        'vel_idtaille' => $tailleId
+                    ]);
+                }
+            }
 
             // 5. Handle Images
             if ($request->hasFile('images')) {

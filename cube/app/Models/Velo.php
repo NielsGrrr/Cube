@@ -91,10 +91,10 @@ public function motcles()
     public function couleurs() {
         return $this->belongsToMany (
             Couleur::class,
-            'peutavoir3',
+            'peutavoir',
             'idarticle',
             'idcouleur'
-        );
+        )->distinct();
     }
 
     public function cadre() {

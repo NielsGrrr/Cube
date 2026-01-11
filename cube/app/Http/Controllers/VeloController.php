@@ -697,7 +697,8 @@ private function getSeoLibrary()
 
             // --- C. Gestion des Tailles (Relation Many-to-Many) ---
             // On attache les tailles sélectionnées dans la table pivot 'peutavoir'
-            $velo->tailles()->attach($request->input('tailles'));
+            // IMPORTANT : La table 'peutavoir' requiert 'idmateriau', on le passe donc en 2ème argument
+            $velo->tailles()->attach($request->input('tailles'), ['idmateriau' => $velo->idmateriau]);
 
             // --- B. Gestion de la Photo (Table 'photo' séparée) ---
             if ($request->hasFile('image')) {
@@ -805,7 +806,8 @@ private function getSeoLibrary()
             ]);
 
             // 4. Sync Tailles
-            $velo->tailles()->sync($request->input('tailles'));
+            // IMPORTANT : On doit aussi passer 'idmateriau' lors du sync
+            $velo->tailles()->syncWithPivotValues($request->input('tailles'), ['idmateriau' => $cadre->idmateriau]);
 
             // 5. Handle Images
             if ($request->hasFile('images')) {

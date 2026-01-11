@@ -12,6 +12,11 @@ class Photo extends Model
     protected $table = "photo";
     protected $primaryKey = "idphoto";
     public $timestamps = false;
+    protected $fillable = [
+        'idphoto',
+        'idarticle',
+        'chemin',
+    ];
 
     public function article() {
         return $this->belongsTo(

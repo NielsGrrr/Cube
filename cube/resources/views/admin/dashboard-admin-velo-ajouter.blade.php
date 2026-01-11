@@ -138,8 +138,8 @@
             
             {{-- 1. Choix Univers --}}
             <div style="flex: 1;">
-                <select id="select-univers" onchange="onUniversChange()" class="category-select">
-                    <option value="">1. Univers...</option>
+                <select id="select-univers" onchange="onTypeChange()" class="category-select">
+                    <option value="">Type</option>
                     @foreach($categories as $cat)
                         @if(!$cat->parent)
                             <option value="{{ $cat->idcategorie }}">{{ $cat->nomcategorie ?? $cat->nom ?? 'Catégorie '.$cat->idcategorie }}</option>
@@ -150,8 +150,8 @@
 
             {{-- 2. Choix Famille --}}
             <div style="flex: 1;">
-                <select id="select-famille" onchange="onFamilleChange()" disabled class="category-select">
-                    <option value="">2. Famille...</option>
+                <select id="select-famille" onchange="onCategorieChange()" disabled class="category-select">
+                    <option value="">Catégorie</option>
                     @foreach($categories as $cat)
                         @if($cat->parent)
                             @if($cat->enfant->isNotEmpty())
@@ -167,7 +167,7 @@
             {{-- 3. Choix Sous-Famille --}}
             <div style="flex: 1;">
                 <select id="select-sous-cat" onchange="onSousCatChange()" disabled class="category-select">
-                    <option value="">3. Sous-cat...</option>
+                    <option value="">Sous-catégorie</option>
                     @foreach($categories as $cat)
                         @if($cat->parent)
                             @if($cat->enfant->isNotEmpty())
@@ -253,9 +253,9 @@
                 <div style="margin-bottom: 15px;">
                     <label style="display:block; margin-bottom: 5px; font-weight: 600;">Type de catégorie</label>
                     <select id="catLevel" onchange="updateParentVisibility()" style="width: 100%; padding: 8px; border: 1px solid #ccc;">
-                        <option value="1">Niveau 1 (Univers - Pas de parent)</option>
-                        <option value="2">Niveau 2 (Famille)</option>
-                        <option value="3">Niveau 3 (Sous-famille)</option>
+                        <option value="1">Type</option>
+                        <option value="2">Catégorie</option>
+                        <option value="3">Sous-catégorie</option>
                     </select>
                 </div>
 
@@ -263,7 +263,7 @@
                 <div id="bloc-parent-niv1" style="display: none;">
                     <label style="display:block; margin-bottom: 5px; font-weight: 600;">Appartient à l'Univers : *</label>
                     <select id="parent-niv1-select" style="width: 100%; padding: 8px; border: 1px solid #ccc;">
-                        <option value="">-- Choisir un Univers --</option>
+                        <option value="">-- Choisir un Type --</option>
                         {{-- On boucle sur les données envoyées par le contrôleur --}}
                         @if(isset($parentsPourNiv2))
                             @foreach($parentsPourNiv2 as $cat1)
@@ -277,7 +277,7 @@
                 <div id="bloc-parent-niv2" style="display: none;">
                     <label style="display:block; margin-bottom: 5px; font-weight: 600;">Appartient à la Famille : *</label>
                     <select id="parent-niv2-select" style="width: 100%; padding: 8px; border: 1px solid #ccc;">
-                        <option value="">-- Choisir une Famille --</option>
+                        <option value="">-- Choisir une Catégorie --</option>
                         {{-- On boucle sur les données envoyées par le contrôleur --}}
                         @if(isset($parentsPourNiv3))
                             @foreach($parentsPourNiv3 as $cat2)
@@ -318,12 +318,12 @@
 
         // Si une valeur est déjà là (old input), on déclenche la cascade
         if (universSelect.value) {
-            onUniversChange();
+            onTypeChange();
             
             // Si une famille est là, on déclenche la sous-cat
             const familleSelect = document.getElementById('select-famille');
             if (familleSelect.value) {
-                onFamilleChange();
+                onCategorieChange();
             }
         }
     });
@@ -361,7 +361,7 @@
     }
 
     // 2. Changement Univers
-    function onUniversChange() {
+    function onTypeChange() {
         const universSelect = document.getElementById('select-univers');
         const universId = universSelect.value;
         
@@ -371,8 +371,8 @@
         const sousCatSelect = document.getElementById('select-sous-cat');
 
         // Reset enfants
-        familleSelect.innerHTML = '<option value="">2. Famille...</option>';
-        sousCatSelect.innerHTML = '<option value="">3. Sous-cat...</option>';
+        familleSelect.innerHTML = '<option value="">Catégorie...</option>';
+        sousCatSelect.innerHTML = '<option value="">Sous-catégorie...</option>';
         sousCatSelect.disabled = true;
 
         updateFinalValue(universId, getSelectedText('select-univers'));
@@ -398,7 +398,7 @@
     }
 
     // 3. Changement Famille
-    function onFamilleChange() {
+    function onCategorieChange() {
         const familleSelect = document.getElementById('select-famille');
         const familleId = familleSelect.value;
 
@@ -536,15 +536,15 @@
                 if (!newCat.cat_idcategorie) {
                     initUnivers();
                     document.getElementById('select-univers').value = newCat.idcategorie;
-                    onUniversChange();
+                    onTypeChange();
                 } 
                 else if (newCat.cat_idcategorie == currentUnivers) {
-                    onUniversChange();
+                    onTypeChange();
                     document.getElementById('select-famille').value = newCat.idcategorie;
-                    onFamilleChange();
+                    onCategorieChange();
                 }
                 else if (newCat.cat_idcategorie == currentFamille) {
-                    onFamilleChange();
+                    onCategorieChange();
                     document.getElementById('select-sous-cat').value = newCat.idcategorie;
                     onSousCatChange();
                 }

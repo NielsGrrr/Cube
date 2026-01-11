@@ -51,8 +51,9 @@ class CategorieController extends Controller
         // 1. Validation des données reçues
         // 'nom' est obligatoire.
         // 'cat_idcategorie' peut être null (pour le niveau 1) ou un entier existant (pour 2 et 3).
+        $nomcategorie = strtoupper($request->input('nom'));
         $validated = $request->validate([
-            'nom' => 'required|string|max:150', 
+            'nomcategorie' => 'required|string|max:150|unique:categorie,'.$nomcategorie', 
             'cat_idcategorie' => 'nullable|integer|exists:categorie,idcategorie' 
         ]);
 

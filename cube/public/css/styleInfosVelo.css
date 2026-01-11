@@ -526,3 +526,177 @@
     font-size: 0.9em;
     text-decoration: none;
 }
+
+/* MODALE DISPOS MAGASINS */
+.modaleOverlay {
+    display: none; 
+    position: fixed;
+    z-index: 2147483647;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); 
+    align-items: center;
+    justify-content: center;
+    font-family: 'DIN Next', 'Roboto', sans-serif;
+    animation: fadeIn 0.3s ease;
+}
+
+.modaleOverlay.active {
+    display: flex;
+}
+
+.modaleContent {
+    background-color: #fff;
+    width: 95%;
+    max-width: 800px;
+    height: 90vh;
+    max-height: 800px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    position: relative; 
+    border-radius: 0;
+}
+
+.modaleHeader {
+    padding: 25px 40px;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+.modaleHeader h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    color: #000;
+    letter-spacing: 0.5px;
+}
+
+.closeModale {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 32px;
+    color: #999;
+    cursor: pointer;
+    font-weight: 300;
+    line-height: 1;
+    transition: color 0.3s;
+}
+
+.closeModale:hover {
+    color: #000;
+}
+
+.modaleBody {
+    padding: 30px 40px;
+    overflow-y: auto; 
+    flex-grow: 1;
+}
+
+.barreRecherche {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.barreRecherche input {
+    width: 100%;
+    padding: 15px 45px 15px 15px;
+    border: 1px solid #ddd;
+    font-size: 0.95rem;
+    color: #333;
+    outline: none;
+    background-color: #fff;
+    border-radius: 0;
+}
+
+.barreRecherche input:focus {
+    border-color: #000;
+}
+
+.barreRecherche .search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #000;
+    pointer-events: none;
+}
+
+.onglets {
+    display: flex;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 25px;
+}
+
+.onglet {
+    flex: 1;
+    text-align: center;
+    padding: 15px 0;
+    font-weight: 800;
+    font-style: italic;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 1.1rem;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.onglet:hover {
+    color: #666;
+}
+
+.onglet.active {
+    color: #000;
+    border-bottom: 3px solid #00aeef;
+}
+
+.listeMagasins {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.magasinItem {
+    border-top: 1px solid #eee;
+    padding: 25px 0;
+}
+
+.magasinItem:last-child {
+    border-bottom: 1px solid #eee;
+}
+
+.magasinItem h3 {
+    font-size: 1.1rem;
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    margin: 0 0 10px 0;
+    color: #000;
+}
+
+.magasinDetails {
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.magasinDetails p {
+    margin: 3px 0;
+}
+
+.noMagasin {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-style: italic;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

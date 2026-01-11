@@ -9,8 +9,9 @@
         <div class="order-meta">
             <p><strong>Commande n°{{ $commande->idcommande }}</strong></p>
             <p>
-                <strong>Transporteur :</strong> {{ $commande->modeLivraison->nomModeLivraison ?? 'Standard' }}<br>
-                <strong>Moyen de paiement :</strong> Carte Bancaire / PayPal
+                <strong>Mode livraison : </strong>{{ $commande->modedelivraison->nommodelivraison }}<br>
+                <strong>Moyen de paiement : </strong> Carte Bancaire / PayPal <br>
+                <strong>Etat : </strong> {{ $commande->histo->last()->nometat ?? "Archivée"}}
             </p>
         </div>
 
@@ -23,31 +24,16 @@
                 </tr>
             </thead>
             <tbody>
-                @if($commande->dates && $commande->dates->count() > 0)
-                    @foreach($commande->dates as $historique)
+                    @foreach($commande->histo as $historique)
                     <tr>
                         <td style="width: 20%;">
-                            {{-- Formatage de la date si possible, sinon affichage brut --}}
-                            {{ \Carbon\Carbon::parse($historique->date)->format('d/m/Y') }}
+                            {{ $historique->date->datedate}}
                         </td>
                         <td>
-                            @php
-                                $class = 'status-attente'; 
-                                $nom = strtolower($historique->pivot->nomEtat);
-                                if(str_contains($nom, 'livré') || str_contains($nom, 'expédié')) $class = 'status-livre';
-                                elseif(str_contains($nom, 'paiement')) $class = 'status-paiement';
-                            @endphp
-                            <span class="status-badge {{ $class }}">
-                                {{ $historique->pivot->nomEtat }}
-                            </span>
+                            {{ $historique->nometat }}
                         </td>
                     </tr>
                     @endforeach
-                @else
-                    <tr>
-                        <td colspan="2">Aucun historique disponible pour le moment.</td>
-                    </tr>
-                @endif
             </tbody>
         </table>
 
@@ -56,16 +42,7 @@
         <div class="row">
             <div class="col-md-6">
                 <h4>Adresse de livraison</h4>
-                @if($commande->adresseLivraison)
-                    <p>
-                        <strong>{{ $commande->client->prenomClient }} {{ $commande->client->nomClient }}</strong><br>
-                        {{ $commande->adresseLivraison->rue }}<br>
-                        {{ $commande->adresseLivraison->cp }} {{ $commande->adresseLivraison->ville }}<br>
-                        {{ $commande->adresseLivraison->pays ?? 'France' }}
-                    </p>
-                @else
-                    <p>Adresse non renseignée</p>
-                @endif
+                <p>{{$commande->adresselivraison->rue}}, {{$commande->adresselivraison->codepostal}} {{$commande->adresselivraison->ville}}, {{$commande->adresselivraison->pays}}</p>
             </div>
             
            
@@ -121,7 +98,7 @@
             </div>
             <div class="totals-row final-total">
                 <span>Total</span>
-                <span>{{ number_format(($sousTotal + $commande->fraisdeport) * 1.20, 2, ',', ' ') }} €</span>
+                <span>{{ number_format(($sousTotal + $commande->fraisdeport), 2, ',', ' ') }} €</span>
             </div>
         </div>
 

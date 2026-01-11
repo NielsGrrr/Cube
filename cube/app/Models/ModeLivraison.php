@@ -9,7 +9,7 @@ class ModeLivraison extends Model
 {
     use HasFactory;
 
-    protected $table = 'modeLivraison';
-    protected $primaryKey = 'idmodeLivraison';
+    protected $table = 'modedelivraison';
+    protected $primaryKey = 'idmodelivraison';
     public $timestamps = false;
 }

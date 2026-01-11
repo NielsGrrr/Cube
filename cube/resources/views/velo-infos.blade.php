@@ -85,8 +85,8 @@
             </form>
         @endif
 
-        <button class="panierAndDispoButton" id="whiteButton">
-            VOIR LES DISPONIBILITÉS 
+        <button class="panierAndDispoButton" id="whiteButton" type="button">
+            VOIR LES DISPONIBILITÉS
         </button>
     </div>
 

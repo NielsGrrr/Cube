@@ -89,7 +89,7 @@
                 </div>
                 @if($prixTotal > 0)
                     @auth
-                        <a href="{{ route('paiement.index') }}" id="butValid">Valider panier</a>
+                        <a href="{{ route('commande.adresse') }}" id="butValid">Valider panier</a>
                     @else
                         <a href="{{ route('login') }}" id="butValid">Se connecter pour valider le panier</a>
                     @endauth

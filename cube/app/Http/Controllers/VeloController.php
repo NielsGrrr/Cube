@@ -9,6 +9,7 @@ use App\Models\Couleur;
 use App\Models\Usage;
 use App\Models\Modele;
 use App\Models\Photo;
+use App\Models\Magasinpartenaire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 

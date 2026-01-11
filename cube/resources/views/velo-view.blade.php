@@ -487,4 +487,90 @@ function update360Frame() {
     }
 }
 </script>
+
+{{-- MODALE DES DISPOS EN MAGASIN --}}
+<div id="modaleDispos" class="modaleOverlay">
+    <div class="modaleContent">
+        <span class="closeModale">&times;</span>
+
+        <div class="modaleHeader">
+               <h2>DISPONIBILITÉS EN MAGASIN</h2>
+        </div>
+
+        <div class="modaleBody">
+            <div class="barreRecherche">
+                <input id="barreRechercheInput" type="text" placeholder="Saisir le nom du magasin ou une ville...">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>       
+        </div>
+
+        <div class="listeMagasins">
+            @forelse($allMagasins as $magasin)
+                <div class="magasinItem">
+                    <h3>{{ $magasin->nommagasin }}</h3>
+                </div>
+            @empty
+                <div class="noMagasin">
+                    <p>Aucun magasin partenaire trouvé pour ce vélo.</p>
+                </div>
+            @endforelse
+        </div>
+    </div>
+</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            const modal = document.getElementById('modaleDispos');
+            const btn = document.getElementById('whiteButton');
+            const span = document.querySelector('.closeModale');
+
+            btn.addEventListener('click', function() {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; //Empêche de scroller la page derrière la modale
+            });
+
+            span.addEventListener('click', function() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto'; //Réactive le scroll de la page
+            });
+            
+            //Fermer la modale en cliquant en dehors de celle-ci
+            window.addEventListener('click', function(event) {
+                if(event.target == modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+
+            const searchInput = document.getElementById('barreRechercheInput');
+            const storeItems = document.querySelectorAll('.magasinItem');
+            const noResultDiv = document.querySelector('.noMagasin');
+
+            if(searchInput) {
+                searchInput.addEventListener('keyup', function(e) {
+                    const searchItem = e.target.value.toLowerCase().trim();
+                    let visibleCount = 0;
+
+                    storeItems.forEach(function(item) {
+                        const storeName = item.querySelector('h3').textContent.toLowerCase();
+
+                        if(storeName.includes(searchItem)) {
+                            item.style.display = 'block';
+                            visibleCount++;
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                    
+                    if(visibleCount === 0) {
+                        if(noResultMsg) noResultMsg.style.display = 'block';
+                    } 
+                    else {
+                        if(noResultMsg) noResultMsg.style.display = 'none';
+                    }
+
+                });
+            }
+        });
+    </script>
 @endsection

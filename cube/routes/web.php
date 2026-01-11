@@ -7,6 +7,7 @@ use App\Http\Controllers\ClientController;
 use App\Http\Controllers\VeloDetailController;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\CiviliteController;
+use App\Http\Controllers\MagasinPartenaireController;
 use App\Http\Controllers\PanierController;
 use App\Http\Controllers\VeloController;
 use App\Http\Controllers\VeloElectriqueController;
@@ -127,6 +128,9 @@ Route::post('/panier/delArticle/{idarticle}/{idCouleur}/{idTaille}', [PanierCont
 Route::post('/panier/codePromo', [PanierController::class, 'codePromo'])->name('panier.codepromo');
 
 
+Route::get('/choix-adresse', [PanierController::class, 'choixAdresse'])->name('commande.adresse');
+Route::get('/livraison-domicile', [PanierController::class, 'livraisonDomicile'])->name('commande.livraisonDomicile');
+Route::get('/livraison-revendeur', [MagasinPartenaireController::class, 'livraisonRevendeur'])->name('commande.livraisonRevendeur');
 Route::get('/paiement', [StripeController::class, 'index'])->name('paiement.index');
 Route::get('/paiement/success', [StripeController::class, 'success'])->name('paiement.succes');
 Route::get('/paiement/echec', [StripeController::class, 'echec'])->name('paiement.echec');

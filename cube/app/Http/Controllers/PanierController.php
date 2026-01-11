@@ -201,4 +201,8 @@ class PanierController extends Controller
         }
         return redirect()->back()->with('errPromo', true);
     }
+
+    public function choixAdresse(Request $request){
+        return view("commande-choix-livraison");
+    }
 }

@@ -19,7 +19,8 @@ class Commande extends Model
         'idadresse', 
         'adr_idadresse', 
         'idclient', 
-        'fraisdeport'
+        'fraisdeport',
+        'etat'
     ];
 
     public function magasin()
@@ -31,15 +32,18 @@ class Commande extends Model
     {
         return $this->belongsTo(Client::class, 'idclient');
     }
-
+    public function adresselivraison()
+    {
+        return $this->belongsTo(Adresse::class, 'idadresse');
+    }
   
     public function adressefacturation()
     {
         return $this->belongsTo(AdresseFacturation::class, 'adr_idadresse');
     }
-    public function modeLivraison()
+    public function modedelivraison()
     {
-        return $this->belongsTo(ModeLivraison::class, 'idmodeLivraison');
+        return $this->belongsTo(ModeLivraison::class, 'idmodelivraison');
     }
     public function articles()
     {
@@ -49,6 +53,6 @@ class Commande extends Model
 
     public function histo()
     {
-        return $this->belongsToMany(DateHisto::class, 'Est', 'idcommande', 'iddate');
+        return $this->hasMany(Est::class, 'idcommande', 'idcommande');
     }
 }

@@ -17,19 +17,13 @@
                                 <div class="order-info">
                                     <span class="order-ref">COMMANDE N°{{ $commande->idcommande }}</span>
                                     <span class="order-date">
-                                        {{-- On suppose que la date est "created_at" ou "date_commande" sur le modèle --}}
-                                        {{ \Carbon\Carbon::parse($commande->created_at ?? $commande->date_commande)->format('d/m/Y') }}
+                                        {{ $commande->histo->first()->date->datedate ?? 'Non renseignée'}}
                                     </span>
                                 </div>
 
-                                <div class="order-status-wrapper">
-                                    {{-- On récupère le nom via la relation ETAT --}}
-                                    @php $nomEtat = optional($commande->etat)->nometat ?? 'Inconnu'; @endphp
-
-                                    <span class="order-status status-{{ Str::slug($nomEtat) }}">
-                                        {{ ucfirst($nomEtat) }}
-                                    </span>
-                                </div>
+                                <span class="order-status">
+                                    {{ $commande->etat ?? 'En préparation'}}
+                                </span>
 
                                 <div class="order-total">
                                     @php

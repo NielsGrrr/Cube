@@ -115,69 +115,55 @@ class BotManController extends Controller
      * Suggère des actions contextuelles
      * CORRIGÉ : Gère le texte tapé par l'utilisateur au lieu de cliquer
      */
-    public function suggestActions($botman, $question)
-    {
-        try {
-            $questionLower = strtolower($question);
-            $client = Auth::guard('web')->user();
-            $buttons = [];
+public function suggestActions($botman, $question)
+{
+    try {
+        $questionLower = strtolower($question);
+        $client = Auth::guard('web')->user();
+        $suggestions = [];
 
-            // 1. Commandes
-            $isAboutOrders = strpos($questionLower, 'commande') !== false || 
-                           strpos($questionLower, 'suivi') !== false ||
-                           strpos($questionLower, 'livraison') !== false;
+        // Style des boutons
+        $buttonStyle = 'display: inline-block; padding: 10px 20px; margin: 5px; background: #ff0000; color: white; text-decoration: none; border-radius: 25px; font-weight: 600; font-size: 14px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);';
+        
+        $buttonStyleSecondary = 'display: inline-block; padding: 10px 20px; margin: 5px; background: #ff0000; color: white; text-decoration: none; border-radius: 25px; font-weight: 600; font-size: 14px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);';
 
-            if ($isAboutOrders) {
-                if ($client) {
-                    $buttons[] = Button::create('📦 Voir mes commandes')->url(url('/mon-compte/commandes'));
-                } else {
-                    $buttons[] = Button::create('🔐 Se connecter')->url(url('/login'));
-                    $buttons[] = Button::create('📝 Créer un compte')->url(url('/register'));
-                }
+        // 1. Commandes
+        $isAboutOrders = strpos($questionLower, 'commande') !== false || 
+                       strpos($questionLower, 'suivi') !== false ||
+                       strpos($questionLower, 'livraison') !== false;
+
+        if ($isAboutOrders) {
+            if ($client) {
+                $suggestions[] = '<a href="' . url('/mon-compte/commandes') . '" target="_blank" style="' . $buttonStyle . '" onmouseover="this.style.transform=\'translateY(-2px)\'; this.style.boxShadow=\'0 6px 12px rgba(0,0,0,0.15)\';" onmouseout="this.style.transform=\'translateY(0)\'; this.style.boxShadow=\'0 4px 6px rgba(0,0,0,0.1)\';">📦 Voir mes commandes</a>';
+            } else {
+                $suggestions[] = '<a href="' . url('/login') . '" target="_blank" style="' . $buttonStyle . '" onmouseover="this.style.transform=\'translateY(-2px)\'; this.style.boxShadow=\'0 6px 12px rgba(0,0,0,0.15)\';" onmouseout="this.style.transform=\'translateY(0)\'; this.style.boxShadow=\'0 4px 6px rgba(0,0,0,0.1)\';">🔐 Se connecter</a>';
+                $suggestions[] = '<a href="' . url('/register') . '" target="_blank" style="' . $buttonStyleSecondary . '" onmouseover="this.style.transform=\'translateY(-2px)\'; this.style.boxShadow=\'0 6px 12px rgba(0,0,0,0.15)\';" onmouseout="this.style.transform=\'translateY(0)\'; this.style.boxShadow=\'0 4px 6px rgba(0,0,0,0.1)\';">📝 Créer un compte</a>';
             }
-
-            // 2. Compte
-            $isAboutAccount = strpos($questionLower, 'compte') !== false || 
-                            strpos($questionLower, 'profil') !== false;
-
-            if ($client && $isAboutAccount) {
-                $buttons[] = Button::create('👤 Mon profil')->url(url('/mon-compte/profil'));
-            }
-
-            // Si aucun bouton n'est pertinent, on arrête là (pour ne pas bloquer le flux)
-            if (empty($buttons)) {
-                return;
-            }
-
-            // Ajout d'un bouton pour fermer/continuer
-            $buttons[] = Button::create('❌ Fermer / Autre question')->value('stop');
-
-            // Création de la question avec boutons
-            $questionObj = Question::create('🔗 Actions rapides :')->addButtons($buttons);
-
-            $botman->ask($questionObj, function(Answer $answer) use ($botman) {
-                
-                if ($answer->isInteractiveMessageReply()) {
-                    // Les boutons URL sont gérés par le navigateur.
-                    // Ici on gère juste les boutons "value" comme 'stop'
-                    $val = $answer->getValue();
-                    if ($val === 'stop') {
-                        // On ne fait rien, on laisse la conversation continuer
-                    }
-                } 
-                // Cas B : L'utilisateur a écrit du texte ("Non, je veux un vélo")
-                else {
-                    // C'est ici qu'on débloque la situation !
-                    // On récupère le controller et on renvoie le texte à l'IA
-                    $controller = app(\App\Http\Controllers\BotManController::class);
-                    $controller->replyWithMistral($botman, $answer->getText());
-                }
-            });
-
-        } catch (\Exception $e) {
-            Log::warning('SuggestActions Error', ['e' => $e->getMessage()]);
         }
+
+        // 2. Compte
+        $isAboutAccount = strpos($questionLower, 'compte') !== false || 
+                        strpos($questionLower, 'profil') !== false;
+
+        if ($client && $isAboutAccount) {
+            $suggestions[] = '<a href="' . url('/mon-compte/profil') . '" target="_blank" style="' . $buttonStyle . '" onmouseover="this.style.transform=\'translateY(-2px)\'; this.style.boxShadow=\'0 6px 12px rgba(0,0,0,0.15)\';" onmouseout="this.style.transform=\'translateY(0)\'; this.style.boxShadow=\'0 4px 6px rgba(0,0,0,0.1)\';">👤 Mon profil</a>';
+        }
+
+        // Si on a des suggestions, on les affiche
+        if (!empty($suggestions)) {
+            $message = '<div style="margin: 10px 0;">
+                <strong style="display: block; margin-bottom: 10px; color: #333;">🔗 Actions rapides :</strong>
+                <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                    ' . implode('', $suggestions) . '
+                </div>
+            </div>';
+            $botman->reply($message);
+        }
+
+    } catch (\Exception $e) {
+        Log::warning('SuggestActions Error', ['e' => $e->getMessage()]);
     }
+}
 
     /**
      * Message de bienvenue
@@ -210,9 +196,6 @@ class BotManController extends Controller
         $botman->reply($greeting);
     }
 
-    /**
-     * Menu d'aide
-     */
     public function showMenu($botman)
     {
         $client = Auth::guard('web')->user();
@@ -224,8 +207,6 @@ class BotManController extends Controller
         $menu .= "• \"Combien coûte le modèle X ?\"<br>";
         $menu .= "• \"Où sont vos magasins ?\"<br>";
         $menu .= "• \"Comment choisir ma taille de cadre ?\"<br>";
-        
-        // Questions sur les commandes uniquement si connecté
         if ($client) {
             $menu .= "• \"Où en est ma commande ?\"<br>";
             $menu .= "• \"Quelle est ma dernière commande ?\"<br>";

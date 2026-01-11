@@ -91,6 +91,12 @@ Route::middleware('admin')->group(function () {
     Route::get('/client/list', [ClientController::class, "index"]);
 });
 
+
+Route::middleware('commercial')->group(function () {
+ 
+});
+
+
 Route::get('/detailVelo/{id}', [VeloDetailController::class, 'view']);
 Route::get('/detailAccessoire/{id}', [AccessoireDetailController::class, 'view'])->name('accessoire.view');
 ;

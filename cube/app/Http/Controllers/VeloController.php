@@ -628,8 +628,9 @@ private function getSeoLibrary()
             'poids' => 'required|numeric',
             'description' => 'nullable|string',
 
-            // Image
-            'image' => 'nullable|image|max:2048',
+            // Image (Multiple)
+            'images' => 'nullable|array',
+            'images.*' => 'image|max:2048',
         ]);
 
         // Résolution de l'ID Matériau
@@ -660,15 +661,9 @@ private function getSeoLibrary()
             $velo = new Velo();
 
             // --- A. Données obligatoires ---
-            // Note : Si 'idarticle' n'est pas auto-incrémenté, il faut le générer ici !
-            // Exemple : $velo->idarticle = Article::max('idarticle') + 1;
-
             $velo->idmateriau = $cadre->idmateriau;
             $velo->idcouleur = $request->input('idcouleur');
             
-            // On prend la première taille sélectionnée comme "principale" pour la colonne idtaille (si elle existe encore)
-            // Sinon, on peut mettre null si la colonne est nullable, ou une valeur par défaut.
-            // Ici, on suppose qu'on doit remplir idtaille pour la compatibilité.
             $tailles = $request->input('tailles');
             $velo->idtaille = $tailles[0] ?? null; 
 
@@ -688,29 +683,33 @@ private function getSeoLibrary()
             // Gestion de la case à cocher (booléen)
             $velo->disponibiliteenligne = $request->has('disponibiliteenligne');
 
-            // Votre table n'a pas de colonne 'stock' ni 'promotion' dans le CREATE TABLE fourni,
-            // mais si elles existent :
-            // $velo->promotion = $request->input('promotion');
-
             $velo->idarticle = $idGenere;
             $velo->save();
 
             // --- C. Gestion des Tailles (Relation Many-to-Many) ---
             // On attache les tailles sélectionnées dans la table pivot 'peutavoir'
-            // IMPORTANT : La table 'peutavoir' requiert 'idmateriau', on le passe donc en 2ème argument
-            $velo->tailles()->attach($request->input('tailles'), ['idmateriau' => $velo->idmateriau]);
+            // IMPORTANT : La table 'peutavoir' requiert 'idmateriau' ET 'idcouleur'
+            $velo->tailles()->attach($request->input('tailles'), [
+                'idmateriau' => $velo->idmateriau,
+                'idcouleur' => $velo->idcouleur
+            ]);
 
-            // --- B. Gestion de la Photo (Table 'photo' séparée) ---
-            if ($request->hasFile('image')) {
-                $filename = time() . '_' . $request->file('image')->getClientOriginalName();
-                $request->file('image')->move(public_path('img/velos'), $filename);
-                $url = 'velos/' . $filename;
+            // --- B. Gestion des Photos (Multiple) ---
+            if ($request->hasFile('images')) {
+                foreach($request->file('images') as $image) {
+                    $filename = time() . '_' . $image->getClientOriginalName();
+                    $image->move(public_path('img/velos'), $filename);
+                    $url = 'velos/' . $filename;
+                    
+                    // Calcul de la prochaine position
+                    $maxPos = Photo::where('idarticle', $velo->idarticle)->max('positionphoto') ?? 0;
 
-                DB::table('photo')->insert([
-                    'idarticle' => $velo->idarticle, // Lien via l'ID du vélo créé
-                    'lienphoto' => $url,
-                    'positionphoto' => 1
-                ]);
+                    Photo::create([
+                        'idarticle' => $velo->idarticle,
+                        'lienphoto' => $url,
+                        'positionphoto' => $maxPos + 1
+                    ]);
+                }
             }
         });
 
@@ -806,8 +805,11 @@ private function getSeoLibrary()
             ]);
 
             // 4. Sync Tailles
-            // IMPORTANT : On doit aussi passer 'idmateriau' lors du sync
-            $velo->tailles()->syncWithPivotValues($request->input('tailles'), ['idmateriau' => $cadre->idmateriau]);
+            // IMPORTANT : On doit aussi passer 'idmateriau' ET 'idcouleur' lors du sync
+            $velo->tailles()->syncWithPivotValues($request->input('tailles'), [
+                'idmateriau' => $cadre->idmateriau,
+                'idcouleur' => $request->input('idcouleur')
+            ]);
 
             // 5. Handle Images
             if ($request->hasFile('images')) {

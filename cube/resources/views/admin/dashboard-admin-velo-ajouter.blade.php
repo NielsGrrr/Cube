@@ -206,14 +206,14 @@
             {{-- Image & Dispo --}}
             <div class="form-row" style="margin-top: 20px;">
                 <div class="form-col">
-                    <label>Image (Photo)</label>
+                    <label>Images du vélo (Multiple)</label>
                     <div class="mb-2 file-upload-wrapper">
                         <label style="border: 2px dashed #ccc; padding: 20px; width: 100%; text-align: center; cursor: pointer;">
-                            <span class="file-upload-icon">+</span> Ajouter une photo
-                            <input type="file" name="image" style="display: none;" onchange="previewImage(event)">
+                            <span class="file-upload-icon">+</span> Ajouter des photos
+                            <input type="file" name="images[]" multiple style="display: none;" onchange="previewImages(event)">
                         </label>
                     </div>
-                    <img id="preview" src="#" alt="Aperçu" style="max-width: 150px; display: none; margin-top: 10px; border: 1px solid #ddd;">
+                    <div id="preview-container" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;"></div>
                 </div>
                 <div class="form-col">
                     <label>Options</label>
@@ -555,6 +555,28 @@
             console.error(err);
             alert('Erreur lors de la création.');
         });
+    }
+    function previewImages(event) {
+        const container = document.getElementById('preview-container');
+        container.innerHTML = ''; // Clear previous previews
+        
+        const files = event.target.files;
+        
+        if (files) {
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.maxWidth = '100px';
+                    img.style.height = 'auto';
+                    img.style.border = '1px solid #ddd';
+                    img.style.borderRadius = '4px';
+                    container.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
+        }
     }
 </script>
 @endsection

@@ -556,27 +556,69 @@
             alert('Erreur lors de la création.');
         });
     }
+    {{-- SortableJS pour le Drag & Drop --}}
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+    <script>
+    // Stockage des fichiers pour manipulation
+    let uploadedFiles = [];
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Init Sortable sur le conteneur de prévisualisation
+        const container = document.getElementById('preview-container');
+        new Sortable(container, {
+            animation: 150,
+            ghostClass: 'sortable-ghost'
+        });
+
+        // Interception de la soumission du formulaire
+        document.querySelector('form').addEventListener('submit', function(e) {
+            // On reconstruit l'input file avec l'ordre visuel
+            const dataTransfer = new DataTransfer();
+            const previewElements = document.querySelectorAll('#preview-container .preview-item');
+            
+            // Si on a des éléments prévisualisés
+            if(previewElements.length > 0) {
+                previewElements.forEach(el => {
+                    const index = el.getAttribute('data-index');
+                    if(uploadedFiles[index]) {
+                        dataTransfer.items.add(uploadedFiles[index]);
+                    }
+                });
+                // On met à jour l'input
+                document.querySelector('input[name="images[]"]').files = dataTransfer.files;
+            }
+            // Le formulaire partira ensuite normalement avec les fichiers réordonnés
+        });
+    });
+
     function previewImages(event) {
         const container = document.getElementById('preview-container');
         container.innerHTML = ''; // Clear previous previews
+        uploadedFiles = Array.from(event.target.files); // Stockage global
         
-        const files = event.target.files;
-        
-        if (files) {
-            Array.from(files).forEach(file => {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const img = document.createElement('img');
-                    img.src = e.target.result;
-                    img.style.maxWidth = '100px';
-                    img.style.height = 'auto';
-                    img.style.border = '1px solid #ddd';
-                    img.style.borderRadius = '4px';
-                    container.appendChild(img);
-                }
-                reader.readAsDataURL(file);
-            });
-        }
+        uploadedFiles.forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const div = document.createElement('div');
+                div.className = 'preview-item';
+                div.setAttribute('data-index', index); // Lien vers le fichier dans le tableau
+                div.style.cursor = 'move';
+                div.style.position = 'relative';
+                
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.style.width = '100px';
+                img.style.height = '100px';
+                img.style.objectFit = 'cover';
+                img.style.border = '1px solid #ddd';
+                img.style.borderRadius = '4px';
+                
+                div.appendChild(img);
+                container.appendChild(div);
+            }
+            reader.readAsDataURL(file);
+        });
     }
 </script>
 @endsection

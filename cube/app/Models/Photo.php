@@ -15,7 +15,8 @@ class Photo extends Model
     protected $fillable = [
         'idphoto',
         'idarticle',
-        'chemin',
+        'lienphoto',
+        'positionphoto',
     ];
 
     public function article() {

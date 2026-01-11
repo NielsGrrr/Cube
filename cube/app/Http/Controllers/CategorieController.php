@@ -52,7 +52,7 @@ class CategorieController extends Controller
             'nomcategorie' => strtoupper($request->input('nom'))
         ]);
         $validated = $request->validate([
-            'nomcategorie' => 'required|string|max:150|unique:categorie,upper(nomcategorie)', 
+            'nomcategorie' => 'required|string|max:150|unique:categorie,nomcategorie', 
             'cat_idcategorie' => 'nullable|integer|exists:categorie,idcategorie' 
         ]);
 
@@ -60,7 +60,8 @@ class CategorieController extends Controller
             // 2. Création de l'objet
             $categorie = new Categorie();
             
-            $categorie->nomcategorie = $request->input('nom');
+            // IMPORTANT : On sauvegarde la version normalisée (MAJUSCULES) pour garantir l'unicité
+            $categorie->nomcategorie = $validated['nomcategorie'];
             
             // Gestion propre du parent (NULL ou ID)
             // Si le champ est vide ou null, on met explicitement NULL pour SQL

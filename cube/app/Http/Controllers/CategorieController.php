@@ -48,10 +48,9 @@ class CategorieController extends Controller
     }
     public function storeCategorie(Request $request)
     {
-        // 1. Validation des données reçues
-        // 'nom' est obligatoire.
-        // 'cat_idcategorie' peut être null (pour le niveau 1) ou un entier existant (pour 2 et 3).
-        $nomcategorie = strtoupper($request->input('nom'));
+        $request->merge([
+            'nomcategorie' => strtoupper($request->input('nom'))
+        ]);
         $validated = $request->validate([
             'nomcategorie' => 'required|string|max:150|unique:categorie,upper(nomcategorie)', 
             'cat_idcategorie' => 'nullable|integer|exists:categorie,idcategorie' 

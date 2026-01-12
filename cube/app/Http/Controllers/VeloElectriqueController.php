@@ -13,7 +13,7 @@ class VeloElectriqueController extends ArticleController
     protected $modelClass = VeloElectrique::class;
     protected $viewName = 'velo-electrique-list';
     protected $itemsKey = 'velosElectriques';
-    protected $relations = ['batterie','categorie', 'millesime', 'couleur', 'modele', 'usage', 'article.photos'];
+    protected $relations = ['batteries','categorie', 'millesime', 'couleur', 'modele', 'usage', 'article.photos'];
 
     
 }

@@ -15,6 +15,8 @@ use App\Models\Categorie;
 use App\Models\Caracteristique;
 use App\Models\Typecaracteristique;
 use App\Models\Usage;
+use App\Models\TypeVae;
+use App\Models\Batterie;
 
 
 class AdminController extends Controller
@@ -68,8 +70,10 @@ class AdminController extends Controller
         $typesCaracteristiques = Typecaracteristique::with('caracteristiques')->orderBy('nomtypecaracteristique')->get();
         
         $usages = Usage::all()->sortBy('nomusage');
+        $typesVae = TypeVae::all()->sortBy('nomtypevae');
+        $batteries = Batterie::all()->sortBy('capacite'); // Assuming capacite or similar column, or just all()
 
-        return compact('modeles', 'millesimes', 'nomMateriaux', 'formeCadres', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3', 'typesCaracteristiques', 'usages');
+        return compact('modeles', 'millesimes', 'nomMateriaux', 'formeCadres', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3', 'typesCaracteristiques', 'usages', 'typesVae', 'batteries');
     }
 
     public function accessoires()

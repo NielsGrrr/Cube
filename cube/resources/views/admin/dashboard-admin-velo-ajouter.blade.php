@@ -246,6 +246,28 @@
     </div>
 </div>
 
+            {{-- Champs Spécifiques VAE (Cachés par défaut) --}}
+            <div class="form-row" id="vae-specific-fields" style="display: none; background: #e3f2fd; padding: 15px; border-radius: 4px; border: 1px solid #90caf9;">
+                <div class="form-col">
+                    <label style="color: #0d47a1; font-weight: bold;">Type de VAE *</label>
+                    <select name="idtypevae" id="select-type-vae" style="width: 100%; padding: 10px; border: 1px solid #90caf9;">
+                        <option value="">-- Choisir un type --</option>
+                        @foreach($typesVae as $type)
+                            <option value="{{ $type->idtypevae }}">{{ $type->nomtypevae }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="form-col">
+                    <label style="color: #0d47a1; font-weight: bold;">Batterie *</label>
+                    <select name="idbatterie" id="select-batterie" style="width: 100%; padding: 10px; border: 1px solid #90caf9;">
+                        <option value="">-- Choisir une batterie --</option>
+                        @foreach($batteries as $bat)
+                            <option value="{{ $bat->idtaillebatterie }}">{{ $bat->capacite_wh ?? $bat->capacite ?? $bat->nom ?? $bat->idtaillebatterie }} Wh</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+
             {{-- Description --}}
             <div class="form-row single-col" style="margin-top: 20px;">
                 <div class="form-col">
@@ -496,6 +518,24 @@
         sousCatSelect.disabled = true;
 
         updateFinalValue(universId, getSelectedText('select-univers'));
+
+        // --- GESTION VAE (Type & Batterie) ---
+        const vaeFields = document.getElementById('vae-specific-fields');
+        const universText = getSelectedText('select-univers');
+
+        // On affiche si "Vélos Électriques" (avec ou sans accents) est sélectionné
+        if (universText.includes('lectrique')) {
+            vaeFields.style.display = 'flex';
+            document.getElementById('select-type-vae').required = true;
+            document.getElementById('select-batterie').required = true;
+        } else {
+            vaeFields.style.display = 'none';
+            document.getElementById('select-type-vae').required = false;
+            document.getElementById('select-batterie').required = false;
+            // On vide les champs pour éviter d'envoyer des données inutiles
+            document.getElementById('select-type-vae').value = "";
+            document.getElementById('select-batterie').value = "";
+        }
 
         if (!universId) {
             familleSelect.disabled = true;

@@ -503,6 +503,8 @@ class VeloController extends ArticleController
             'idmillesime' => 'required|integer',
             'idcategorie' => 'required|integer',
             'idusage' => 'required|integer',
+            'idtypevae' => 'nullable|integer',
+            'idbatterie' => 'nullable|integer',
 
             'qtestock' => 'required|integer',
             'pourcentpromotion' => 'nullable|integer',
@@ -588,7 +590,8 @@ class VeloController extends ArticleController
 
             if ($categoryParent->nomcategorie == 'Vélos Électriques') {
                  $veloElec = new VeloElectrique();
-                 $veloElec->idtaillebatterie = 1; // DEFAUT
+                 $veloElec->idbatterie = $request->input('idbatterie');
+                 $veloElec->idtypevae = $request->input('idtypevae');
                  $veloElec->idarticle = $velo->idarticle;
                  $veloElec->idmateriau = $velo->idmateriau;
                  $veloElec->idcouleur = $velo->idcouleur;

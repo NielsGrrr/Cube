@@ -13,7 +13,91 @@ abstract class ArticleController extends Controller
     protected $modelClass;
     protected $viewName;
     protected $itemsKey;
-    protected $joinTable = null;
+    protected $relations = [];
+
+    protected function appliquerFiltres($query, Request $request)
+    {
+        if ($request->has('disponibilite')) {
+            $query->whereIn('disponibiliteenligne', $request->disponibilite);
+        }
+
+        if ($request->has('promotion')) {
+            $query->whereIn('pourcentpromotion', $request->promotion);
+        }
+
+        if ($request->has('categorie_filtre')) {
+            $query->whereIn('idcategorie', $request->categorie_filtre);
+        }
+
+        if ($request->has('usage')) {
+            $query->whereHas('usage', function ($q) use ($request) {
+                $q->whereIn('nomusage', $request->usage);
+            });
+        }
+
+        if ($request->has('modele')) {
+            $query->whereIn('idmodele', $request->modele);
+        }
+
+        if ($request->has('millesime')) {
+            $query->whereHas('millesime', function ($q) use ($request) {
+                $q->whereIn('annee', $request->millesime);
+            });
+        }
+
+        return $query;
+    }
+
+    protected function appliquerTri($query, Request $request)
+    {
+        $sort = $request->get('tri', 'default');
+
+        switch ($sort) {
+            case 'nom_asc':
+                $query->orderBy('nomarticle', 'asc');
+                break;
+            case 'nom_desc':
+                $query->orderBy('nomarticle', 'desc');
+                break;
+            case 'prix_asc':
+                $query->orderBy('prix', 'asc');
+                break;
+            case 'prix_desc':
+                $query->orderBy('prix', 'desc');
+                break;
+            case 'ref_asc':
+                $query->orderBy('reference', 'asc');
+                break;
+            default:
+                $query->orderBy('idarticle', 'desc');
+                break;
+        }
+        return $query;
+    }
+
+    public function index(Request $request)
+    {
+        $query = $this->modelClass::query();
+
+        if ($request->has('categorie')) {
+            $categorieId = $request->get('categorie');
+            $sousCategories = Categorie::where('cat_idcategorie', $categorieId)
+                ->pluck('idcategorie')
+                ->toArray();
+
+            $categoriesIds = array_merge([$categorieId], $sousCategories);
+            $query->whereIn('idcategorie', $categoriesIds);
+        }
+
+        $this->appliquerFiltres($query, $request);
+        $this->appliquerTri($query, $request);
+
+        $items = $query->with($this->relations)->get();
+
+        $data = $this->getSidebarData();
+
+        return view($this->viewName, array_merge([$this->itemsKey => $items], $data));
+    }
 
     protected function getSidebarData()
     {
@@ -21,84 +105,37 @@ abstract class ArticleController extends Controller
         $instance = new $this->modelClass;
         $table = $instance->getTable();
 
-        // Helper pour construire la requête de base
-        $baseQuery = function() use ($table) {
-            $q = $this->modelClass::query();
-            if ($this->joinTable) {
-                // On suppose une jointure sur idarticle
-                $q->join($this->joinTable, "{$this->joinTable}.idarticle", '=', "{$table}.idarticle");
-            }
-            return $q;
-        };
+        $disponibiliteenligne = $this->modelClass::select('disponibiliteenligne', DB::raw('COUNT(*) as nombre_disponibiliteenligne'))
+            ->groupBy('disponibiliteenligne')->get();
 
-        // Si on joint une table, on doit préciser de quelle table vient la colonne (ex: velo.disponibiliteenligne)
-        // Sinon, on suppose qu'elle est dans la table du modèle (ex: velo.disponibiliteenligne)
-        $targetTable = $this->joinTable ? $this->joinTable : $table;
-
-
-        $disponibiliteenligne = $baseQuery()
-            ->select("{$targetTable}.disponibiliteenligne", DB::raw('COUNT(*) as nombre_disponibiliteenligne'))
-            ->groupBy("{$targetTable}.disponibiliteenligne")->get();
-
-        $promotion = $baseQuery()
-            ->select("{$targetTable}.pourcentpromotion", DB::raw('COUNT(*) as nombre_promotion'))
-            ->where("{$targetTable}.pourcentpromotion", '>', 0)
-            ->groupBy("{$targetTable}.pourcentpromotion")->get();
+        $promotion = $this->modelClass::select('pourcentpromotion', DB::raw('COUNT(*) as nombre_promotion'))
+            ->where('pourcentpromotion', '>', 0)
+            ->groupBy('pourcentpromotion')->get();
 
         // Pour les jointures, on utilise le nom dynamique de la table
-        // ATTENTION : Si on joint déjà param $joinTable, les jointures suivantes s'ajoutent
-        
         $categorie = Categorie::select('categorie.idcategorie', 'categorie.nomcategorie', DB::raw("COUNT($table.idarticle) as count"))
-            // Ici c'est un peu différent car on part de Categorie.
-            // On doit joindre notre table (ex: veloelectrique) à Categorie.
             ->join($table, "$table.idcategorie", '=', 'categorie.idcategorie')
             ->groupBy('categorie.idcategorie', 'categorie.nomcategorie')
             ->get();
 
-        $usage = $baseQuery()
-            ->join('usage', 'usage.idusage', '=', "$table.idusage") // idusage est souvent sur la table enfant (ex: velo ou veloelectrique) ? A vérifier. Velo a idusage.
-            // Si VeloElectrique a idusage, ok. Sinon il faut utiliser targetTable.
-            // Dans le doute, si VeloController utilise VeloMusculaire qui n'a pas idusage (c'est Velo qui l'a), il faudra utiliser targetTable.
+        $usage = $this->modelClass::join('usage', 'usage.idusage', '=', "$table.idusage")
             ->select('usage.nomusage', DB::raw('COUNT(*) as nombre_usage'))
             ->groupBy('usage.nomusage')->get();
-            
-            // Correction pour usage : si idusage est dans 'velo', il faut utiliser targetTable
-            // Mais la jointure initiale ci-dessus fait "$table.idusage". Si idusage est dans velo, ça plante.
-            // On va assumer que si joinTable est set, les FK principales sont dedans.
-            
-        // Refaisons $usage proprement avec targetTable
-        $usage = $baseQuery()
-             ->join('usage', 'usage.idusage', '=', "{$targetTable}.idusage")
-             ->select('usage.nomusage', DB::raw('COUNT(*) as nombre_usage'))
-             ->groupBy('usage.nomusage')->get();
 
-
-        $modele = \App\Models\Modele::join($targetTable, "$targetTable.idmodele", '=', 'modele.idmodele')
-            // Ici on part de Modele, on joint targetTable (ex: velo).
-            // Mais il faut aussi s'assurer qu'on ne compte que les items de notre sous-type (ex: veloelectrique).
-            // Donc si targetTable != table, il faut aussi joindre table !
-             ->when($this->joinTable, function($q) use ($table, $targetTable) {
-                 return $q->join($table, "$table.idarticle", '=', "$targetTable.idarticle");
-             })
+        $modele = \App\Models\Modele::join($table, "$table.idmodele", '=', 'modele.idmodele')
             ->select('modele.idmodele', 'modele.nommodele', DB::raw("COUNT($table.idarticle) as nombre_modeles"))
             ->groupBy('modele.idmodele', 'modele.nommodele')
             ->get();
 
-        $millesime = \App\Models\Millesime::join($targetTable, "$targetTable.idmillesime", '=', 'millesime.idmillesime')
-             ->when($this->joinTable, function($q) use ($table, $targetTable) {
-                 return $q->join($table, "$table.idarticle", '=', "$targetTable.idarticle");
-             })
+        $millesime = \App\Models\Millesime::join($table, "$table.idmillesime", '=', 'millesime.idmillesime')
             ->select('millesime.annee', DB::raw("COUNT($table.idarticle) as nombre_millesime"))
             ->groupBy('millesime.annee')->get();
 
-        $effets = \App\Models\Couleur::select('effetpeinture', DB::raw("COUNT($targetTable.idcouleur) as nombre_couleurs"))
-            ->join($targetTable, "$targetTable.idcouleur", '=', 'couleur.idcouleur')
-             ->when($this->joinTable, function($q) use ($table, $targetTable) {
-                 return $q->join($table, "$table.idarticle", '=', "$targetTable.idarticle");
-             })
+        $effets = \App\Models\Couleur::select('effetpeinture', DB::raw("COUNT($table.idcouleur) as nombre_couleurs"))
+            ->join($table, "$table.idcouleur", '=', 'couleur.idcouleur')
             ->groupBy('effetpeinture')->get();
 
-        $NomAsc = $baseQuery()->select("{$targetTable}.nomarticle")->orderBy("{$targetTable}.nomarticle", 'asc')->get();
+        $NomAsc = $this->modelClass::select('nomarticle')->orderBy('nomarticle', 'asc')->get();
 
         return [
             'disponibiliteenligne' => $disponibiliteenligne,

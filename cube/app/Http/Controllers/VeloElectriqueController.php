@@ -8,7 +8,7 @@ use App\Models\VeloElectrique;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class VeloElectriqueController extends ArticleController
+class VeloElectriqueController extends VeloController
 {
     protected $modelClass = VeloElectrique::class;
     protected $viewName = 'velo-electrique-list';

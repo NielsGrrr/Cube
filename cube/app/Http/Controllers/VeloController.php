@@ -582,7 +582,7 @@ class VeloController extends ArticleController
                 $categoryParent = $categoryParent->parent;
             }
 
-            if ($categoryParent->nomcategorie == 'Vélo Électriques') {
+            if ($categoryParent->nomcategorie == 'Vélos Électriques') {
                  $veloElec = new VeloElectrique();
                  $veloElec->idarticle = $velo->idarticle;
                  $veloElec->idmateriau = $velo->idmateriau;

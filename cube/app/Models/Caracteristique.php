@@ -12,6 +12,7 @@ class Caracteristique extends Model
     protected $table = "caracteristique";
     protected $primaryKey = "idcaracteristique";
     public $timestamps = false;
+    protected $fillable = ['nomcaracteristique', 'idtypecaracteristique'];
 
     public function estCaracterisePars(){
         return $this->hasMany(

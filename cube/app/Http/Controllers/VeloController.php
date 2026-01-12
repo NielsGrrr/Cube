@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Velo;
 use App\Models\VeloMusculaire;
+use App\Models\VeloElectrique;
 use App\Models\Categorie;
 use App\Models\Millesime;
 use App\Models\Couleur;
@@ -584,14 +585,15 @@ class VeloController extends ArticleController
 
             if ($categoryParent->nomcategorie == 'Vélos Électriques') {
                  $veloElec = new VeloElectrique();
+                 $veloElec->idvelo = $velo->idvelo;
+                 $veloElec->idtaillebatterie = 1; // DEFAUT
                  $veloElec->idarticle = $velo->idarticle;
                  $veloElec->idmateriau = $velo->idmateriau;
                  $veloElec->idcouleur = $velo->idcouleur;
                  $veloElec->idtaille = $velo->idtaille;
-                 $veloElec->idbatterie = 1; // DEFAUT
                  $veloElec->save();
             } else {
-                 $veloMusc = new \App\Models\VeloMusculaire();
+                 $veloMusc = new VeloMusculaire();
                  $veloMusc->idarticle = $velo->idarticle;
                  $veloMusc->idmateriau = $velo->idmateriau;
                  $veloMusc->idcouleur = $velo->idcouleur;
@@ -633,6 +635,19 @@ class VeloController extends ArticleController
                     ]);
                 }
             }
+
+            if ($request->has('caracteristiques') && is_array($request->caracteristiques)) {
+        foreach ($request->caracteristiques as $caracData) {
+            // Vérifier que les données sont complètes
+            if (isset($caracData['idcaracteristique']) && isset($caracData['valeur']) && !empty($caracData['valeur'])) {
+                Estcaracterisepar::create([
+                    'idarticle' => $article->idarticle,
+                    'idcaracteristique' => $caracData['idcaracteristique'],
+                    'valeurcaracterisque' => $caracData['valeur']
+                ]);
+            }
+        }
+    }
         });
 
         return redirect('/admin/velos')->with('status', 'Vélo ajouté avec succès !');

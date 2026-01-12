@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- <script src="https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.11.0/tarteaucitron.min.js"></script> -->
 
-    <script src="{{ asset('tarteaucitron/tarteaucitron.js') }}" id="tarteaucitronjs"></script>  
+    <script src="{{ asset('tarteaucitron/tarteaucitron.min.js') }}"></script>  
   @vite(['resources/css/app.css', 'resources/js/app.js'])
     <title>CUBE SAE</title>
 </head>
@@ -73,8 +73,8 @@
             <tbody>
                 <tr>
                     <td><a href=#>Mentions légales</a></td>
-                    
                     <td><a href="{{ url('/contact') }}">Nous contacter</a></td>
+                    <td><a href="{{ url('/politique-cookies') }}">Politique de cookies</a></td>
 
                 </tr>
             </tbody>
@@ -137,7 +137,7 @@
 
     #botmanWidgetRoot div {
   
-    left: 5px !important;
+    bottom: 30px !important;
 }
 
 </style>
@@ -149,12 +149,12 @@
 
 <script type="text/javascript">
     var tarteaucitronForceLanguage = 'fr';
+</script>
 
-    // 1. Initialisation de la boite (Configuration)
+<script>
+
     tarteaucitron.init({
-        "privacyUrl": "{{ url('/politique-confidentialite') }}",
-        "hashtag": "#tarteaucitron",
-        "cookieName": "tarteaucitron",
+    "privacyUrl": "/politique-confidentialite", 
         "orientation": "bottom",
         "groupServices": false,
         "showAlertSmall": false,
@@ -170,14 +170,17 @@
         "removeCredit": false,
         "moreInfoLink": true,
         "useExternalCss": false,
-        "readmoreLink": "/politique-confidentialite"
-    }); 
+    "readmoreLink": "/politique-confidentialite" 
+        }); 
 
     tarteaucitron.user.gtagUa = 'UA-000000-1'; 
-    tarteaucitron.user.gtagMore = function () { /* Rien ici */ };
+    tarteaucitron.user.gtagMore = function () {  };
     (tarteaucitron.job = tarteaucitron.job || []).push('gtag');
 
     (tarteaucitron.job = tarteaucitron.job || []).push('youtube');
+
+    tarteaucitron.user.googlemapsKey = 'API KEY';
+(tarteaucitron.job = tarteaucitron.job || []).push('googlemaps');
 
 </script>
 

@@ -12,6 +12,7 @@ class Estcaracterisepar extends Model
     protected $table = "estcaracterisepar";
     protected $primaryKey = "idestcaracterisepar";
     public $timestamps = false;
+    protected $fillable = ['idarticle', 'idcaracteristique', 'valeurcaracterisque'];
 
     public function article(){
         return $this->belongsTo (

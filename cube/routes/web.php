@@ -82,6 +82,8 @@ Route::middleware('admin')->group(function () {
     Route::post('/admin/velos/create', [VeloController::class, 'store']);
     Route::post('/admin/quick-create/modele', [ModeleController::class, 'storeModele']);
     Route::post('/admin/quick-create/categorie', [CategorieController::class, 'storeCategorie']);
+    Route::post('/admin/quick-create/type-caracteristique', [AdminController::class, 'quickCreateTypeCaracteristique']);
+    Route::post('/admin/quick-create/caracteristique', [AdminController::class, 'quickCreateCaracteristique']);
     Route::get('/admin/velos/{id}', [AdminController::class, 'veloEdit']);
     Route::put('/admin/velos/{id}', [VeloController::class, 'update']);
     Route::delete('/admin/velos/delete/{id}', [VeloController::class, 'delete']);
@@ -147,5 +149,10 @@ Route::get('/paiement/echec', [StripeController::class, 'echec'])->name('paiemen
 
 Route::get('/aide', [AideController::class, 'index']);
 Route::get('/politique-confidentialite', [AideController::class, 'confidentialite']);
+Route::get('/politique-cookies', [AideController::class, 'cookies']);
 
+
+Route::get('/confidentialite', function () {
+    return redirect('/politique-confidentialite');
+});
 require __DIR__ . '/auth.php';

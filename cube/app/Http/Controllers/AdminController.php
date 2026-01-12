@@ -12,6 +12,8 @@ use App\Models\Cadre;
 use App\Models\Couleur;
 use App\Models\Taille;
 use App\Models\Categorie;
+use App\Models\Caracteristique;
+use App\Models\Typecaracteristique;
 
 
 class AdminController extends Controller
@@ -62,8 +64,8 @@ class AdminController extends Controller
 
         // 2. Pour créer une catégorie de Niveau 3, on doit choisir un parent de Niveau 2 (Enfant de racine).
         $parentsPourNiv3 = Categorie::petitsEnfants()->get();
-
-        return compact('modeles', 'millesimes', 'nomMateriaux', 'formeCadres', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3');
+        $typesCaracteristiques = Typecaracteristique::with('caracteristiques')->orderBy('nomtypecaracteristique')->get();
+        return compact('modeles', 'millesimes', 'nomMateriaux', 'formeCadres', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3', 'typesCaracteristiques');
     }
 
     public function accessoires()
@@ -88,4 +90,41 @@ class AdminController extends Controller
 
         return compact('categories');
     }
+
+    public function quickCreateTypeCaracteristique(Request $request)
+    {
+        $request->validate([
+            'nom' => 'required|string|max:255'
+        ]);
+
+        $type = Typecaracteristique::create([
+            'nomtypecaracteristique' => $request->nom
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'id' => $type->idtypecaracteristique,
+            'nom' => $type->nomtypecaracteristique
+        ]);
+    }
+    public function quickCreateCaracteristique(Request $request)
+    {
+        $request->validate([
+            'nom' => 'required|string|max:255',
+            'idtype' => 'required|exists:typecaracteristique,idtypecaracteristique'
+        ]);
+
+        $caracteristique = Caracteristique::create([
+            'nomcaracteristique' => $request->nom,
+            'idtypecaracteristique' => $request->idtype
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'id' => $caracteristique->idcaracteristique,
+            'nom' => $caracteristique->nomcaracteristique,
+            'idtype' => $caracteristique->idtypecaracteristique
+        ]);
+    }
+    
 }

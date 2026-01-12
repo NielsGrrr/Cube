@@ -13,6 +13,8 @@ class Typecaracteristique extends Model
     protected $primaryKey = "idtypecaracteristique";
     public $timestamps = false;
 
+    protected $fillable = ['nomtypecaracteristique'];
+
     public function caracteristiques(){
         return $this->hasMany(
             Caracteristique::class,

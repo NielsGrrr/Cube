@@ -15,4 +15,7 @@ class AideController extends Controller
     public function confidentialite(){
         return view('politique-confidentialite');
     }
+    public function cookies(){
+        return view('politique-cookies');
+    }
 }

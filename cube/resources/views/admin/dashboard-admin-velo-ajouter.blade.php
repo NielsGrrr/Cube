@@ -244,7 +244,62 @@
                     <textarea name="description" rows="5" style="width: 100%; border: 1px solid #ddd; padding: 10px;">{{ old('description') }}</textarea>
                 </div>
             </div>
+            {{-- CARACTÉRISTIQUES TECHNIQUES --}}
+<h3 style="margin-top: 30px; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px;">
+    Caractéristiques Techniques
+</h3>
 
+<div style="background: #f9f9f9; padding: 20px; border: 1px solid #e0e0e0; border-radius: 4px;">
+    
+    {{-- Container des caractéristiques --}}
+    <div id="caracteristiques-container">
+        <!-- Les lignes de caractéristiques seront ajoutées ici dynamiquement -->
+    </div>
+
+    {{-- Formulaire d'ajout --}}
+    <div style="display: flex; gap: 10px; align-items: flex-end; margin-top: 15px; padding-top: 15px; border-top: 1px dashed #ccc;">
+        
+        {{-- 1. Type de caractéristique --}}
+        <div style="flex: 1;">
+            <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9em;">Type *</label>
+            <div style="display: flex; gap: 5px;">
+                <select id="select-type-carac" onchange="updateCaracList()" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="">-- Choisir un type --</option>
+                    @foreach($typesCaracteristiques as $type)
+                        <option value="{{ $type->idtypecaracteristique }}">{{ $type->nomtypecaracteristique }}</option>
+                    @endforeach
+                </select>
+                <button type="button" onclick="openModalCarac('type')" class="btn-primary" style="padding: 0 12px; font-size: 1.2rem;">+</button>
+            </div>
+        </div>
+
+        {{-- 2. Caractéristique --}}
+        <div style="flex: 1;">
+            <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9em;">Caractéristique *</label>
+            <div style="display: flex; gap: 5px;">
+                <select id="select-caracteristique" disabled style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="">-- D'abord choisir un type --</option>
+                </select>
+                <button type="button" id="btn-add-carac" onclick="openModalCarac('caracteristique')" disabled class="btn-primary" style="padding: 0 12px; font-size: 1.2rem;">+</button>
+            </div>
+        </div>
+
+        {{-- 3. Valeur --}}
+        <div style="flex: 1;">
+            <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9em;">Valeur *</label>
+            <input type="text" id="input-valeur-carac" placeholder="Ex: Shimano XT" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        {{-- 4. Bouton Ajouter --}}
+        <button type="button" onclick="addCaracteristique()" class="btn-primary" style="padding: 10px 20px; white-space: nowrap;">
+            ➕ Ajouter
+        </button>
+    </div>
+
+    <p style="margin-top: 10px; font-size: 0.85em; color: #666;">
+        💡 Ajoutez les caractéristiques techniques de votre vélo (transmission, freinage, roues, etc.)
+    </p>
+</div>
             {{-- Image & Dispo --}}
             <div class="form-row" style="margin-top: 20px;">
                 <div class="form-col">
@@ -330,6 +385,14 @@
                 </div>
             </div>
             {{-- --- FIN BLOC CATÉGORIES --- --}}
+            {{-- --- BLOC SPÉCIFIQUE CARACTÉRISTIQUES --- --}}
+            <div id="caracSpecifics" style="display: none; background: #f9f9f9; padding: 15px; border: 1px solid #eee; margin-bottom: 15px;">
+                <input type="hidden" id="carac-type-id">
+                <p style="margin: 0; font-size: 0.9em; color: #666;">
+                    Cette caractéristique sera ajoutée au type sélectionné.
+                </p>
+            </div>
+            {{-- --- FIN BLOC CARACTÉRISTIQUES --- --}}
 
             <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
                 <button type="button" onclick="closeModal()" style="background: #e5e7eb; color: #333; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; border-radius: 4px;">ANNULER</button>
@@ -534,76 +597,119 @@
     }
 
     function saveNewItem() {
-        const type = document.getElementById('targetType').value;
-        const name = document.getElementById('newItemName').value;
-        const csrfToken = document.querySelector('input[name="_token"]').value;
+    const type = document.getElementById('targetType').value;
+    const name = document.getElementById('newItemName').value;
+    const csrfToken = document.querySelector('input[name="_token"]').value;
 
-        if(!name) { alert('Nom requis'); return; }
+    if(!name) { alert('Nom requis'); return; }
 
-        let payload = { nom: name };
+    let payload = { nom: name };
+    let url = '';
 
-        if (type === 'categorie') {
-            const level = document.getElementById('catLevel').value;
-            let parentId = null;
+    // Gestion selon le type
+    if (type === 'modele') {
+        url = '/admin/quick-create/modele';
+    } 
+    else if (type === 'categorie') {
+        const level = document.getElementById('catLevel').value;
+        let parentId = null;
 
-            if (level == '2') parentId = document.getElementById('parent-niv1-select').value;
-            else if (level == '3') parentId = document.getElementById('parent-niv2-select').value;
+        if (level == '2') parentId = document.getElementById('parent-niv1-select').value;
+        else if (level == '3') parentId = document.getElementById('parent-niv2-select').value;
 
-            if (level > 1 && !parentId) { alert("Veuillez choisir la catégorie parente."); return; }
-            payload.cat_idcategorie = parentId; 
-        }
-
-        const url = type === 'modele' ? '/admin/quick-create/modele' : '/admin/quick-create/categorie';
-
-        fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken },
-            body: JSON.stringify(payload)
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (type === 'modele') {
-                const select = document.getElementById('select-modele');
-                const option = new Option(data.nom, data.id);
-                option.selected = true;
-                select.add(option);
-            } else {
-                // Ajout JS local : On s'assure que newCat a bien la structure attendue
-                const newCat = { 
-                    idcategorie: data.id, 
-                    nomcategorie: data.nom, 
-                    cat_idcategorie: payload.cat_idcategorie 
-                };
-                
-                allCategories.push(newCat);
-
-                const currentUnivers = document.getElementById('select-univers').value;
-                const currentFamille = document.getElementById('select-famille').value;
-
-                // Rafraichissement intelligent
-                if (!newCat.cat_idcategorie) {
-                    initUnivers();
-                    document.getElementById('select-univers').value = newCat.idcategorie;
-                    onTypeChange();
-                } 
-                else if (newCat.cat_idcategorie == currentUnivers) {
-                    onTypeChange();
-                    document.getElementById('select-famille').value = newCat.idcategorie;
-                    onCategorieChange();
-                }
-                else if (newCat.cat_idcategorie == currentFamille) {
-                    onCategorieChange();
-                    document.getElementById('select-sous-cat').value = newCat.idcategorie;
-                    onSousCatChange();
-                }
-            }
-            closeModal();
-        })
-        .catch(err => {
-            console.error(err);
-            alert('Erreur lors de la création.');
-        });
+        if (level > 1 && !parentId) { alert("Veuillez choisir la catégorie parente."); return; }
+        payload.cat_idcategorie = parentId;
+        url = '/admin/quick-create/categorie';
     }
+    else if (type === 'type') {
+        url = '/admin/quick-create/type-caracteristique';
+    }
+    else if (type === 'caracteristique') {
+        payload.idtype = document.getElementById('carac-type-id').value;
+        url = '/admin/quick-create/caracteristique';
+    }
+
+    fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+        body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (type === 'modele') {
+            const select = document.getElementById('select-modele');
+            const option = new Option(data.nom, data.id);
+            option.selected = true;
+            select.add(option);
+        } 
+        else if (type === 'categorie') {
+            const newCat = { 
+                idcategorie: data.id, 
+                nomcategorie: data.nom, 
+                cat_idcategorie: payload.cat_idcategorie 
+            };
+            allCategories.push(newCat);
+            
+            const currentUnivers = document.getElementById('select-univers').value;
+            const currentFamille = document.getElementById('select-famille').value;
+
+            if (!newCat.cat_idcategorie) {
+                initUnivers();
+                document.getElementById('select-univers').value = newCat.idcategorie;
+                onTypeChange();
+            } 
+            else if (newCat.cat_idcategorie == currentUnivers) {
+                onTypeChange();
+                document.getElementById('select-famille').value = newCat.idcategorie;
+                onCategorieChange();
+            }
+            else if (newCat.cat_idcategorie == currentFamille) {
+                onCategorieChange();
+                document.getElementById('select-sous-cat').value = newCat.idcategorie;
+                onSousCatChange();
+            }
+        }
+        else if (type === 'type') {
+            // Ajoute le nouveau type à la liste
+            const newType = {
+                idtypecaracteristique: data.id,
+                nomtypecaracteristique: data.nom,
+                caracteristiques: []
+            };
+            allTypesCarac.push(newType);
+            
+            const select = document.getElementById('select-type-carac');
+            const option = new Option(data.nom, data.id);
+            option.selected = true;
+            select.add(option);
+            updateCaracList();
+        }
+        else if (type === 'caracteristique') {
+            // Ajoute la nouvelle caractéristique au type sélectionné
+            const typeId = payload.idtype;
+            const typeObj = allTypesCarac.find(t => t.idtypecaracteristique == typeId);
+            
+            if (typeObj) {
+                if (!typeObj.caracteristiques) typeObj.caracteristiques = [];
+                typeObj.caracteristiques.push({
+                    idcaracteristique: data.id,
+                    nomcaracteristique: data.nom
+                });
+            }
+            
+            updateCaracList();
+            
+            const caracSelect = document.getElementById('select-caracteristique');
+            caracSelect.value = data.id;
+        }
+        
+        closeModal();
+    })
+    .catch(err => {
+        console.error(err);
+        alert('Erreur lors de la création.');
+    });
+}
     </script>
     {{-- SortableJS pour le Drag & Drop --}}
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
@@ -669,5 +775,134 @@
             reader.readAsDataURL(file);
         });
     }
+
+    // ============================================
+// GESTION DES CARACTÉRISTIQUES
+// ============================================
+
+// Données chargées depuis le serveur
+const allTypesCarac = @json($typesCaracteristiques);
+let caracteristiquesCounter = 0;
+
+/**
+ * Met à jour la liste des caractéristiques selon le type sélectionné
+ */
+function updateCaracList() {
+    const typeId = document.getElementById('select-type-carac').value;
+    const caracSelect = document.getElementById('select-caracteristique');
+    const btnAddCarac = document.getElementById('btn-add-carac');
+    
+    caracSelect.innerHTML = '<option value="">-- Choisir une caractéristique --</option>';
+    
+    if (!typeId) {
+        caracSelect.disabled = true;
+        btnAddCarac.disabled = true;
+        return;
+    }
+    
+    caracSelect.disabled = false;
+    btnAddCarac.disabled = false;
+    
+    // Trouve le type sélectionné
+    const selectedType = allTypesCarac.find(t => t.idtypecaracteristique == typeId);
+    
+    if (selectedType && selectedType.caracteristiques) {
+        selectedType.caracteristiques.forEach(carac => {
+            const option = new Option(carac.nomcaracteristique, carac.idcaracteristique);
+            caracSelect.add(option);
+        });
+    }
+}
+
+/**
+ * Ajoute une caractéristique à la liste
+ */
+function addCaracteristique() {
+    const typeId = document.getElementById('select-type-carac').value;
+    const caracId = document.getElementById('select-caracteristique').value;
+    const valeur = document.getElementById('input-valeur-carac').value.trim();
+    
+    // Validation
+    if (!typeId) {
+        alert('Veuillez sélectionner un type de caractéristique');
+        return;
+    }
+    
+    if (!caracId) {
+        alert('Veuillez sélectionner une caractéristique');
+        return;
+    }
+    
+    if (!valeur) {
+        alert('Veuillez entrer une valeur');
+        return;
+    }
+    
+    // Récupère les noms pour l'affichage
+    const typeSelect = document.getElementById('select-type-carac');
+    const caracSelect = document.getElementById('select-caracteristique');
+    const typeNom = typeSelect.options[typeSelect.selectedIndex].text;
+    const caracNom = caracSelect.options[caracSelect.selectedIndex].text;
+    
+    // Crée la ligne
+    const container = document.getElementById('caracteristiques-container');
+    const caracRow = document.createElement('div');
+    caracRow.className = 'carac-row';
+    caracRow.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 12px; background: white; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 8px;';
+    
+    caracRow.innerHTML = `
+        <div style="flex: 1;">
+            <strong style="color: #d32f2f;">${typeNom}</strong> → 
+            <span style="color: #333;">${caracNom}</span>: 
+            <em style="color: #666;">"${valeur}"</em>
+        </div>
+        <button type="button" onclick="removeCaracteristique(this)" style="background: #ff5252; color: white; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+            ✕
+        </button>
+        <input type="hidden" name="caracteristiques[${caracteristiquesCounter}][idcaracteristique]" value="${caracId}">
+        <input type="hidden" name="caracteristiques[${caracteristiquesCounter}][valeur]" value="${valeur}">
+    `;
+    
+    container.appendChild(caracRow);
+    caracteristiquesCounter++;
+    
+    // Reset des champs
+    document.getElementById('input-valeur-carac').value = '';
+    document.getElementById('select-caracteristique').selectedIndex = 0;
+}
+
+/**
+ * Supprime une caractéristique
+ */
+function removeCaracteristique(btn) {
+    btn.closest('.carac-row').remove();
+}
+
+/**
+ * Ouvre la modale pour créer un type ou une caractéristique
+ */
+function openModalCarac(type) {
+    document.getElementById('targetType').value = type;
+    document.getElementById('newItemName').value = '';
+    
+    if (type === 'type') {
+        document.getElementById('modalTitle').innerText = 'NOUVEAU TYPE DE CARACTÉRISTIQUE';
+        document.getElementById('categorySpecifics').style.display = 'none';
+        document.getElementById('caracSpecifics').style.display = 'none';
+    } else {
+        const typeId = document.getElementById('select-type-carac').value;
+        if (!typeId) {
+            alert('Veuillez d\'abord sélectionner un type de caractéristique');
+            return;
+        }
+        document.getElementById('modalTitle').innerText = 'NOUVELLE CARACTÉRISTIQUE';
+        document.getElementById('categorySpecifics').style.display = 'none';
+        document.getElementById('caracSpecifics').style.display = 'block';
+        document.getElementById('carac-type-id').value = typeId;
+    }
+    
+    document.getElementById('quickCreateModal').style.display = 'flex';
+    setTimeout(() => document.getElementById('newItemName').focus(), 100);
+}
 </script>
 @endsection

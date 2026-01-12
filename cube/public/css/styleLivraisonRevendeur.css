@@ -1,0 +1,57 @@
+
+.delivery-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+#map { 
+    height: 500px; 
+    flex: 6;
+    border-radius: 12px; 
+    border: 1px solid #ccc;
+    z-index: 1;
+}
+
+#liste-revendeurs {
+    flex: 4;
+    max-height: 500px; 
+    overflow-y: auto; 
+    padding-right: 5px;
+}
+
+/* Style des items */
+.revendeur-item {
+    transition: all 0.3s ease;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column; /* On passe en colonne pour que ça rentre bien sur le côté */
+    gap: 10px;
+    background: white;
+    margin-bottom: 10px;
+}
+
+.btn-select {
+    background: red;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+}
+
+.btn-reset {
+    background: #64748b;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+

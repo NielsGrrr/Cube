@@ -6,6 +6,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class Client extends Authenticatable
 {
@@ -14,11 +15,6 @@ class Client extends Authenticatable
     protected $table = "client";
     protected $primaryKey = "idclient";
     public $timestamps = false;
-
-    public function getAuthPassword()
-    {
-        return $this->motdepasse; 
-    }
 
     protected $fillable = [
         'idcivilite',      // SQL: idcivilite
@@ -30,6 +26,25 @@ class Client extends Authenticatable
         'newsletter',      // SQL: newsletter
         'datederniereactivite', // SQL: datederniereactivite
     ];
+
+    public function getAuthPassword()
+    {
+        return $this->motdepasse; 
+    }
+
+    public function anonymize() {
+        $this->update([
+            'nomclient' => 'Anonyme',
+            'prenomclient' => 'Anonyme',
+            'email' => 'anonyme_' . $this->idclient . '@deleted.com',
+            'motdepasse' => bcrypt(Str::random(40)),
+            'datenaissance' => null,
+            'newsletter' => 0
+        ]);
+
+        $this->adresses()->detach();
+    }
+
     public function adresses()
     {
         return $this->belongsToMany(Adresse::class, 'enregistre', 'idclient', 'idadresse');

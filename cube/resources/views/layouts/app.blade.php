@@ -4,8 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.11.0/tarteaucitron.min.js"></script>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- <script src="https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.11.0/tarteaucitron.min.js"></script> -->
+
+    <script src="{{ asset('tarteaucitron/tarteaucitron.js') }}" id="tarteaucitronjs"></script>  
+  @vite(['resources/css/app.css', 'resources/js/app.js'])
     <title>CUBE SAE</title>
 </head>
 
@@ -16,8 +18,7 @@
                 <img alt="logo_site" src="{{ asset('img/logo.png') }}">
             </a>
         </div>
-
-        @include('categorie-list')
+            
 
         <div class="header-actions">
 
@@ -82,6 +83,16 @@
 </footer>
 
 <style>
+
+
+#tarteaucitronRoot, #tarteaucitronManager {
+    z-index: 2147483647 !important; /* Le maximum possible en CSS */
+    position: fixed !important;
+}
+
+
+
+
     .site-footer {
         background-color: #333;
         color: white;
@@ -123,6 +134,12 @@
         margin: 0 10px;
         text-decoration: none;
     }
+
+    #botmanWidgetRoot div {
+  
+    left: 5px !important;
+}
+
 </style>
 
 
@@ -130,7 +147,39 @@
 
 
 
+<script type="text/javascript">
+    var tarteaucitronForceLanguage = 'fr';
 
+    // 1. Initialisation de la boite (Configuration)
+    tarteaucitron.init({
+        "privacyUrl": "{{ url('/politique-confidentialite') }}",
+        "hashtag": "#tarteaucitron",
+        "cookieName": "tarteaucitron",
+        "orientation": "bottom",
+        "groupServices": false,
+        "showAlertSmall": false,
+        "cookieslist": false,
+        "closePopup": false,
+        "showIcon": true,
+        "iconPosition": "BottomRight",
+        "adblocker": false,
+        "DenyAllCta" : true,
+        "AcceptAllCta" : true,
+        "highPrivacy": true,
+        "handleBrowserRequests": false,
+        "removeCredit": false,
+        "moreInfoLink": true,
+        "useExternalCss": false,
+        "readmoreLink": "/politique-confidentialite"
+    }); 
+
+    tarteaucitron.user.gtagUa = 'UA-000000-1'; 
+    tarteaucitron.user.gtagMore = function () { /* Rien ici */ };
+    (tarteaucitron.job = tarteaucitron.job || []).push('gtag');
+
+    (tarteaucitron.job = tarteaucitron.job || []).push('youtube');
+
+</script>
 
 
 <script>
@@ -144,9 +193,12 @@
             }
         });
     });
+
+
 </script>
 
 <script>
+
     var botmanWidget = {
         aboutText: 'VéloBot',
         introMessage: "👋 Bonjour ! Je suis VéloBot. Posez-moi vos questions sur nos vélos et accessoires ! Commencez par un simple bonjour !",

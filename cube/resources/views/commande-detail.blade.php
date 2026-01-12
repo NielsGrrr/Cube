@@ -41,7 +41,7 @@
 
         <div class="row">
             <div class="col-md-6">
-                <h4>Adresse de livraison</h4>
+                <h4>Adresse de Facturation</h4>
                 <p>{{$commande->adresselivraison->rue}}, {{$commande->adresselivraison->codepostal}} {{$commande->adresselivraison->ville}}, {{$commande->adresselivraison->pays}}</p>
             </div>
             

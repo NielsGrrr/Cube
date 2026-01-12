@@ -34,12 +34,6 @@ class AdminController extends Controller
         return view("admin.dashboard-admin-velo-ajouter", $data);
     }
 
-    public function accessoires()
-    {
-        $accessoires = Accessoire::all();
-        return view("admin.dashboard-admin-accessoires", compact('accessoires'));
-    }
-
     public function veloEdit($id)
     {
         $velo = Velo::with('tailles')->findOrFail($id);
@@ -70,5 +64,28 @@ class AdminController extends Controller
         $parentsPourNiv3 = Categorie::petitsEnfants()->get();
 
         return compact('modeles', 'millesimes', 'nomMateriaux', 'formeCadres', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3');
+    }
+
+    public function accessoires()
+    {
+        $accessoires = Accessoire::all();
+        return view("admin.dashboard-admin-accessoires", compact('accessoires'));
+    }
+
+    public function accessoireAdd() {
+
+    }
+
+    public function accessoireEdit($id) {
+        $accessoire = Accessoire::findOrFail($id);
+        $data = $this->getAccessoireFormData();
+
+        return view("admin.dashboard-admin-accessoires", array_merge(['accessoire' => $accessoire], $data));
+    }
+
+    public function getAccessoireFormData() {
+        $categories = Categorie::all()->sortBy('nomcategorie');
+
+        return compact('categories');
     }
 }

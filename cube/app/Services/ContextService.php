@@ -34,7 +34,37 @@ class ContextService
             $context[] = "# INFORMATIONS GÉNÉRALES\n" . $this->getGeneralSiteInfo();
             $context[] = "# FAQ\n" . $this->getDefaultFAQ();
 
-            if ($this->isAboutCommands($questionLower)) {
+            
+            if ($this->isAboutElectricBikes($questionLower)) {
+                Log::info('Détection: vélos électriques');
+                $context[] = "# VÉLOS ÉLECTRIQUES\n" . $this->getElectricBikesInfo();
+            }
+            elseif ($this->isAboutBikes($questionLower)) {
+                Log::info('Détection: vélos ');
+                $context[] = "# VÉLOS\n" . $this->getBikesInfo();
+            }
+            elseif ($this->isAboutAccessories($questionLower)) {
+                Log::info('Détection: accessoires');
+                $context[] = "# ACCESSOIRES\n" . $this->getAccessoriesInfo($questionLower);
+            }
+            elseif ($this->isAboutCategory($questionLower)) {
+                $category = $this->detectCategory($questionLower);
+                Log::info('Détection: catégorie', ['category' => $category]);
+                $context[] = "# VÉLOS CATÉGORIE '{$category}'\n" . $this->getVelosByCategory($category);
+                $context[] = "# VÉLOS\n" . $this->getBikesInfo();
+            }
+            elseif ($this->isAboutStock($questionLower)) {
+                Log::info('Détection: stock');
+                $context[] = "# PRODUITS EN STOCK\n" . $this->getInStockProducts();
+                $context[] = "# TOUS LES VELOS\n" . $this->getBikesInfo();
+                $context[] = "# TOUS LES ACCESSOIRES\n" . $this->getAccessoriesInfo($questionLower);
+            }
+            
+            elseif ($this->isAboutStores($questionLower)) {
+                Log::info('Détection: magasins');
+                $context[] = "# NOS MAGASINS\n" . $this->getAllStoresInfo();
+            }
+            elseif ($this->isAboutCommands($questionLower)) {
                 Log::info('Détection: question sur les commandes');
                 
                 if ($client) {
@@ -51,27 +81,6 @@ class ContextService
                 } else {
                     $context[] = "# INFORMATION\nLe client n'est pas connecté. Pour consulter vos commandes, veuillez vous connecter à votre compte.";
                 }
-            }
-            elseif ($this->isAboutElectricBikes($questionLower)) {
-                Log::info('Détection: vélos électriques');
-                $context[] = "# VÉLOS ÉLECTRIQUES\n" . $this->getElectricBikesInfo();
-            }
-            elseif ($this->isAboutAccessories($questionLower)) {
-                Log::info('Détection: accessoires');
-                $context[] = "# ACCESSOIRES\n" . $this->getAccessoriesInfo($questionLower);
-            }
-            elseif ($this->isAboutCategory($questionLower)) {
-                $category = $this->detectCategory($questionLower);
-                Log::info('Détection: catégorie', ['category' => $category]);
-                $context[] = "# VÉLOS CATÉGORIE '{$category}'\n" . $this->getVelosByCategory($category);
-            }
-            elseif ($this->isAboutStock($questionLower)) {
-                Log::info('Détection: stock');
-                $context[] = "# PRODUITS EN STOCK\n" . $this->getInStockProducts();
-            }
-            elseif ($this->isAboutStores($questionLower)) {
-                Log::info('Détection: magasins');
-                $context[] = "# NOS MAGASINS\n" . $this->getAllStoresInfo();
             }
             else {
                 Log::info('Détection: question générale');
@@ -128,7 +137,6 @@ class ContextService
             }
                 $commandes = Commande::where('idclient', $client->idclient)
                 ->orderBy('idcommande', 'desc')
-                ->limit(5)
                 ->get();
 
             $info = "**Client:** {$client->prenomclient} {$client->nomclient}\n";
@@ -198,7 +206,6 @@ class ContextService
     {
         try {
             $velosElec = VeloElectrique::where('disponibiliteenligne', true)
-                ->limit(5)
                 ->get();
 
             if ($velosElec->isEmpty()) {
@@ -207,8 +214,49 @@ class ContextService
 
             $info = "";
             foreach ($velosElec as $velo) {
+                $url = url('/detailVelo/' . $velo->idarticle);
+                $info .= "• **{$velo->nomarticle}**\n";
+                $info .= "  Lien_Produit: {$url}\n";
+                $info .= "  Prix: {$velo->prix}€\n";
+                $info .= "  Couleurs: {$velo->couleurs}€\n";
+                $info .= "  Stock: " . ($velo->qtestock > 0 ? "✅ Disponible" : "❌") . "\n\n";
+            }
+
+            return $info;
+        } catch (\Exception $e) {
+            Log::error('Erreur getElectricBikesInfo', ['error' => $e->getMessage()]);
+            return "Erreur lors de la récupération des vélos électriques.";
+        }
+    }
+
+    private function isAboutBikes($question)
+    {
+        $keywords = ['velo', 'vélo'];
+        foreach ($keywords as $keyword) {
+            if (strpos($question, $keyword) !== false) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private function getBikesInfo()
+    {
+        try {
+            $velos = Velo::where('disponibiliteenligne', true)
+                ->get();
+
+            if ($velos->isEmpty()) {
+                return "Aucun vélo disponible actuellement.";
+            }
+
+            $info = "";
+            foreach ($velos as $velo) {
+                $url = url('/detailVelo/' . $velo->idarticle);
                 $info .= "• **{$velo->nomarticle}**\n";
                 $info .= "  Prix: {$velo->prix}€\n";
+                $info .= "  Couleurs: {$velo->couleurs}€\n";
+                $info .= "  Lien_Produit: {$url}\n";
                 $info .= "  Stock: " . ($velo->qtestock > 0 ? "✅ Disponible" : "❌") . "\n\n";
             }
 
@@ -234,7 +282,6 @@ class ContextService
     {
         try {
             $accessoires = Accessoire::where('disponibiliteenligne', true)
-                ->limit(10)
                 ->get();
 
             if ($accessoires->isEmpty()) {
@@ -243,7 +290,8 @@ class ContextService
 
             $info = "";
             foreach ($accessoires as $acc) {
-                $info .= "• {$acc->nomarticle} - {$acc->prix}€\n";
+                $url = url('/detailAccessoire/' . $acc->idarticle);
+                $info .= "• {$acc->nomarticle} - {$acc->prix}€ - Lien_Produit : {$url}\n";
             }
 
             return $info;
@@ -285,7 +333,6 @@ class ContextService
     {
         try {
             $velos = Velo::where('disponibiliteenligne', true)
-                ->limit(5)
                 ->get();
 
             if ($velos->isEmpty()) {
@@ -343,7 +390,7 @@ class ContextService
     private function getAllStoresInfo()
     {
         try {
-            $magasins = Magasinpartenaire::limit(5)->get();
+            $magasins = Magasinpartenaire::get();
 
             if ($magasins->isEmpty()) {
                 return "Aucun magasin partenaire actuellement.";
@@ -374,13 +421,44 @@ class ContextService
         }
     }
 
-    private function getDefaultFAQ()
+        private function getDefaultFAQ()
     {
-        return "FAQ:
-Q: Suivre ma commande? R: 'Mon compte' > 'Mes commandes'
-Q: Délais? R: 3-5 jours
-Q: Retours? R: 14 jours
-Q: Garantie? R: 2 ans";
+        try {
+            // Cache la FAQ pendant 1 heure
+            return Cache::remember('chatbot_faq', 3600, function () {
+                $categoriesQuestion = \App\Models\Categoriequestion::with('Questions')->get();
+                
+                if ($categoriesQuestion->isEmpty()) {
+                    return "FAQ: Aucune question disponible pour le moment.";
+                }
+                
+                $faqText = "FAQ:\n\n";
+                
+                foreach ($categoriesQuestion as $category) {
+                    if ($category->Questions->isNotEmpty()) {
+                        $faqText .= "**{$category->nomcatquestion}**\n";
+                        
+                        foreach ($category->Questions as $question) {
+                            $reponse = strip_tags($question->reponse);
+                            $reponse = strlen($reponse) > 150 ? substr($reponse, 0, 147) . '...' : $reponse;
+                            
+                            $faqText .= "Q: {$question->question}\n";
+                            $faqText .= "R: {$reponse}\n\n";
+                        }
+                    }
+                }
+                
+                return $faqText;
+            });
+            
+        } catch (\Exception $e) {
+            Log::error('Erreur getDefaultFAQ', ['error' => $e->getMessage()]);
+            return "FAQ:
+    Q: Suivre ma commande? R: 'Mon compte' > 'Mes commandes'
+    Q: Délais? R: 3-5 jours
+    Q: Retours? R: 14 jours
+    Q: Garantie? R: 2 ans";
+        }
     }
 
     private function getGeneralSiteInfo()

@@ -61,7 +61,7 @@
                         {{-- Actions (Éditer / Supprimer) --}}
                         <td style="text-align: right;">
                             {{-- Remplacez le # par la route d'édition réelle plus tard, ex: route('admin.accessoires.edit', $accessoire->id) --}}
-                            <a href="#" class="action-btn">Éditer</a>
+                            <a href="{{ url('/admin/accessoires/' . $accessoire->idarticle . '/edit') }}" class="action-btn">Éditer</a>
                             <a href="#" class="action-btn" style="color: #ef4444;">Supprimer</a>
                         </td>
                     </tr>

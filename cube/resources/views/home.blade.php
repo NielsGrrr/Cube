@@ -3,6 +3,8 @@
 
 @section('content')
 
+<!-- @include('cookies-pop_up') -->
+
 <section style="
     position: relative; 
     min-height: 70vh; 
@@ -38,7 +40,25 @@
         ">
            <span style="color: #e30613;">LES <br></span> ECHECS <span style="color: #e30613;">N'EXISTENT PAS</span>
         </h1>
-        
+        <div id="promoVideoContainer" class="video-promo-wrapper">
+                
+                <button onclick="closeVideo()" class="btn-close-video" title="Fermer la vidéo">
+                    ✖ Fermer
+                </button>
+
+                <div class="youtube_player" 
+                    videoID="1C16LwrpdQc" 
+                    width="560" 
+                    height="315" 
+                    theme="dark" 
+                    rel="0" 
+                    controls="1" 
+                    showinfo="1" 
+                    autoplay="1"
+                    mute="1">
+                </div>
+            </div>
+        @include('categorie-list')
         <p style="
             color: #444; 
             font-size: 1.1rem; 
@@ -69,4 +89,53 @@
         </a>
     </div>
 </section>
+
+<style>
+    /* Le conteneur qui tient la vidéo et le bouton */
+.video-promo-wrapper {
+    position: relative; /* Important pour placer le bouton par dessus */
+    max-width: 800px;
+    margin: 20px auto; /* Centré */
+    padding-top: 30px; /* De la place pour le bouton */
+    text-align: center;
+}
+
+/* Le style du bouton fermer */
+.btn-close-video {
+    position: absolute;
+    top: 0;
+    right: 10px; /* En haut à droite */
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+    z-index: 10; /* Pour être sûr qu'il est au-dessus de la vidéo */
+}
+
+.btn-close-video:hover {
+    background-color: #ff0000; /* Devient rouge au survol */
+}
+
+/* Style de la vidéo (Responsive) */
+.video-promo-wrapper iframe, .video-promo-wrapper .youtube_player {
+    width: 100% !important;
+    aspect-ratio: 16 / 9;
+    height: auto !important;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+</style>
+
+
+<script>
+    function closeVideo() {
+        const videoContainer = document.getElementById('promoVideoContainer');
+        if (videoContainer) {
+            videoContainer.remove(); 
+        }
+    }
+</script>
 @endsection

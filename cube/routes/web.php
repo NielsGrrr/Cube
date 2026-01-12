@@ -85,6 +85,8 @@ Route::middleware('admin')->group(function () {
     Route::get('/admin/velos/{id}', [AdminController::class, 'veloEdit']);
     Route::put('/admin/velos/{id}', [VeloController::class, 'update']);
     Route::delete('/admin/velos/delete/{id}', [VeloController::class, 'delete']);
+    Route::get('/admin/accessoires/{id}/edit', [AdminController::class, 'accessoireEdit']);
+    Route::put('/admin/accessoires/{id}', [AccessoireController::class, 'update']);
     Route::get('/admin/accessoires', [AdminController::class, 'accessoires']);
     Route::post('/admin/photos/reorder', [VeloController::class, 'reorderPhotos']);
     Route::delete('/admin/photos/{id}', [VeloController::class, 'deletePhoto']);
@@ -135,6 +137,7 @@ Route::post('/panier/codePromo', [PanierController::class, 'codePromo'])->name('
 
 
 Route::get('/choix-adresse', [PanierController::class, 'choixAdresse'])->name('commande.adresse');
+Route::post('/enregistre-revendeur', [MagasinPartenaireController::class, 'selectRevendeur'])->name('commande.revendeur');
 Route::get('/livraison-domicile', [PanierController::class, 'livraisonDomicile'])->name('commande.livraisonDomicile');
 Route::get('/livraison-revendeur', [MagasinPartenaireController::class, 'livraisonRevendeur'])->name('commande.livraisonRevendeur');
 Route::get('/paiement', [StripeController::class, 'index'])->name('paiement.index');

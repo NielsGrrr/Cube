@@ -23,7 +23,7 @@ class VeloController extends ArticleController
 
     //-------Fonction pour appliquer les filtres-----------------------/
 
-    private function appliquerFiltres($query, Request $request)
+    protected function appliquerFiltres($query, Request $request)
     {
         if ($request->has('disponibilite')) {
             $query->whereIn('disponibiliteenligne', $request->disponibilite);
@@ -57,7 +57,7 @@ class VeloController extends ArticleController
     }
 
     //-------------Fonction pour les tris (il faut l'afficher dans une view je crois)------/
-    private function appliquerTri($query, Request $request)
+    protected function appliquerTri($query, Request $request)
     {
         $sort = $request->get('tri', 'default');
 

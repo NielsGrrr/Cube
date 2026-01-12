@@ -13,4 +13,11 @@ class MagasinPartenaireController extends Controller
             'revendeurs'=> $revendeurs 
         ]);
     }
+
+    public function selectRevendeur(Request $request){
+        $idMagasin = $request->input('idRevendeur');
+        session(['idnommagasin' => $idMagasin]);
+        session(['idmodelivraison' => 3]);
+        return redirect()->route('paiement.index');
+    }
 }

@@ -505,8 +505,23 @@ function update360Frame() {
 
         <div class="listeMagasins">
             @forelse($allMagasins as $magasin)
+                @php
+                    $magasinLie = $infos->magasins->where('idnommagasin', $magasin->idnommagasin)->first();
+                    $estEnStock = $magasinLie && $magasinLie->pivot->disponibilite == 1;
+                @endphp
+
                 <div class="magasinItem">
                     <h3>{{ $magasin->nommagasin }}</h3>
+
+                    @if($estEnStock)
+                        <span class="textGreen">● Disponible en magasin</span>
+
+                        <x-infobulle tooltip="Ce vélo est disponible à la vente dans au moins un de nos magasins partenaires !"/>
+                    @else
+                        <span class="textRed">● Indisponible en magasin</span>
+
+                        <x-infobulle tooltip="Ce vélo n'est disponible dans aucun de nos magasins partenaires."/>
+                    @endif
                 </div>
             @empty
                 <div class="noMagasin">

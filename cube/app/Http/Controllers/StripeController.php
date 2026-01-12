@@ -111,9 +111,12 @@ class StripeController extends Controller
 
         $idClient = auth()->id();
 
+        $idMagasin = session('idnommagasin');
+        $idModeLivraison = session('idmodelivraison');
+
         $commande = Commande::create([
-            'idnommagasin' => null,
-            'idmodelivraison' => 1,
+            'idnommagasin' => $idMagasin,
+            'idmodelivraison' => $idModeLivraison,
             'idadresse' => 1,
             'adr_idadresse' => null,
             'idclient' => $idClient,
@@ -135,7 +138,8 @@ class StripeController extends Controller
                 $article->decrement('qtestock', $quantite);
             }
         }
-        
+        session()->forget('idnommagasin');
+
         Cookie::queue(Cookie::forget('panier'));
         Cookie::queue(Cookie::forget('codepromo'));
 

@@ -211,4 +211,38 @@ class AccessoireController extends Controller
 
         return view("accessoire-dispo", ['disponibilite' => $disponibiliteenligne]);
     }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'nomarticle' => 'required|string|max:255',
+            'reference' => 'required|string|max:50',
+            'prix' => 'required|numeric|min:0',
+            'qtestock' => 'required|integer|min:0',
+            'idcategorie' => 'required|exists:categorie,idcategorie'
+        ]);
+
+        $accessoire = Accessoire::findOrFail($id);
+        $article = $accessoire->article;
+
+        DB::transaction(function() use ($request, $accessoire, $article) {
+            if($article) {
+                $article->update([
+                    'nomarticle' => $request->input('nomarticle'),
+                    'reference' => $request->input('reference'),
+                    'prix' => $request->input('prix'),
+                    'qtestock' => $request->input('qtestock'),
+                    'idcategorie' => $request->input('idcategorie'),
+                    'description' => $request->input('description')
+                ]);
+            }
+
+            $accessoire->update([
+                'reference' => $request->input('reference'),
+                'idcategorie' => $request->input('idcategorie')
+            ]);
+        });
+
+        return redirect('/admin/accessoires')->with('status', 'Accessoire modifié avec succès !');
+    }
 }

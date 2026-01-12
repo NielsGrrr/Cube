@@ -502,6 +502,7 @@ class VeloController extends ArticleController
             'idmodele' => 'required|integer',
             'idmillesime' => 'required|integer',
             'idcategorie' => 'required|integer',
+            'idusage' => 'required|integer',
 
             'qtestock' => 'required|integer',
             'pourcentpromotion' => 'nullable|integer',
@@ -559,6 +560,7 @@ class VeloController extends ArticleController
             $velo->idmodele = $request->input('idmodele');
             $velo->idmillesime = $request->input('idmillesime');
             $velo->idcategorie = $request->input('idcategorie');
+            $velo->idusage = $request->input('idusage');
 
             $velo->qtestock = $request->input('qtestock');
             $velo->pourcentpromotion = $request->input('pourcentpromotion');
@@ -605,6 +607,7 @@ class VeloController extends ArticleController
                  $veloElec->idmodele = $velo->idmodele;
                  $veloElec->idmillesime = $velo->idmillesime;
                  $veloElec->idcategorie = $velo->idcategorie;
+                 $veloElec->idusage = $velo->idusage;
 
                  $veloElec->save();
             } else {
@@ -626,6 +629,7 @@ class VeloController extends ArticleController
                  $veloMusc->idmodele = $velo->idmodele;
                  $veloMusc->idmillesime = $velo->idmillesime;
                  $veloMusc->idcategorie = $velo->idcategorie;
+                 $veloMusc->idusage = $velo->idusage;
 
                  $veloMusc->save();
             }

@@ -21,68 +21,8 @@ class VeloController extends ArticleController
     protected $itemsKey = 'velos';
     protected $relations = ['categorie', 'millesime', 'couleur', 'modele', 'usage', 'article.photos'];
 
-    //-------Fonction pour appliquer les filtres-----------------------/
+    // Les méthodes appliquerFiltres et appliquerTri sont héritées de ArticleController
 
-    protected function appliquerFiltres($query, Request $request)
-    {
-        if ($request->has('disponibilite')) {
-            $query->whereIn('disponibiliteenligne', $request->disponibilite);
-        }
-
-        if ($request->has('promotion')) {
-            $query->whereIn('pourcentpromotion', $request->promotion);
-        }
-
-        if ($request->has('categorie_filtre')) {
-            $query->whereIn('idcategorie', $request->categorie_filtre);
-        }
-
-        if ($request->has('usage')) {
-            $query->whereHas('usage', function ($q) use ($request) {
-                $q->whereIn('nomusage', $request->usage);
-            });
-        }
-
-        if ($request->has('modele')) {
-            $query->whereIn('idmodele', $request->modele);
-        }
-
-        if ($request->has('millesime')) {
-            $query->whereHas('millesime', function ($q) use ($request) {
-                $q->whereIn('annee', $request->millesime);
-            });
-        }
-
-        return $query;
-    }
-
-    //-------------Fonction pour les tris (il faut l'afficher dans une view je crois)------/
-    protected function appliquerTri($query, Request $request)
-    {
-        $sort = $request->get('tri', 'default');
-
-        switch ($sort) {
-            case 'nom_asc':
-                $query->orderBy('nomarticle', 'asc');
-                break;
-            case 'nom_desc':
-                $query->orderBy('nomarticle', 'desc');
-                break;
-            case 'prix_asc':
-                $query->orderBy('prix', 'asc');
-                break;
-            case 'prix_desc':
-                $query->orderBy('prix', 'desc');
-                break;
-            case 'ref_asc':
-                $query->orderBy('reference', 'asc');
-                break;
-            default:
-                $query->orderBy('idarticle', 'desc');
-                break;
-        }
-        return $query;
-    }
 
     public function index(Request $request)
     {
@@ -153,7 +93,7 @@ class VeloController extends ArticleController
     }
 
 
-private function getSeoLibrary()
+    private function getSeoLibrary()
     {
         return [
 

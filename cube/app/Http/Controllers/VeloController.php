@@ -11,6 +11,7 @@ use App\Models\Couleur;
 use App\Models\Usage;
 use App\Models\Modele;
 use App\Models\Photo;
+use App\Models\Estcaracterisepar;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -590,6 +591,20 @@ class VeloController extends ArticleController
                  $veloElec->idmateriau = $velo->idmateriau;
                  $veloElec->idcouleur = $velo->idcouleur;
                  $veloElec->idtaille = $velo->idtaille;
+
+                 // Ajout des champs dupliqués car NOT NULL dans la DB
+                 $veloElec->nomarticle = $velo->nomarticle;
+                 $veloElec->reference = $velo->reference;
+                 $veloElec->prix = $velo->prix;
+                 $veloElec->poids = $velo->poids;
+                 $veloElec->qtestock = $velo->qtestock;
+                 $veloElec->description = $velo->description;
+                 $veloElec->disponibiliteenligne = $velo->disponibiliteenligne;
+                 $veloElec->pourcentpromotion = $velo->pourcentpromotion;
+                 $veloElec->idmodele = $velo->idmodele;
+                 $veloElec->idmillesime = $velo->idmillesime;
+                 $veloElec->idcategorie = $velo->idcategorie;
+
                  $veloElec->save();
             } else {
                  $veloMusc = new VeloMusculaire();
@@ -597,6 +612,20 @@ class VeloController extends ArticleController
                  $veloMusc->idmateriau = $velo->idmateriau;
                  $veloMusc->idcouleur = $velo->idcouleur;
                  $veloMusc->idtaille = $velo->idtaille;
+
+                 // Ajout des champs dupliqués car NOT NULL dans la DB
+                 $veloMusc->nomarticle = $velo->nomarticle;
+                 $veloMusc->reference = $velo->reference;
+                 $veloMusc->prix = $velo->prix;
+                 $veloMusc->poids = $velo->poids;
+                 $veloMusc->qtestock = $velo->qtestock;
+                 $veloMusc->description = $velo->description;
+                 $veloMusc->disponibiliteenligne = $velo->disponibiliteenligne;
+                 $veloMusc->pourcentpromotion = $velo->pourcentpromotion;
+                 $veloMusc->idmodele = $velo->idmodele;
+                 $veloMusc->idmillesime = $velo->idmillesime;
+                 $veloMusc->idcategorie = $velo->idcategorie;
+
                  $veloMusc->save();
             }
 

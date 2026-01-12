@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
 class VeloController extends ArticleController
 {
 
-    protected $modelClass = VeloMusculaire::class;
+    protected $modelClass = Velo::class;
     protected $viewName = 'velo-list';
     protected $itemsKey = 'velos';
     protected $relations = ['categorie', 'millesime', 'couleur', 'modele', 'usage', 'article.photos'];

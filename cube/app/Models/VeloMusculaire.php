@@ -4,10 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Modele;
+use App\Models\Usage;
+use App\Models\Taille;
 
 class VeloMusculaire extends Model
 {
     use HasFactory;
+
+    
 
     protected $table = "velomusculaire";
     protected $primaryKey = "idarticle"; // Assuming shared PK behavior or simplified for Eloquent
@@ -33,8 +38,19 @@ class VeloMusculaire extends Model
         return $this->hasOne(Article::class, 'idarticle', 'idarticle'); // Mapping idarticle to idarticle
     }
     
-    // ... Copying other necessary relations or using a Trait would be better, but for now strict copy to ensure it works.
-     public function photos() {
+    public function photos() {
         return $this->hasMany(Photo::class, 'idarticle', 'idarticle');
+    }
+
+    public function modele() {
+        return $this->belongsTo(Modele::class, 'idmodele');
+    }
+
+    public function usage() {
+        return $this->belongsTo(Usage::class, 'idusage');
+    }
+
+    public function tailles() {
+        return $this->belongsToMany(Taille::class, 'peutavoir', 'idarticle', 'idtaille');
     }
 }

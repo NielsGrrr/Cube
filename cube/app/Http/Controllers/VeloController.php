@@ -13,8 +13,14 @@ use App\Models\Magasinpartenaire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class VeloController extends Controller
+class VeloController extends ArticleController
 {
+
+    protected $modelClass = VeloMusculaire::class;
+    protected $viewName = 'velo-list';
+    protected $itemsKey = 'velos';
+    protected $relations = ['categorie', 'millesime', 'couleur', 'modele', 'usage', 'article.photos'];
+
     //-------Fonction pour appliquer les filtres-----------------------/
 
     private function appliquerFiltres($query, Request $request)
@@ -839,9 +845,13 @@ private function getSeoLibrary()
                 'disponibiliteenligne' => $request->has('disponibiliteenligne'),
             ]);
 
-            // 3. Update Velo
+            // 3. Update Velo & Corresponda (FK Handling)
+            // On diffère la vérification des clés étrangères à la fin de la transaction (PostgreSQL only)
+            DB::statement('SET CONSTRAINTS ALL DEFERRED');
+
             $couleurs = $request->input('idcouleur');
             
+            // On met à jour le vélo
             $velo->update([
                 'reference' => $request->input('reference'), // Keep reference in sync
                 'idmodele' => $request->input('idmodele'),
@@ -850,6 +860,14 @@ private function getSeoLibrary()
                 'idcouleur' => $couleurs[0] ?? null, // On garde la première comme principale
                 'idcategorie' => $request->input('idcategorie'),
                 'idtaille' => $request->input('tailles')[0] ?? null,
+            ]);
+
+            // ON MET À JOUR LES LIGNES CORRESPONDA (au lieu de supprimer)
+            // Elles doivent pointer vers les nouvelles valeurs du vélo
+            CorrespondA::where('idarticle', $velo->idarticle)->update([
+                'idmateriau' => $velo->idmateriau,
+                'idcouleur' => $velo->idcouleur,
+                'idtaille' => $velo->idtaille
             ]);
 
             // 4. Sync Tailles & Couleurs
@@ -901,6 +919,9 @@ private function getSeoLibrary()
             // 1. Essayer de supprimer dans les tables enfants possibles
             \App\Models\VeloMusculaire::where('idarticle', $id)->delete();
             \App\Models\VeloElectrique::where('idarticle', $id)->delete();
+
+            // Suppression des correspondances (Fix FK violation)
+            $velo->correspondA()->delete();
 
             // 2. Supprimer les relations (pivot peutavoir)
             $velo->tailles()->detach();

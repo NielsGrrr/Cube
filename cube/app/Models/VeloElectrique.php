@@ -13,18 +13,53 @@ class VeloElectrique extends Model
 
     use HasFactory;
 
-    public function categorie() {
-    return $this->belongsTo(
-        Categorie::class,
-        'idcategorie',
-        'idcategorie'
-    );
-}
-public function millesime() {
+    public function taille() {
+        return $this->belongsTo(
+            Taille::class,
+            'idtaille'
+        );
+    }
+
+
+    public function usage() 
+    {
+        return $this->belongsTo(
+            Usage::class, 
+            'idusage', 
+            'idusage'  
+        );
+    }
+
+
+    public function motcles()
+    {
+        return $this->belongsToMany(
+            Motcle::class,      
+            'faitreferencea',   
+            'idarticle',        
+            'idmotcle'         
+        );
+    }
+
+    public function tailles() {
+        return $this->belongsToMany(
+            Taille::class,          // 1. Avec qui on se lie ?
+            'peutavoir',            // 2. Quel est le nom de la table pivot ?
+            'idarticle',            // 3. Quel est MON id dans la table pivot ?
+            'idtaille'              // 4. Quel est L'AUTRE id dans la table pivot ?
+        );
+    }
+
+    public function millesime() {
         return $this->belongsTo(
             Millesime::class,
             'idmillesime'           //Clé étrangère
         );
+    }
+
+    public function article()
+    {
+        return $this->hasOne(Article::class, 'reference', 'reference');
     }
 
     public function couleur() {
@@ -37,22 +72,85 @@ public function millesime() {
     public function couleurs() {
         return $this->belongsToMany (
             Couleur::class,
-            'peutavoir3',
+            'peutavoir',
             'idarticle',
             'idcouleur'
+        )->distinct();
+    }
+
+    public function cadre() {
+        return $this->belongsTo (
+            Cadre::class,
+            'idmateriau'
         );
     }
 
-    public function article()
-    {
-        return $this->hasOne(Article::class, 'reference', 'reference');
+    public function cadres() {
+        return $this->belongsToMany (
+            Cadre::class,
+            'peutavoir',
+            'idarticle',
+            'idmateriau'
+        );
     }
-    public function batterie()
-    {
-        return $this->belongsTo(
+    
+    public function magasins() {
+        return $this->belongsToMany(
+            Magasinpartenaire::class,
+            'estdisponibledans',
+            'idarticle',
+            'idnommagasin'
+        )
+        ->withPivot('disponibilite');
+    }
+
+    public function batteries() {
+        return $this->belongsToMany(
             Batterie::class,
-            'idbatterie',
+            'peutavoir4',
+            'idarticle',
             'idtaillebatterie'
+        );
+    }
+
+    public function categorie() {
+        return $this->belongsTo(
+            Categorie::class,
+            'idcategorie',
+            'idcategorie'
+        );
+    }
+
+    public function modele() {
+        return $this->belongsTo(
+            Modele::class,
+            'idmodele'
+        );
+    }
+
+    public function accessoires() {
+        return $this->belongsToMany(
+            Accessoire::class,
+            'estenlienavec',
+            'vel_idarticle',
+            'idarticle'
+        );
+    }
+
+    public function velosSimilaires() {
+        return $this->belongsToMany(
+            Velo::class,
+            'estsimilairea',
+            'idarticle',
+            'art_idarticle'
+        );
+    }
+
+    public function correspondA() {
+        return $this->hasMany(
+            CorrespondA::class,
+            'idarticle',
+            'idarticle'
         );
     }
 }

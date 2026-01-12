@@ -49,11 +49,10 @@ public function millesime() {
     }
     public function batterie()
     {
-        return $this->belongsToMany(
+        return $this->belongsTo(
             Batterie::class,
-            'peutavoir2',
-            'idarticle',
-            'idbatterie'
+            'idbatterie',
+            'idtaillebatterie'
         );
     }
 }

@@ -21,7 +21,7 @@ class AuthenticatedSessionController extends Controller
         $previousUrl = url()->previous();
         $currentUrl = url()->current();
 
-        if ($previousUrl != $currentUrl && $previousUrl != route('login')) {
+        if ($previousUrl != $currentUrl && $previousUrl != route('login') && !str_contains($previousUrl, 'botman')) {
             session(['url.intended' => $previousUrl]);
         }
 

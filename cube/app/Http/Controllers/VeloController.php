@@ -646,9 +646,10 @@ private function getSeoLibrary()
             return back()->withErrors(['materiau' => "La combinaison Matériau/Forme n'existe pas."])->withInput();
         }
 
-        // 2. Enregistrement sécurisé (Transaction)
+    // 2. Enregistrement sécurisé (Transaction)
         DB::transaction(function () use ($request, $cadre) {
 
+            // A. Insertion dans Article
             $idGenere = DB::table('article')->insertGetId(
                 [
                     'nomarticle' => $request->input('nomarticle'),
@@ -692,6 +693,33 @@ private function getSeoLibrary()
 
             $velo->idarticle = $idGenere;
             $velo->save();
+
+            // --- C. Détermination du Type (Musculaire vs Électrique) via Categorie ---
+            $categorie = Categorie::with('parent')->find($request->input('idcategorie'));
+            
+            // On remonte jusqu'à la racine
+            $categoryParent = $categorie;
+            while ($categoryParent->parent) {
+                $categoryParent = $categoryParent->parent;
+            }
+
+            if ($categoryParent->nomcategorie == 'Vélo Électriques') {
+                 $veloElec = new VeloElectrique();
+                 $veloElec->idarticle = $velo->idarticle;
+                 $veloElec->idmateriau = $velo->idmateriau;
+                 $veloElec->idcouleur = $velo->idcouleur;
+                 $veloElec->idtaille = $velo->idtaille;
+                 $veloElec->idbatterie = 1; // DEFAUT
+                 $veloElec->save();
+            } else {
+                 $veloMusc = new \App\Models\VeloMusculaire();
+                 $veloMusc->idarticle = $velo->idarticle;
+                 $veloMusc->idmateriau = $velo->idmateriau;
+                 $veloMusc->idcouleur = $velo->idcouleur;
+                 $veloMusc->idtaille = $velo->idtaille;
+                 $veloMusc->save();
+            }
+
 
             // --- C. Gestion des Tailles & Couleurs (Relation Many-to-Many) ---
             // On doit créer une entrée pour chaque combinaison Taille / Couleur
@@ -866,8 +894,30 @@ private function getSeoLibrary()
     public function delete($id)
     {
         $velo = Velo::find($id);
-        $velo->delete();
-        return redirect('/admin/velos')->with('status', 'Vélo supprimé avec succès !');
+
+        if ($velo) {
+            // Suppression manuelle en cascade
+            
+            // 1. Essayer de supprimer dans les tables enfants possibles
+            \App\Models\VeloMusculaire::where('idarticle', $id)->delete();
+            \App\Models\VeloElectrique::where('idarticle', $id)->delete();
+
+            // 2. Supprimer les relations (pivot peutavoir)
+            $velo->tailles()->detach();
+
+            // 3. Supprimer les photos
+            Photo::where('idarticle', $id)->delete();
+
+            // 4. Supprimer Velo
+            $velo->delete();
+            
+            // 5. Supprimer Article
+            DB::table('article')->where('idarticle', $id)->delete();
+
+            return redirect('/admin/velos')->with('status', 'Vélo supprimé avec succès !');
+        }
+        
+        return redirect('/admin/velos')->with('error', 'Vélo introuvable.');
     }
 
     public function reorderPhotos(Request $request)

@@ -21,6 +21,7 @@ class VeloController extends ArticleController
     protected $viewName = 'velo-list';
     protected $itemsKey = 'velos';
     protected $relations = ['categorie', 'millesime', 'couleur', 'modele', 'usage', 'article.photos'];
+    protected $joinTable = 'velo';
 
     // Les méthodes appliquerFiltres et appliquerTri sont héritées de ArticleController
 

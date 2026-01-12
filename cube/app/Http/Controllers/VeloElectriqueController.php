@@ -14,6 +14,7 @@ class VeloElectriqueController extends ArticleController
     protected $viewName = 'velo-electrique-list';
     protected $itemsKey = 'velosElectriques';
     protected $relations = ['batteries','categorie', 'millesime', 'couleur', 'modele', 'usage', 'article.photos'];
+    protected $joinTable = 'velo';
 
     
 }

@@ -47,4 +47,13 @@ public function millesime() {
     {
         return $this->hasOne(Article::class, 'reference', 'reference');
     }
+    public function batterie()
+    {
+        return $this->belongsToMany(
+            Batterie::class,
+            'peutavoir2',
+            'idarticle',
+            'idbatterie'
+        );
+    }
 }

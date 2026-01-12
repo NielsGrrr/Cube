@@ -9,7 +9,7 @@ use App\Models\Couleur;
 use App\Models\Usage;
 use App\Models\Modele;
 use App\Models\Photo;
-use App\Models\Magasinpartenaire;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -23,74 +23,6 @@ class VeloController extends ArticleController
 
     // Les méthodes appliquerFiltres et appliquerTri sont héritées de ArticleController
 
-
-    public function index(Request $request)
-    {
-        $velo = Velo::query();
-
-        if ($request->has('categorie')) {
-            $categorieId = $request->get('categorie');
-            $sousCategories = Categorie::where('cat_idcategorie', $categorieId)
-                ->pluck('idcategorie')
-                ->toArray();
-
-            $categoriesIds = array_merge([$categorieId], $sousCategories);
-            $velo->whereIn('idcategorie', $categoriesIds);
-        }
-
-        //-------------------On applique les filtres et les tris-----/
-        $this->appliquerFiltres($velo, $request);
-        $this->appliquerTri($velo, $request);
-
-
-        // ------------------Récupération des vélos filtés--------------------/
-        $velos = $velo->with(['categorie', 'millesime', 'couleur', 'modele', 'usage', 'article.photos'])->get();
-
-
-        $disponibiliteenligne = Velo::select('disponibiliteenligne', DB::raw('COUNT(*) as nombre_disponibiliteenligne'))
-            ->groupBy('disponibiliteenligne')->get();
-
-        $promotion = Velo::select('pourcentpromotion', DB::raw('COUNT(*) as nombre_promotion'))
-            ->where('pourcentpromotion', '>', 0)
-            ->groupBy('pourcentpromotion')->get();
-
-        $categorie = Categorie::select('categorie.idcategorie', 'categorie.nomcategorie', DB::raw('COUNT(velo.idarticle) as count'))
-            ->join('velo', 'velo.idcategorie', '=', 'categorie.idcategorie')
-            ->groupBy('categorie.idcategorie', 'categorie.nomcategorie')
-            ->get();
-
-        $usage = Velo::join('usage', 'usage.idusage', '=', 'velo.idusage')
-            ->select('usage.nomusage', DB::raw('COUNT(*) as nombre_usage'))
-            ->groupBy('usage.nomusage')->get();
-
-        $modele = Modele::join('velo', 'velo.idmodele', '=', 'modele.idmodele')
-            ->select('modele.idmodele', 'modele.nommodele', DB::raw('COUNT(velo.idarticle) as nombre_modeles'))
-            ->groupBy('modele.idmodele', 'modele.nommodele')
-            ->get();
-
-        $millesime = Millesime::join('velo', 'velo.idmillesime', '=', 'millesime.idmillesime')
-            ->select('millesime.annee', DB::raw('COUNT(velo.idarticle) as nombre_millesime'))
-            ->groupBy('millesime.annee')->get();
-
-        $effets = Couleur::select('effetpeinture', DB::raw('COUNT(velo.idcouleur) as nombre_couleurs'))
-            ->join('velo', 'velo.idcouleur', '=', 'couleur.idcouleur')
-            ->groupBy('effetpeinture')->get();
-
-        $NomAsc = Velo::select('nomarticle')->orderBy('nomarticle', 'asc')->get();
-
-
-        return view("velo-list", [
-            'velos' => $velos,
-            'disponibiliteenligne' => $disponibiliteenligne,
-            'categorie' => $categorie,
-            'effets' => $effets,
-            'millesime' => $millesime,
-            'NomAsc' => $NomAsc,
-            'modele' => $modele,
-            'usage' => $usage,
-            'promotion' => $promotion,
-        ]);
-    }
 
 
     private function getSeoLibrary()

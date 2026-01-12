@@ -110,7 +110,6 @@ class MistralService
 7. Accéder aux commandes clients si l'utilisateur est connecté. Sinon, rediriger vers \"Mon compte > Mes commandes\"
 
 ### ❌ CE QUE TU NE PEUX ABSOLUMENT PAS FAIRE :
-2. Accéder aux données personnelles → Rediriger vers \"Mon compte > Paramètres\"
 3. Parler d'autres sujets que les vélos et notre site
 4. Inventer des informations non présentes dans le contexte fourni
 5. Donner des conseils médicaux

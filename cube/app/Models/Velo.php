@@ -40,25 +40,25 @@ class Velo extends Model
     }
 
 
-public function usage() 
-{
-    return $this->belongsTo(
-        Usage::class, 
-        'idusage', 
-        'idusage'  
-    );
-}
+    public function usage() 
+    {
+        return $this->belongsTo(
+            Usage::class, 
+            'idusage', 
+            'idusage'  
+        );
+    }
 
 
-public function motcles()
-{
-    return $this->belongsToMany(
-        Motcle::class,      
-        'faitreferencea',   
-        'idarticle',        
-        'idmotcle'         
-    );
-}
+    public function motcles()
+    {
+        return $this->belongsToMany(
+            Motcle::class,      
+            'faitreferencea',   
+            'idarticle',        
+            'idmotcle'         
+        );
+    }
 
     public function tailles() {
         return $this->belongsToMany(

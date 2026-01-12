@@ -142,7 +142,7 @@ public function suggestActions($botman, $question)
         }
 
         // 2. Compte
-        $isAboutAccount = strpos($questionLower, 'compte') !== false || 
+        $isAboutAccount = strpos($questionLower, 'compte') !== false ||
                         strpos($questionLower, 'profil') !== false;
 
         if ($client && $isAboutAccount) {

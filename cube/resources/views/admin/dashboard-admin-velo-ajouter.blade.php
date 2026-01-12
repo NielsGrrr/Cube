@@ -392,8 +392,14 @@
         // Pour être sûr, on le vide et on le remplit proprement via JS
         universSelect.innerHTML = '<option value="">1. Univers...</option>';
 
-        // Filtre : Ceux qui n'ont pas de parent
-        const univers = allCategories.filter(c => !c.cat_idcategorie);
+        // Filtre : Ceux qui n'ont pas de parent ET qui sont des Vélos
+        // On limite le choix aux racines pertinentes pour un vélo
+        const allowedRoots = ['Vélos', 'Vélos Électriques'];
+        
+        const univers = allCategories.filter(c => 
+            !c.cat_idcategorie && 
+            allowedRoots.includes(c.nomcategorie)
+        );
         
         univers.forEach(u => {
             const option = new Option(u.nomcategorie, u.idcategorie);

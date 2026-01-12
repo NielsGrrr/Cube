@@ -34,24 +34,15 @@ class ModeleController extends Controller
 
    public function storeModele(Request $request)
     {
-        $request->nom = mb_ucfirst($request->nom);
+        $request->nom = strtoupper($request->nom);
         $request->validate(['nom' => 'required|string|max:100|unique:modele,nommodele']);
 
-        // 1. Calcul de l'ID manuellement (Sécurité si pas d'auto-incrément)
-        $maxId = DB::table('modele')->max('idmodele');
-        $newId = $maxId ? $maxId + 1 : 1;
+        $modele = new Modele();
+        $modele->nommodele = $request->nom;
+        $modele->save();
 
-        // 2. Insertion
-        // ATTENTION : Vérifiez bien que votre colonne s'appelle 'nommodele' dans la BDD !
-        // Si c'est 'libelle' ou 'nom', changez-le ci-dessous.
-        DB::table('modele')->insert([
-            'idmodele'  => $newId,
-            'nommodele' => $request->nom 
-        ]);
-
-        // 3. Réponse JSON pour le Javascript
         return response()->json([
-            'id' => $newId, 
+            'id' => $modele->idmodele, 
             'nom' => $request->nom
         ]);
     }

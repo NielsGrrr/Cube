@@ -35,8 +35,8 @@ class CategorieController extends Controller
 
     public function show($name)
     {
-        $category = Category::where('name', $name)->firstOrFail();
-        return view('categories.show', compact('category'));
+        $categorie = Categorie::where('nomcategorie', $name)->firstOrFail();
+        return view('categorie.show', compact('categorie'));
     }
 
      public function millesime(){

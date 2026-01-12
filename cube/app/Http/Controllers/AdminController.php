@@ -14,6 +14,7 @@ use App\Models\Taille;
 use App\Models\Categorie;
 use App\Models\Caracteristique;
 use App\Models\Typecaracteristique;
+use App\Models\Usage;
 
 
 class AdminController extends Controller
@@ -65,7 +66,10 @@ class AdminController extends Controller
         // 2. Pour créer une catégorie de Niveau 3, on doit choisir un parent de Niveau 2 (Enfant de racine).
         $parentsPourNiv3 = Categorie::petitsEnfants()->get();
         $typesCaracteristiques = Typecaracteristique::with('caracteristiques')->orderBy('nomtypecaracteristique')->get();
-        return compact('modeles', 'millesimes', 'nomMateriaux', 'formeCadres', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3', 'typesCaracteristiques');
+        
+        $usages = Usage::all()->sortBy('nomusage');
+
+        return compact('modeles', 'millesimes', 'nomMateriaux', 'formeCadres', 'couleurs', 'tailles', 'categories', 'parentsPourNiv2', 'parentsPourNiv3', 'typesCaracteristiques', 'usages');
     }
 
     public function accessoires()

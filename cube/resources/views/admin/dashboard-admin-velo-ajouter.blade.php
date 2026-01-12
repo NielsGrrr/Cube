@@ -81,6 +81,15 @@
                         @endforeach
                     </select>
                 </div>
+                <div class="form-col">
+                    <label>Usage *</label>
+                    <select name="idusage" required style="width: 100%; padding: 10px; border: 1px solid #ddd;">
+                        <option value="">-- Choisir un usage --</option>
+                        @foreach($usages as $usage)
+                            <option value="{{ $usage->idusage }}">{{ $usage->nomusage }}</option>
+                        @endforeach
+                    </select>
+                </div>
             </div>
 
             {{-- Ligne 2 : Matériau & Couleur --}}

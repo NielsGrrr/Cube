@@ -105,13 +105,55 @@
                 </div>
                 <div class="form-col">
                     <label>Couleurs *</label>
-                    <select name="idcouleur[]" required multiple style="width: 100%; padding: 10px; border: 1px solid #ddd; height: 100px;">
+                    {{-- Modification Ergonomique : Chips au lieu de Select Multiple --}}
+                    <div class="color-selector">
                         @foreach($couleurs as $coul)
-                            <option value="{{ $coul->idcouleur }}">{{ $coul->nomcouleur ?? $coul->nom ?? 'Couleur '.$coul->idcouleur }}</option>
+                            <label class="color-option">
+                                <input type="checkbox" name="idcouleur[]" value="{{ $coul->idcouleur }}">
+                                <span>{{ $coul->nomcouleur ?? $coul->nom ?? 'Couleur '.$coul->idcouleur }}</span>
+                            </label>
                         @endforeach
-                    </select>
-                    <small style="color: #666;">Maintenez Ctrl (ou Cmd) pour sélectionner plusieurs couleurs.</small>
+                    </div>
                 </div>
+
+                <style>
+                    .color-selector {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 8px;
+                        padding: 10px;
+                        border: 1px solid #ddd;
+                        border-radius: 4px;
+                        background: #fff;
+                    }
+                    .color-option {
+                        cursor: pointer;
+                        margin: 0;
+                    }
+                    .color-option input {
+                        display: none;
+                    }
+                    .color-option span {
+                        display: inline-block;
+                        padding: 6px 14px;
+                        border: 1px solid #ccc;
+                        border-radius: 20px;
+                        background: #f1f1f1;
+                        color: #333;
+                        font-size: 0.9em;
+                        transition: all 0.2s ease;
+                        user-select: none;
+                    }
+                    .color-option span:hover {
+                        background: #e2e2e2;
+                    }
+                    .color-option input:checked + span {
+                        background: #333;
+                        color: #fff;
+                        border-color: #333;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                    }
+                </style>
             </div>
 
             {{-- Ligne 3 : Taille & Catégorie (Système en Cascade) --}}
@@ -556,6 +598,7 @@
             alert('Erreur lors de la création.');
         });
     }
+    </script>
     {{-- SortableJS pour le Drag & Drop --}}
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
 

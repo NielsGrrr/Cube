@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Velo;
+use App\Models\VeloMusculaire;
 use App\Models\Categorie;
 use App\Models\Millesime;
 use App\Models\Couleur;

@@ -19,6 +19,7 @@ use App\Http\Controllers\StripeController;
 use App\Http\Controllers\BotManController;
 use App\Http\Controllers\AideController;
 use App\Http\Controllers\Auth\GoogleController;
+use App\Http\Controllers\TwoFactorController;
 
 /*
 |--------------------------------------------------------------------------
@@ -60,6 +61,10 @@ Route::get('/client/list', [ClientController::class, "index"]);
 
 Route::get('auth/google', [GoogleController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('auth/google/callback', [GoogleController::class, 'handleGoogleCallback']);
+// Routes 2FA
+Route::get('verify/2fa', [TwoFactorController::class, 'index'])->name('2fa.index');
+Route::post('verify/2fa', [TwoFactorController::class, 'store'])->name('2fa.store');
+Route::post('verify/2fa/resend', [TwoFactorController::class, 'resend'])->name('2fa.resend');
 
 Route::middleware('auth')->group(function () {
 

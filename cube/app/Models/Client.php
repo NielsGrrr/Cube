@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
+use Twilio\Rest\Client as TwilioClient;
 
 class Client extends Authenticatable
 {
@@ -25,7 +26,39 @@ class Client extends Authenticatable
         'datenaissance',   // SQL: datenaissance
         'newsletter',      // SQL: newsletter
         'datederniereactivite', // SQL: datederniereactivite
+        'two_factor_code',
+        'two_factor_expires_at',
     ];
+
+    // Méthode pour générer le code
+public function generateTwoFactorCode()
+{
+    $this->timestamps = false; // Pour ne pas toucher au updated_at
+    $this->two_factor_code = rand(100000, 999999);
+    $this->two_factor_expires_at = now()->addMinutes(10);
+    $this->save();
+}
+
+// Méthode pour envoyer le SMS
+public function sendTwoFactorCode()
+{
+    // Si tu n'as pas encore configuré Twilio, décommente la ligne ci-dessous pour voir le code dans les logs
+    // \Log::info("CODE 2FA pour {$this->idclient} : {$this->two_factor_code}"); 
+
+    try {
+        $twilio = new TwilioClient(env('TWILIO_SID'), env('TWILIO_TOKEN'));
+        $twilio->messages->create(
+            $this->mobile, // Assure-toi que le champ 'mobile' est bien au format +336...
+            [
+                'from' => env('TWILIO_FROM'),
+                'body' => "Votre code de connexion CUBE est : " . $this->two_factor_code
+            ]
+        );
+    } catch (\Exception $e) {
+        // En cas d'erreur (ex: numéro invalide), on log mais on ne plante pas tout
+        \Log::error("Erreur Twilio: " . $e->getMessage());
+    }
+}
 
     public function getAuthPassword()
     {

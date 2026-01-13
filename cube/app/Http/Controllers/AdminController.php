@@ -83,14 +83,15 @@ class AdminController extends Controller
     }
 
     public function accessoireAdd() {
-
+        $data = $this->getAccessoireFormData();
+        return view("admin.dashboard-admin-accessoire-ajouter", $data);
     }
 
     public function accessoireEdit($id) {
         $accessoire = Accessoire::findOrFail($id);
         $data = $this->getAccessoireFormData();
 
-        return view("admin.dashboard-admin-accessoires", array_merge(['accessoire' => $accessoire], $data));
+        return view("admin.dashboard-admin-accessoire-edit", array_merge(['accessoire' => $accessoire], $data));
     }
 
     public function getAccessoireFormData() {

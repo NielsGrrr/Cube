@@ -202,6 +202,60 @@ class AccessoireController extends Controller
     }
 
 
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nomarticle' => 'required|string|max:255',
+            'reference' => 'required|string|max:50',
+            'prix' => 'required|numeric|min:0',
+            'poids' => 'required|numeric|min:0',
+            'qtestock' => 'required|integer|min:0',
+            'idcategorie' => 'required|exists:categorie,idcategorie',
+            'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048'
+        ]);
+
+        DB::transaction(function() use ($request) {
+            // 1. Création de l'Article
+            $article = new \App\Models\Article();
+            $article->nomarticle = $request->nomarticle;
+            $article->reference = $request->reference;
+            $article->prix = $request->prix;
+            $article->poids = $request->poids;
+            $article->qtestock = $request->qtestock;
+            $article->idcategorie = $request->idcategorie;
+            $article->description = $request->description;
+            $article->disponibiliteenligne = $request->has('disponibiliteenligne');
+            $article->promotion = $request->promotion;
+            $article->save();
+
+            // 2. Création de l'Accessoire (Duplication des données, contrainte du schéma)
+            $accessoire = new Accessoire();
+            $accessoire->idarticle = $article->idarticle;
+            $accessoire->nomarticle = $request->nomarticle;
+            $accessoire->reference = $request->reference;
+            $accessoire->prix = $request->prix;
+            $accessoire->poids = $request->poids;
+            $accessoire->idcategorie = $request->idcategorie;
+            $accessoire->description = $request->description;
+            $accessoire->disponibiliteenligne = $request->has('disponibiliteenligne');
+            $accessoire->promotion = $request->promotion;
+            $accessoire->save();
+
+            // 3. Gestion des images
+            if ($request->hasFile('images')) {
+                foreach ($request->file('images') as $image) {
+                    $path = $image->store('photos_articles', 'public');
+                    $photo = new \App\Models\Photo();
+                    $photo->idarticle = $article->idarticle;
+                    $photo->lienphoto = $path;
+                    $photo->save();
+                }
+            }
+        });
+
+        return redirect('/admin/accessoires')->with('status', 'Accessoire ajouté avec succès !');
+    }
+
     // Fonction pour tester /
     public function disponibilite()
     {

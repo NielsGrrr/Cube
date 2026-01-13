@@ -604,7 +604,6 @@ class VeloController extends ArticleController
                  $veloElec->reference = $velo->reference;
                  $veloElec->prix = $velo->prix;
                  $veloElec->poids = $velo->poids;
-                 $veloElec->qtestock = $velo->qtestock;
                  $veloElec->description = $velo->description;
                  $veloElec->disponibiliteenligne = $velo->disponibiliteenligne;
                  $veloElec->pourcentpromotion = $velo->pourcentpromotion;
@@ -626,7 +625,6 @@ class VeloController extends ArticleController
                  $veloMusc->reference = $velo->reference;
                  $veloMusc->prix = $velo->prix;
                  $veloMusc->poids = $velo->poids;
-                 $veloMusc->qtestock = $velo->qtestock;
                  $veloMusc->description = $velo->description;
                  $veloMusc->disponibiliteenligne = $velo->disponibiliteenligne;
                  $veloMusc->pourcentpromotion = $velo->pourcentpromotion;

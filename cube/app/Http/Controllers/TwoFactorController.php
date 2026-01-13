@@ -15,42 +15,51 @@ class TwoFactorController extends Controller
     }
 
     // Vérifie le code
-    public function store(Request $request)
-    {
-        $request->validate([
-            'two_factor_code' => 'required|integer',
+   // TwoFactorController.php
+
+public function store(Request $request)
+{
+    $request->validate(['two_factor_code' => 'required|integer']);
+
+    $userId = session('auth_2fa_client_id');
+    if (!$userId) return redirect('/login');
+
+    $client = Client::find($userId);
+
+    // Vérification du code
+    if ($client->two_factor_code == $request->two_factor_code && 
+        $client->two_factor_expires_at > now()) {
+
+        // A. Nettoyage du code
+        $client->update([
+            'two_factor_code' => null,
+            'two_factor_expires_at' => null
         ]);
 
-        // On récupère l'ID de l'utilisateur en attente dans la session
-        $userId = session('auth_2fa_client_id');
+        // B. CONNEXION RÉELLE
+        Auth::login($client);
+        $request->session()->regenerate(); // Sécurité session
+        
+        // --- C'EST ICI QU'ON RECOLLE TON CODE PRÉCIEUX ---
+        
+        // 1. Mise à jour de la date d'activité
+        $client->update([
+            'datederniereactivite' => now(),
+        ]);
 
-        if (!$userId) {
-            return redirect('/login');
+        // 2. Nettoyage de la session temporaire 2FA
+        session()->forget('auth_2fa_client_id');
+
+        // 3. TA REDIRECTION SPÉCIFIQUE
+        if ($client->role == 'admin') {
+            return redirect()->intended('/admin');
         }
-
-        $client = Client::find($userId);
-
-        // Vérification du code
-        if ($client->two_factor_code == $request->two_factor_code && 
-            $client->two_factor_expires_at > now()) {
-
-            // Code Bon ! On reset les champs 2FA
-            $client->update([
-                'two_factor_code' => null,
-                'two_factor_expires_at' => null
-            ]);
-
-            // ON CONNECTE RÉELLEMENT L'UTILISATEUR
-            Auth::login($client);
-            
-            // On nettoie la session temporaire
-            session()->forget('auth_2fa_client_id');
-
-            return redirect()->intended('/mon-compte');
-        }
-
-        return back()->withErrors(['two_factor_code' => 'Le code est invalide ou expiré.']);
+        
+        return redirect()->intended('/mon-compte');
     }
+
+    return back()->withErrors(['two_factor_code' => 'Code invalide ou expiré']);
+}
     
     // Renvoyer le code
     public function resend()

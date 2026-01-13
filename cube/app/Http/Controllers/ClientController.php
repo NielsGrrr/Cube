@@ -52,6 +52,7 @@ class ClientController extends Controller
             'nom' => 'required|string|max:50',
             'civilite' => 'required|integer',
             'datenaissance' => 'nullable|date',
+            'mobile' => 'nullable|string|max:20',
         ]);
 
         // PREPARATION DES DONNEES
@@ -59,6 +60,7 @@ class ClientController extends Controller
             'prenomclient' => $request->prenom,
             'nomclient' => $request->nom,
             'email' => $request->email,
+            'mobile' => $request->mobile,
             'idcivilite' => $request->civilite,
             'datenaissance' => $request->datenaissance,
             'newsletter' => $request->has('newsletter'),

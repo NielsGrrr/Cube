@@ -28,6 +28,7 @@ class Client extends Authenticatable
         'datederniereactivite', // SQL: datederniereactivite
         'two_factor_code',
         'two_factor_expires_at',
+        'mobile',
     ];
 
     // Méthode pour générer le code

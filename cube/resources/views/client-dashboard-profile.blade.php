@@ -63,6 +63,14 @@
                     @error('datenaissance') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
             </section>
+
+            <section class="form-row">
+                <div class="form-col">
+                    <label for="mobile">Mobile (pour la 2FA)</label>
+                    <input type="text" name="mobile" value="{{ old('mobile', $client->mobile) }}" placeholder="+33 6 12 34 56 78">
+                    @error('mobile') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
+            </section>
             
             <div class="checkbox-group">
                 <label>

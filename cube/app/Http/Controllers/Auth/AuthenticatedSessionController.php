@@ -31,23 +31,34 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse
-    {
-        $request->authenticate();
 
-        $request->session()->regenerate();
+public function store(LoginRequest $request): RedirectResponse
+{
+    $credentials = $request->only('email', 'password');
 
-        $id = Auth::id();
-        $client = Client::findOrFail($id);
-        $client->update([
-            'datederniereactivite' => now(),
-        ]);
+    // On vérifie le mot de passe SANS connecter l'utilisateur
+    if (Auth::validate($credentials)) {
+        
+        $client = Client::where('email', $request->email)->first();
 
-        if ($client->role == 'admin') {
-            return redirect()->intended('/admin');
+        // 1. Mise en session 2FA
+        session(['auth_2fa_client_id' => $client->idclient]);
+
+        // 2. Vérif numéro de téléphone
+        if (empty($client->mobile)) {
+            return redirect()->route('2fa.phone.missing');
         }
-        return redirect()->intended('/mon-compte');
+
+        // 3. Envoi du code
+        $client->generateTwoFactorCode();
+        $client->sendTwoFactorCode();
+
+        // 4. On va vers la page du code
+        return redirect()->route('2fa.index');
     }
+
+    return back()->withErrors(['email' => 'Identifiants incorrects.']);
+}
 
     /**
      * Destroy an authenticated session.

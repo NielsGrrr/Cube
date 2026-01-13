@@ -59,6 +59,14 @@
 
             <div class="form-row">
                 <div class="form-col">
+                    <label for="mobile">Mobile (pour la 2FA) *</label>
+                    <input type="text" name="mobile" value="{{ old('mobile') }}" placeholder="+33 6 12 34 56 78">
+                    @error('mobile') <span class="text-danger">{{ $message }}</span> @enderror
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-col">
                     <label for="motdepasse">Mot de passe *</label>
                     <input type="password" name="motdepasse" placeholder="Votre mot de passe">
                     <small class="input-help">Au moins 12 caractères</small>

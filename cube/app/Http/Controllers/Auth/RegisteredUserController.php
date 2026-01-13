@@ -59,6 +59,7 @@ class RegisteredUserController extends Controller
             ],
             'civilite' => 'required|integer',
             'datenaissance' => 'nullable|before:today-18 years|after:today-100 years',
+            'mobile' => 'nullable|string|max:20',
         ], [
             // Messages personnalisés
             'prenom.regex' => 'Le prénom doit contenir des lettres et des caractères spéciaux autorisés.',
@@ -89,6 +90,7 @@ class RegisteredUserController extends Controller
         $c->prenomclient = ucfirst(strtolower($request->input("prenom")));
         $c->nomclient = ucfirst(strtolower($request->input("nom")));
         $c->email = $request->input("email");
+        $c->mobile = $request->input("mobile");
         $c->motdepasse = Hash::make($request->input("motdepasse"));
         $c->idcivilite = $request->input("civilite");
         if ($request->input("datenaissance") != "") {

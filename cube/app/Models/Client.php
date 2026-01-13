@@ -51,9 +51,15 @@ public function sendTwoFactorCode()
              \Log::warning("Tentative d'envoi 2FA sans mobile pour Client ID: {$this->idclient}");
              return; // On arrête là pour éviter le crash
         }
+        // Formatage du numéro (06/07 -> +336/7)
+        $mobileToSend = $this->mobile;
+        if (substr($mobileToSend, 0, 1) === '0') {
+            $mobileToSend = '+33' . substr($mobileToSend, 1);
+        }
+
         $twilio = new TwilioClient(env('TWILIO_SID'), env('TWILIO_TOKEN'));
         $twilio->messages->create(
-            $this->mobile, // Assure-toi que le champ 'mobile' est bien au format +336...
+            $mobileToSend,
             [
                 'from' => env('TWILIO_FROM'),
                 'body' => "Votre code de connexion CUBE est : " . $this->two_factor_code

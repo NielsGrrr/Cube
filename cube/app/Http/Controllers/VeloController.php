@@ -627,7 +627,7 @@ class VeloController extends ArticleController
                  $veloMusc->poids = $velo->poids;
                  $veloMusc->description = $velo->description;
                  $veloMusc->disponibiliteenligne = $velo->disponibiliteenligne;
-                 $veloMusc->pourcentpromotion = $velo->pourcentpromotion;
+                 $veloMusc->promotion = $velo->pourcentpromotion;
                  $veloMusc->idmodele = $velo->idmodele;
                  $veloMusc->idmillesime = $velo->idmillesime;
                  $veloMusc->idcategorie = $velo->idcategorie;

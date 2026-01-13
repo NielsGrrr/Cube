@@ -7,7 +7,7 @@
         <h1 class="page-title">Gestion des Accessoires</h1>
         
         {{-- Lien vers la création d'accessoire --}}
-        <a href="{{ url('/admin/accessoires/create') }}" class="btn-primary">
+        <a href="{{ url('/admin/accessoires/ajouter') }}" class="btn-primary">
             <span>+</span> Ajouter un nouvel accessoire
         </a>
     </div>

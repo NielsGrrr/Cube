@@ -67,6 +67,11 @@ public function store(Request $request)
         $userId = session('auth_2fa_client_id');
         if ($userId) {
             $client = Client::find($userId);
+            
+            if (empty($client->mobile)) {
+                return back()->withErrors(['two_factor_code' => "Aucun numéro de mobile associé à ce compte."]);
+            }
+
             $client->generateTwoFactorCode();
             $client->sendTwoFactorCode();
             return back()->with('status', 'Le code a été renvoyé.');

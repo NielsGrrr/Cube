@@ -47,6 +47,10 @@ public function sendTwoFactorCode()
     // \Log::info("CODE 2FA pour {$this->idclient} : {$this->two_factor_code}"); 
 
     try {
+        if (empty($this->mobile)) {
+             \Log::warning("Tentative d'envoi 2FA sans mobile pour Client ID: {$this->idclient}");
+             return; // On arrête là pour éviter le crash
+        }
         $twilio = new TwilioClient(env('TWILIO_SID'), env('TWILIO_TOKEN'));
         $twilio->messages->create(
             $this->mobile, // Assure-toi que le champ 'mobile' est bien au format +336...

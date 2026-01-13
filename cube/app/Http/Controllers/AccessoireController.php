@@ -238,7 +238,7 @@ class AccessoireController extends Controller
             $accessoire->idcategorie = $request->idcategorie;
             $accessoire->description = $request->description;
             $accessoire->disponibiliteenligne = $request->has('disponibiliteenligne');
-            $accessoire->promotion = $request->promotion;
+            $accessoire->pourcentpromotion = $request->promotion;
             $accessoire->save();
 
             // 3. Gestion des images

@@ -225,7 +225,7 @@ class AccessoireController extends Controller
             $article->idcategorie = $request->idcategorie;
             $article->description = $request->description;
             $article->disponibiliteenligne = $request->has('disponibiliteenligne');
-            $article->promotion = $request->promotion;
+            $article->pourcentpromotion = $request->promotion;
             $article->save();
 
             // 2. Création de l'Accessoire (Duplication des données, contrainte du schéma)

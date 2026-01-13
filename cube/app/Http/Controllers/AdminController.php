@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Http\Request;
 use App\Models\Client;
 use App\Models\Velo;
@@ -136,4 +137,14 @@ class AdminController extends Controller
         ]);
     }
     
+    public function runAnonymization()
+    {
+        try {
+            Artisan::call('rgpd:anonymize', ['--force' => true]);
+
+            return back()->with('status', 'Anonymisation RGPD lancée avec succès !');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Erreur lors de l\'exécution : ' . $e->getMessage());
+        }
+    }
 }

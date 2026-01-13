@@ -105,6 +105,7 @@ Route::middleware('admin')->group(function () {
     Route::post('/admin/photos/reorder', [VeloController::class, 'reorderPhotos']);
     Route::delete('/admin/photos/{id}', [VeloController::class, 'deletePhoto']);
     Route::get('/client/list', [ClientController::class, "index"]);
+    Route::post('/admin/rgpd/run', [AdminController::class, 'runAnonymization']);
 });
 
 

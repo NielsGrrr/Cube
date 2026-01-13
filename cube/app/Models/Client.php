@@ -44,7 +44,7 @@ public function generateTwoFactorCode()
 public function sendTwoFactorCode()
 {
     // Si tu n'as pas encore configuré Twilio, décommente la ligne ci-dessous pour voir le code dans les logs
-    // \Log::info("CODE 2FA pour {$this->idclient} : {$this->two_factor_code}"); 
+    \Log::info("CODE 2FA pour {$this->idclient} : {$this->two_factor_code}"); 
 
     try {
         if (empty($this->mobile)) {

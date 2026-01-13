@@ -97,7 +97,10 @@ class AdminController extends Controller
     public function getAccessoireFormData() {
         $categories = Categorie::all()->sortBy('nomcategorie');
 
-        return compact('categories');
+        $parentsPourNiv2 = Categorie::enfants()->get();
+        $parentsPourNiv3 = Categorie::petitsEnfants()->get();
+
+        return compact('categories', 'parentsPourNiv2', 'parentsPourNiv3');
     }
 
     public function quickCreateTypeCaracteristique(Request $request)

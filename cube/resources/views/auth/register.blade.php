@@ -94,6 +94,18 @@
             <button type="submit" class="btn-primary btn-full">
                 CRÉER MON COMPTE
             </button>
+            <div style="margin-top: 20px; text-align: center;">
+    <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+        <span style="height: 1px; background: #ddd; flex: 1;"></span>
+        <span style="padding: 0 10px; color: #999; font-size: 0.9rem;">OU</span>
+        <span style="height: 1px; background: #ddd; flex: 1;"></span>
+    </div>
+
+    <a href="{{ route('auth.google') }}" class="btn-google" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: white; color: #333; border: 1px solid #ccc; padding: 10px 20px; font-weight: 600; text-decoration: none; width: 100%; transition: background 0.2s;">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" style="width: 20px; height: 20px;">
+        Continuer avec Google
+    </a>
+</div>
             
             <div class="auth-footer">
                 <p>Vous avez déjà un compte ?</p>

@@ -63,7 +63,9 @@ class ClientController extends Controller
             'mobile' => $request->mobile,
             'idcivilite' => $request->civilite,
             'datenaissance' => $request->datenaissance,
+            'datenaissance' => $request->datenaissance,
             'newsletter' => $request->has('newsletter'),
+            'is_2fa_enabled' => $request->filled('mobile') ? $request->has('is_2fa_enabled') : false,
         ];
 
         // MISE A JOUR DU MOT DE PASSE (Seulement si rempli)

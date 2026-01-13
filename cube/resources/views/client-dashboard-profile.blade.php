@@ -71,6 +71,20 @@
                     @error('mobile') <span class="text-danger">{{ $message }}</span> @enderror
                 </div>
             </section>
+
+            @if($client->mobile)
+            <div class="checkbox-group" style="margin-bottom: 15px; background: #e3f2fd; padding: 10px; border-left: 4px solid #2196f3;">
+                <label>
+                    <input type="checkbox" name="is_2fa_enabled" {{ old('is_2fa_enabled', $client->is_2fa_enabled) ? 'checked' : '' }}>
+                    <span style="font-weight: bold; color: #0d47a1;">Activer la double authentification (2FA) par SMS</span>
+                </label>
+                <p style="margin: 5px 0 0 25px; font-size: 0.85em; color: #555;">Un code de vérification vous sera envoyé à chaque connexion.</p>
+            </div>
+            @else
+            <div style="margin-bottom: 15px; padding: 10px; background: #f5f5f5; border-left: 4px solid #9e9e9e; color: #666;">
+                 Ajoutez un numéro de mobile pour activer la double authentification (2FA).
+            </div>
+            @endif
             
             <div class="checkbox-group">
                 <label>

@@ -44,17 +44,19 @@ public function store(LoginRequest $request): RedirectResponse
         // 1. Mise en session 2FA
         session(['auth_2fa_client_id' => $client->idclient]);
 
-        // 2. Vérif numéro de téléphone
-        if (empty($client->mobile)) {
-            return redirect()->route('2fa.phone.missing');
+        // 2. Vérif si 2FA activé
+        if ($client->is_2fa_enabled && !empty($client->mobile)) {
+             // 3. Envoi du code
+            $client->generateTwoFactorCode();
+            $client->sendTwoFactorCode();
+
+            // 4. On va vers la page du code
+            return redirect()->route('2fa.index');
         }
-
-        // 3. Envoi du code
-        $client->generateTwoFactorCode();
-        $client->sendTwoFactorCode();
-
-        // 4. On va vers la page du code
-        return redirect()->route('2fa.index');
+        
+        // Si pas de 2FA, on connecte direct
+        Auth::login($client);
+        return redirect()->intended(RouteServiceProvider::HOME);
     }
 
     return back()->withErrors(['email' => 'Identifiants incorrects.']);

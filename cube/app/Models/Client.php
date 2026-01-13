@@ -29,6 +29,11 @@ class Client extends Authenticatable
         'two_factor_code',
         'two_factor_expires_at',
         'mobile',
+        'is_2fa_enabled',
+    ];
+
+    protected $casts = [
+        'is_2fa_enabled' => 'boolean',
     ];
 
     // Méthode pour générer le code

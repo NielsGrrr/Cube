@@ -676,7 +676,7 @@ class VeloController extends ArticleController
             // Vérifier que les données sont complètes
             if (isset($caracData['idcaracteristique']) && isset($caracData['valeur']) && !empty($caracData['valeur'])) {
                 Estcaracterisepar::create([
-                    'idarticle' => $article->idarticle,
+                    'idarticle' => $velo->idarticle,
                     'idcaracteristique' => $caracData['idcaracteristique'],
                     'valeurcaracterisque' => $caracData['valeur']
                 ]);

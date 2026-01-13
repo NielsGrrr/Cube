@@ -12,6 +12,15 @@ class Accessoire extends Model
     protected $table = "accessoire";
     protected $primaryKey = "idarticle";
     public $timestamps = false;
+    protected $fillable = [
+        'reference',
+        'nomarticle',
+        'prix',
+        'description',
+        'disponibiliteenligne',
+        'promotion',
+        'idcategorie',
+    ];
 
     public function article()
     {

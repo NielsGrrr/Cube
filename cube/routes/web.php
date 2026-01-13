@@ -100,6 +100,8 @@ Route::middleware('admin')->group(function () {
     Route::get('/admin/accessoires/{id}/edit', [AdminController::class, 'accessoireEdit']);
     Route::put('/admin/accessoires/{id}', [AccessoireController::class, 'update']);
     Route::get('/admin/accessoires', [AdminController::class, 'accessoires']);
+    Route::get('/admin/accessoires/ajouter', [AdminController::class, 'accessoireAdd']);
+    Route::post('/admin/accessoires/create', [AccessoireController::class, 'store']);
     Route::post('/admin/photos/reorder', [VeloController::class, 'reorderPhotos']);
     Route::delete('/admin/photos/{id}', [VeloController::class, 'deletePhoto']);
     Route::get('/client/list', [ClientController::class, "index"]);

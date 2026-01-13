@@ -1,6 +1,47 @@
 @extends('layouts.app')
 
+
 @section('content')
+
+<style>
+    .support-banner {
+        margin-top: 40px;
+        padding: 30px;
+        background-color: #f8fafc; /* Gris très clair */
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .support-banner p {
+        font-size: 1.1rem;
+        color: #475569;
+        margin: 0;
+        font-weight: 500;
+    }
+
+    .btn-support {
+        display: inline-block;
+        background-color : red; /* Bleu pro */
+        color: white !important;
+        padding: 12px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-support:hover {
+        background-color: red;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+</style>
 <div class="container">
     <div class="order-container">
         
@@ -100,6 +141,14 @@
                 <span>Total</span>
                 <span>{{ number_format(($sousTotal + $commande->fraisdeport), 2, ',', ' ') }} €</span>
             </div>
+        </div>
+
+
+        <div class="support-banner">
+            <p>Besoin d'aide ou de faire marcher une garantie ?</p>
+            <a href="{{ route('contact') }}" class="btn-support">
+                Contactez-nous !
+            </a>
         </div>
 
         <hr style="border-top: 1px solid #eee; margin: 40px 0;">

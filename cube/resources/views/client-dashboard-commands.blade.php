@@ -22,7 +22,7 @@
                                 </div>
 
                                 <span class="order-status">
-                                    {{ $commande->etat ?? 'En préparation'}}
+                                    {{ $commande->histo->last()->nometat ?? "Archivée"}}
                                 </span>
 
                                 <div class="order-total">

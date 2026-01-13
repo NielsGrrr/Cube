@@ -48,7 +48,7 @@ Route::get('/test-mistral', function () {
 });
 
 Route::get('/', [SiteController::class, "index"]);
-Route::get('/contact', [SiteController::class, 'contact']);
+Route::get('/contact', [SiteController::class, 'contact'])->name('contact');
 Route::post('/contact/message', [SiteController::class, 'message']);
 Route::get('/cgu', [SiteController::class, 'cgu']);
 

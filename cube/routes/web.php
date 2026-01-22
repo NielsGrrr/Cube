@@ -154,6 +154,8 @@ Route::post('/panier/codePromo', [PanierController::class, 'codePromo'])->name('
 Route::get('/choix-adresse', [PanierController::class, 'choixAdresse'])->name('commande.adresse');
 Route::post('/enregistre-revendeur', [MagasinPartenaireController::class, 'selectRevendeur'])->name('commande.revendeur');
 Route::get('/livraison-domicile', [PanierController::class, 'livraisonDomicile'])->name('commande.livraisonDomicile');
+Route::get('/livraison-domicile/choose/{idAdresse}', [PanierController::class, 'livraisonDomicileChoix']);
+Route::get('/livraison-domicile/choose/facturation/{idAdresse}', [PanierController::class, 'livraisonDomicileChoixFacturation']);
 Route::get('/livraison-revendeur', [MagasinPartenaireController::class, 'livraisonRevendeur'])->name('commande.livraisonRevendeur');
 Route::get('/paiement', [StripeController::class, 'index'])->name('paiement.index');
 Route::get('/paiement/success', [StripeController::class, 'success'])->name('paiement.succes');

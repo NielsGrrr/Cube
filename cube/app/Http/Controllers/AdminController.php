@@ -140,14 +140,23 @@ class AdminController extends Controller
         ]);
     }
     
-    public function runAnonymization()
+    public function runAnonymization(Request $request)
     {
-        try {
-            Artisan::call('rgpd:anonymize', ['--force' => true]);
+        $request->validate([
+            'date_limite' => 'required|date'
+        ]);
 
-            return back()->with('status', 'Anonymisation RGPD lancée avec succès !');
+        $dateChoisie = $request->input('date_limite');
+
+        try {
+            Artisan::call('rgpd:anonymize', [
+                '--force' => true,
+                '--date' => $dateChoisie
+            ]);
+
+            return back()->with('status', "Anonymisation effectuée pour les clients inactifs depuis le $dateChoisie.");
         } catch (\Exception $e) {
-            return back()->with('error', 'Erreur lors de l\'exécution : ' . $e->getMessage());
+            return back()->with('error', 'Erreur : ' . $e->getMessage());
         }
     }
 }

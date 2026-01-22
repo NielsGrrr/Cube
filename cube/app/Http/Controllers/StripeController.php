@@ -112,16 +112,31 @@ class StripeController extends Controller
         $idClient = auth()->id();
 
         $idMagasin = session('idnommagasin');
-        $idModeLivraison = session('idmodelivraison');
-
-        $commande = Commande::create([
+        $idModeLivraison = session('idmodelivraison'); 
+        $idAdresseFacturation = session('adresse_facturation');
+        if ($idModeLivraison == 1){
+            $idadresselivraison = session('adresse_livraison');
+            $commande = Commande::create([
             'idnommagasin' => $idMagasin,
             'idmodelivraison' => $idModeLivraison,
-            'idadresse' => 1,
+            'idadresse' => $idAdresseFacturation,
+            'adr_idadresse' => $idadresselivraison,
+            'idclient' => $idClient,
+            'fraisdeport' => $fraisLivraison
+        ]);
+        }else {
+            $commande = Commande::create([
+            'idnommagasin' => $idMagasin,
+            'idmodelivraison' => $idModeLivraison,
+            'idadresse' => $idAdresseFacturation,
             'adr_idadresse' => null,
             'idclient' => $idClient,
             'fraisdeport' => $fraisLivraison
         ]);
+        }
+            
+
+        
 
         //On retire les quantités dans le stock
         foreach ($panierCookie as $item) {

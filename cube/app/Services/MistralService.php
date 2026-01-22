@@ -19,7 +19,6 @@ class MistralService
     {
         try {
             $systemPrompt = $this->buildStrictSystemPrompt($systemContext);
-
             // Construire les messages avec historique
             $messages = [
                 [
@@ -27,28 +26,24 @@ class MistralService
                     'content' => $systemPrompt
                 ]
             ];
-
             // Ajouter l'historique de conversation
             foreach ($conversationHistory as $msg) {
                 $messages[] = $msg;
             }
-
-            // Ajouter le nouveau message utilisateur
+            // Ajouter le nouveau message
             $messages[] = [
                 'role' => 'user',
                 'content' => $userMessage
             ];
-
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer ' . $this->apiKey,
                 'Content-Type' => 'application/json',
             ])->timeout(30)->post($this->baseUrl . '/chat/completions', [
                 'model' => 'mistral-small-latest',
                 'messages' => $messages,
-                'temperature' => 0.5, // Plus bas = plus factuel
+                'temperature' => 0.5,
                 'max_tokens' => 600,
             ]);
-
             if ($response->successful()) {
                 $data = $response->json();
                 return [
@@ -57,17 +52,14 @@ class MistralService
                     'usage' => $data['usage'] ?? null
                 ];
             }
-
             Log::error('Mistral API Error', [
                 'status' => $response->status(),
                 'body' => $response->body()
             ]);
-
             return [
                 'success' => false,
                 'message' => 'Désolé, je rencontre un problème technique. Pouvez-vous reformuler votre question ?'
             ];
-
         } catch (\Exception $e) {
             Log::error('Mistral Exception', ['error' => $e->getMessage()]);
             
@@ -77,10 +69,6 @@ class MistralService
             ];
         }
     }
-
-    /**
-     * Construit un prompt système STRICT et détaillé
-     */
     private function buildStrictSystemPrompt($context)
     {
         $prompt = "# TU ES L'ASSISTANT VIRTUEL OFFICIEL D'UN SITE DE VENTE DE VÉLOS EN LIGNE, CUBE
@@ -146,7 +134,6 @@ $context
 
 
 ";
-
         return $prompt;
     }
 }

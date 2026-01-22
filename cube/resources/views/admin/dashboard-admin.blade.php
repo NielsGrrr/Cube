@@ -24,6 +24,10 @@
             <a href="{{ url('/client/list') }}"
                 class="admin-link {{ Request::is('*client/list') ? 'active' : '' }}">Clients</a>
 
+            <a href="{{ url('/client/list') }}"
+            class="admin-link {{ Request::is('*client/list') ? 'active' : '' }}">Données</a>
+
+
             <a href="{{ url('/') }}" class="admin-link" style="background: #f3f4f6; color: black;">
                 ← Retour au site
             </a>

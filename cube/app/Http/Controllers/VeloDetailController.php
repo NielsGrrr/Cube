@@ -22,8 +22,14 @@ class VeloDetailController extends Controller
 {
   public function view($id)
   {
+    $infos = $this->getInfos($id);
+
+    $variantes = Velo::where('idmodele', $infos->idmodele)
+    ->select('idarticle', 'idmodele', 'idtaille', 'idcouleur', 'idmateriau', 'reference', 'prix', 'qtestock')
+    ->get();
+
     //envoie les infos des différents fonctions dans la vue
-    return view('velo-view', ['infos' => $this->getInfos($id), 'caracteristiques' => $this->getCaracteristiques($id), 'photos' => $this->getPhotos($id), 'allMagasins' => Magasinpartenaire::all()]);
+    return view('velo-view', ['infos' => $infos, 'caracteristiques' => $this->getCaracteristiques($id), 'photos' => $this->getPhotos($id), 'allMagasins' => Magasinpartenaire::all(), 'variantes' =>$variantes]);
   }
 
   //récupère les caractéristiques d'un vélo (table estcaracterisepar) en passant par l'article,

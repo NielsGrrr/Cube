@@ -3,7 +3,6 @@
 
 @section('content')
 
-<!-- @include('cookies-pop_up') -->
 
 <section style="
     position: relative; 
@@ -48,7 +47,7 @@
 
                 <div class="youtube_player" 
                     videoID="1C16LwrpdQc" 
-                    width="560" 
+                    width="560"
                     height="315" 
                     theme="dark" 
                     rel="0" 
@@ -58,7 +57,7 @@
                     mute="1">
                 </div>
             </div>
-        @include('categorie-list')
+        
         <p style="
             color: #444; 
             font-size: 1.1rem; 

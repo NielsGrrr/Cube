@@ -18,7 +18,8 @@
                 <img alt="logo_site" src="{{ asset('img/logo.png') }}">
             </a>
         </div>
-            
+        
+        @include('categorie-list')
 
         <div class="header-actions">
 

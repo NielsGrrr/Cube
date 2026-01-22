@@ -13,48 +13,54 @@ class AnonymizeInactiveClient extends Command
      *
      * @var string
      */
-    protected $signature = 'rgpd:anonymize {--force : Forcer l\'éxécution sans confirmation (pour l\éxécution automatique notamment)}';
+    protected $signature = 'rgpd:anonymize {--force} {--date= : Date limite pour l\'anonymisation (AAAA-MM-JJ)}';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Anonymise les données des clients inactifs depuis plus de 3 ans.';
+    protected $description = 'Anonymise les données des clients inactifs depuis une date choisie.';
 
     /**
      * Execute the console command.
      */
     public function handle()
     {
-        $limitDate = Carbon::now()->subYears(3);
+        $dateInput = $this->option('date');
 
-        $this->info("Recherche des clients inactifs depuis le : " . $limitDate->format('d/m/Y'));
+        if($dateInput) {
+            try {
+                $limitDate = Carbon::parse($dateInput);
+            } catch (\Exception $e) {
+                $this->error("Format de date invalide. Utilisez AAAA-MM-JJ.");
+                return;
+            }
+        }
 
-        $clients = Client::where('datederniereactivite', '<', $limitDate)
+        $formattedDate = $limitDate->format('d/m/Y');
+
+        $this->info("Recherche de cliens inactifs depuis le : " . $formattedDate);
+
+        $clients = Client::where('datederniereactivite', '<=', $limitDate)
         ->whereNotNull('datederniereactivite')
         ->where('email', 'not like', '%@deleted.com')
         ->get();
-
+        
         $count = $clients->count();
 
         if($count == 0) {
-            $this->info("Aucun client inactif trouvé.");
+            $this->info("Aucun client inactif trouvé pour cette date.");
             return;
         }
 
-        if($this->option('force') || $this->confirm("Vous allez anonymiser $count clients. Cette action est irréversible. Continuer ?")) {
-            $bar = $this->output->createProgressBar($count);
-            $bar->start();
-
+        if($this->option ('force') || $this->confirm("Vous allez anonymiser $count clients inactifs depuis le $formattedDate. Continuer ?")) {
             foreach($clients as $client) {
                 $client->anonymize();
-                $bar->advance();
             }
 
-            $bar->finish();
             $this->newLine();
-            $this->info("Anonymisation terminée pour $count clients.");
+            $this->info("Anonymisation terminée.");
         }
     }
 }

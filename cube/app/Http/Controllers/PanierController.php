@@ -9,6 +9,8 @@ use App\Models\Taille;
 use App\Models\Couleur;
 use App\Models\Batterie;
 use App\Models\CodePromo;
+use App\Models\Client;
+use Illuminate\Support\Facades\Auth;
 
 class PanierController extends Controller
 {
@@ -204,5 +206,28 @@ class PanierController extends Controller
 
     public function choixAdresse(Request $request){
         return view("commande-choix-livraison");
+    }
+
+    public function livraisonDomicile(){
+        $id = Auth::id();
+        $client = Client::with('adresses')->findOrFail($id);
+        return view("commande-adresse-list", ['client' => $client]);
+    }
+
+    public function livraisonDomicileChoix($idAdresse){
+        $idClient = Auth::id();
+        $client = Client::with('adresses')->findOrFail($idClient);
+        session([
+            'adresse_livraison' => $idAdresse,
+            'idmodelivraison' => 1
+        ]);
+        return view("commande-adresse-facturation", ['client' => $client]);
+    }
+
+    public function livraisonDomicileChoixFacturation($idAdresse){
+        $id = Auth::id();
+        $client = Client::with('adresses')->findOrFail($id);
+        session(['adresse_facturation' => $idAdresse]);
+        return redirect()->route('paiement.index');
     }
 }

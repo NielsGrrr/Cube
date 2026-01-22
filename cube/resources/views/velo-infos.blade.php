@@ -16,7 +16,7 @@
 
     {{-- REF | POIDS | MATERIAU CADRE --}}
     <div class="specsRow">
-        <p>Référence : {{$infos->reference}}</p>
+        <p>Référence : <span id="productRef">{{$infos->reference}}</span></p>
         <p class="separateur">|</p>
         <p>Poids : {{$infos->poids}} kg</p>
         <p class="separateur">|</p>
@@ -32,7 +32,7 @@
         <div id="sizeButtons">
             @foreach($infos->tailles->unique('idtaille') as $taille)
                 <label class="sizeOption">
-                    <input type="radio" name="idTaille" value="{{$taille->idtaille}}" form="formAddPanier" required {{$loop->count == 1 ? 'checked' : ''}}>
+                    <input type="radio" name="idTaille" value="{{$taille->idtaille}}" form="formAddPanier" required {{ $infos->idtaille == $taille->idtaille ? 'checked' : '' }}>
                     <p>{{$taille->libelletaille}}</p>
                 </label>
             @endforeach
@@ -41,7 +41,7 @@
 
     {{-- PRIX --}}
     <div class="priceSection">
-        <p class="price">{{number_format($infos->prix, 2, ',', ' ')}} € TTC</p>
+        <p class="price" id="productPrice">{{number_format($infos->prix, 2, ',', ' ')}} € TTC</p>
     </div>
 
     <hr>
@@ -76,14 +76,25 @@
 
     {{-- AJOUTER AU PANIER ET VOIR DISPOS MAGASIN --}}
     <div class="actionButtons">
-        @if($infos->disponibiliteenligne and $infos->qtestock > 0)
-            <form id="formAddPanier" action="{{ route('panier.addVelo') }}" method="POST">
-                @csrf
-                <input type="hidden" name="idarticle" value="{{ $infos->idarticle}}">
-                <input type="hidden" name="idCouleur" value="{{ $infos->idcouleur}}">
-                <button type="submit" class="panierAndDispoButton" id="blackButton">AJOUTER AU PANIER</button>
-            </form>
-        @endif
+        <form id="formAddPanier" action="{{ route('panier.addVelo') }}" method="POST">
+            @csrf
+            <input id="inputIdArticle" type="hidden" name="idarticle" value="{{ $infos->idarticle}}">
+            <input type="hidden" name="idCouleur" value="{{ $infos->idcouleur}}">
+            
+            <button type="submit" 
+                    class="panierAndDispoButton" 
+                    id="blackButton"
+                    @if(!$infos->disponibiliteenligne || $infos->qtestock <= 0) 
+                        disabled 
+                        style="opacity: 0.5; cursor: not-allowed;"
+                    @endif>
+                @if(!$infos->disponibiliteenligne || $infos->qtestock <= 0)
+                    RUPTURE DE STOCK
+                @else
+                    AJOUTER AU PANIER
+                @endif
+            </button>
+        </form>
 
         <button class="panierAndDispoButton" id="whiteButton" type="button">
             VOIR LES DISPONIBILITÉS
@@ -111,7 +122,7 @@
                 @if($infos->cadres->isNotEmpty())
                     @foreach($infos->cadres->unique('idmateriau') as $cadre)
                         <label class="cadreOption">
-                            <input type="radio" name="idMateriau" value="{{$cadre->idmateriau}}" form="formAddPanier" required {{$loop->count == 1 ? 'checked' : ''}}>
+                            <input type="radio" name="idMateriau" value="{{$cadre->idmateriau}}" form="formAddPanier" required {{ $infos->idmateriau == $cadre->idmateriau ? 'checked' : '' }}>
                             <div class="cadreVisuel">{{$cadre->formecadre}}</div>
                         </label>
                     @endforeach
@@ -124,7 +135,7 @@
                 @if($infos->couleurs->isNotEmpty())
                     @foreach($infos->couleurs as $couleur)
                         <label class="colorOption" title="{{ $couleur->nomcouleur ?? ''}}">
-                            <input type="radio" name="idCouleur" value="{{ $couleur->idcouleur }}" form="formAddPanier" required>
+                            <input type="radio" name="idCouleur" value="{{ $couleur->idcouleur }}" form="formAddPanier" required {{ $infos->idcouleur == $couleur->idcouleur ? 'checked' : '' }}>
                             <span class="colorCircle" style="background-color: {{ $couleur->codehexacouleur }};"></span>
                         </label>
                     @endforeach
@@ -142,7 +153,7 @@
                 <div class="batterieButtons">
                     @foreach($infos->batteries as $batterie)
                         <label class="batterieOption">
-                            <input type="radio" name="idBatterie" value="{{$batterie->idbatterie}}" form="formAddPanier" required {{$loop->count == 1 ? 'checked' : ''}}>
+                            <input type="radio" name="idBatterie" value="{{$batterie->idbatterie}}" form="formAddPanier" required {{ $infos->idbatterie == $batterie->idbatterie ? 'checked' : '' }}>
                             <p>{{$batterie->taillebatterie}} Wh</p>
                         </label>
                     @endforeach
@@ -180,3 +191,60 @@
         </div>
     @endif
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const veloVariations = @json($variantes);
+
+        const refDisplay = document.getElementById('productRef');
+        const priceDisplay = document.getElementById('productPrice');
+        const inputIdArticle = document.getElementById('inputIdArticle');
+
+        const radiosTaille = document.querySelectorAll('input[name="idTaille"]');
+        const radiosCouleur = document.querySelectorAll('input[name="idCouleur"]');
+        const radiosMateriau = document.querySelectorAll('input[name="idMateriau"]');
+
+        function updateBikeInfo() {
+            const selectedTaille = document.querySelector('input[name="idTaille"]:checked')?.value;
+            const selectedCouleur = document.querySelector('input[name="idCouleur"]:checked')?.value;
+            const selectedMateriau = document.querySelector('input[name="idMateriau"]:checked')?.value;
+
+            const foundBike = veloVariations.find(v =>
+                v.idtaille == selectedTaille &&
+                v.idcouleur == selectedCouleur &&
+                (!selectedMateriau || v.idmateriau == selectedMateriau)
+            );
+
+            if(foundBike) {
+                if(refDisplay) refDisplay.textContent = foundBike.reference;
+
+                if(priceDisplay) {
+                    let prixFormate = new Intl.NumberFormat('fr-FR', {style: 'currency', currency: 'EUR'}).format(foundBike.prix);
+
+                    priceDisplay.textContent = prixFormate + ' TTC';
+                }
+
+                if(inputIdArticle) inputIdArticle.value = foundBike.idarticle;
+
+                const btnPanier = document.getElementById('blackButton');
+
+                if(btnPanier) {
+                    if(foundBike.qtestock > 0 && foundBike.disponibiliteenligne == 1) {
+                        btnPanier.disabled = false;
+                        btnPanier.textContent = 'AJOUTER AU PANIER';
+                        btnPanier.style.opacity = '1';
+                        btnPanier.style.cursor = 'pointer';
+                    } else {
+                        btnPanier.disabled = true;
+                        btnPanier.textContent = 'RUPTURE DE STOCK';
+                        btnPanier.style.opacity = '0.5';
+                    }
+                }
+            }
+        }
+        
+        radiosTaille.forEach(r => r.addEventListener('change', updateBikeInfo));
+        radiosCouleur.forEach(r => r.addEventListener('change', updateBikeInfo));
+        radiosMateriau.forEach(r => r.addEventListener('change', updateBikeInfo));
+    });
+</script>

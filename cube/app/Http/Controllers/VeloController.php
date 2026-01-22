@@ -713,6 +713,10 @@ class VeloController extends ArticleController
             ->orWhereHas('motcles', function ($query) use ($q) {
                 $query->where('nommotcle', 'ILIKE', "%{$q}%");
             })
+            ->orWhereHas('Categorie', function ($query) use ($q) {
+                $query->where('nomcategorie', 'ILIKE', "%{$q}%");
+            })
+
             ->get();
 
         return view('search-results', [

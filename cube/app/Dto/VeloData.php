@@ -4,7 +4,7 @@ namespace App\Dto;
 
 use App\Http\Requests\StoreVeloRequest;
 
-final readonly class VeloData
+final class VeloData
 {
     public function __construct(
         public string $nommateriau,
@@ -18,11 +18,11 @@ final readonly class VeloData
         public ?int $idtypevae,
         public ?int $idbatterie,
         public int $qtestock,
-        public ?int $pourcentpromotion,
         public string $reference,
         public string $nomarticle,
         public float $prix,
         public float $poids,
+        public ?float $pourcentpromotion,
         public ?string $description,
         public ?array $images,
         public ?array $caracteristiques = null
@@ -43,13 +43,14 @@ final readonly class VeloData
             $data['idtypevae'],
             $data['idbatterie'],
             $data['qtestock'],
-            $data['pourcentpromotion'],
             $data['reference'],
             $data['nomarticle'],
             $data['prix'],
-            $data['description'],
-            $data['images'],
-            $data['caracteristiques'] ?? null // Add null coalescing just in case
+            $data['poids'],
+            $data['pourcentpromotion'] ?? null,
+            $data['description'] ?? null,
+            $data['images'] ?? null,
+            $data['caracteristiques'] ?? null
         );
     }
 }

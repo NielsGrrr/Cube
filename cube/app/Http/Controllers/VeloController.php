@@ -13,9 +13,12 @@ use App\Models\Modele;
 use App\Models\Photo;
 use App\Models\Estcaracterisepar;
 use App\Models\Cadre;
-
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Services\VeloService;
+use App\Dto\VeloData;
+use App\Http\Requests\StoreVeloRequest;
 
 class VeloController extends ArticleController
 {
@@ -28,7 +31,7 @@ class VeloController extends ArticleController
 
     protected $seoService;
 
-    public function __construct(\App\Services\SeoService $seoService)
+    public function __construct(SeoService $seoService, private VeloService $veloService)
     {
         $this->seoService = $seoService;
     }
@@ -121,204 +124,11 @@ class VeloController extends ArticleController
         return view("velo-prix", ['prix' => $prix]);
     }
 
-    public function store(Request $request)
+    public function store(StoreVeloRequest $request)
     {
-        // 1. Validation stricte selon votre structure SQL
-        $request->validate([
-            // Clés étrangères (ids)
-            'nommateriau' => 'required|string',
-            'formecadre' => 'required|string',
-            
-            // COULEURS MULTIPLES
-            'idcouleur' => 'required|array', 
-            'idcouleur.*' => 'integer|exists:couleur,idcouleur',
+        $data = VeloData::fromRequest($request);
 
-            'tailles' => 'required|array', // On valide un tableau
-            'tailles.*' => 'integer|exists:taille,idtaille', // Chaque élément doit être un ID valide
-            'idmodele' => 'required|integer',
-            'idmillesime' => 'required|integer',
-            'idcategorie' => 'required|integer',
-            'idusage' => 'required|integer',
-            'idtypevae' => 'nullable|integer',
-            'idbatterie' => 'nullable|integer',
-
-            'qtestock' => 'required|integer',
-            'pourcentpromotion' => 'nullable|integer',
-
-            // Données du vélo
-            'reference' => 'required|string|max:20',
-            'nomarticle' => 'required|string|max:100',
-            'prix' => 'required|numeric',
-            'poids' => 'required|numeric',
-            'description' => 'nullable|string',
-
-            // Image (Multiple)
-            'images' => 'nullable|array',
-            'images.*' => 'image|max:2048',
-        ]);
-
-        // Résolution de l'ID Matériau
-        $cadre = \App\Models\Cadre::where('nommateriau', $request->input('nommateriau'))
-                                  ->where('formecadre', $request->input('formecadre'))
-                                  ->first();
-
-        if (!$cadre) {
-            return back()->withErrors(['materiau' => "La combinaison Matériau/Forme n'existe pas."])->withInput();
-        }
-
-    // 2. Enregistrement sécurisé (Transaction)
-        DB::transaction(function () use ($request, $cadre) {
-
-            // A. Insertion dans Article
-            $idGenere = DB::table('article')->insertGetId(
-                [
-                    'nomarticle' => $request->input('nomarticle'),
-                    'prix' => $request->input('prix'),
-                    'poids' => $request->input('poids'),
-                    'reference' => $request->input('reference'),
-                    'disponibiliteenligne' => $request->has('disponibiliteenligne'),
-                    'idcategorie' => $request->input('idcategorie'),
-                    'qtestock' => $request->input('qtestock'),
-                    'pourcentpromotion' => $request->input('pourcentpromotion')
-                ],
-                'idarticle' // On dit à Laravel : "Récupère-moi la colonne idarticle, pas id"
-            );
-            $velo = new Velo();
-
-            // --- A. Données obligatoires ---
-            $velo->idmateriau = $cadre->idmateriau;
-            
-            // Pour la colonne idcouleur principale (si elle existe encore et est obligatoire), on prend la première
-            $couleurs = $request->input('idcouleur');
-            $velo->idcouleur = $couleurs[0] ?? null; 
-            
-            $tailles = $request->input('tailles');
-            $velo->idtaille = $tailles[0] ?? null; 
-
-            $velo->idmodele = $request->input('idmodele');
-            $velo->idmillesime = $request->input('idmillesime');
-            $velo->idcategorie = $request->input('idcategorie');
-            $velo->idusage = $request->input('idusage');
-
-            $velo->qtestock = $request->input('qtestock');
-            $velo->pourcentpromotion = $request->input('pourcentpromotion');
-
-            $velo->reference = $request->input('reference');
-            $velo->nomarticle = $request->input('nomarticle');
-            $velo->prix = $request->input('prix');
-            $velo->poids = $request->input('poids');
-            $velo->description = $request->input('description');
-
-            // Gestion de la case à cocher (booléen)
-            $velo->disponibiliteenligne = $request->has('disponibiliteenligne');
-
-            $velo->idarticle = $idGenere;
-            $velo->save();
-
-            // --- C. Détermination du Type (Musculaire vs Électrique) via Categorie ---
-            $categorie = Categorie::with('parent')->find($request->input('idcategorie'));
-            
-            // On remonte jusqu'à la racine
-            $categoryParent = $categorie;
-            while ($categoryParent->parent) {
-                $categoryParent = $categoryParent->parent;
-            }
-
-            if ($categoryParent->nomcategorie == 'Vélos Électriques') {
-                 $veloElec = new VeloElectrique();
-                 $veloElec->idtaillebatterie = 1; // DEFAUT
-                 $veloElec->idtypevae = 1; // DEFAUT
-                 $veloElec->idtaillebatterie = $request->input('idbatterie');
-                 $veloElec->idtypevae = $request->input('idtypevae');
-                 $veloElec->idarticle = $velo->idarticle;
-                 $veloElec->idmateriau = $velo->idmateriau;
-                 $veloElec->idcouleur = $velo->idcouleur;
-                 $veloElec->idtaille = $velo->idtaille;
-
-                 // Ajout des champs dupliqués car NOT NULL dans la DB
-                 $veloElec->nomarticle = $velo->nomarticle;
-                 $veloElec->reference = $velo->reference;
-                 $veloElec->prix = $velo->prix;
-                 $veloElec->poids = $velo->poids;
-                 $veloElec->description = $velo->description;
-                 $veloElec->disponibiliteenligne = $velo->disponibiliteenligne;
-                 $veloElec->pourcentpromotion = $velo->pourcentpromotion;
-                 $veloElec->idmodele = $velo->idmodele;
-                 $veloElec->idmillesime = $velo->idmillesime;
-                 $veloElec->idcategorie = $velo->idcategorie;
-                 $veloElec->idusage = $velo->idusage;
-
-                 $veloElec->save();
-            } else {
-                 $veloMusc = new VeloMusculaire();
-                 $veloMusc->idarticle = $velo->idarticle;
-                 $veloMusc->idmateriau = $velo->idmateriau;
-                 $veloMusc->idcouleur = $velo->idcouleur;
-                 $veloMusc->idtaille = $velo->idtaille;
-
-                 // Ajout des champs dupliqués car NOT NULL dans la DB
-                 $veloMusc->nomarticle = $velo->nomarticle;
-                 $veloMusc->reference = $velo->reference;
-                 $veloMusc->prix = $velo->prix;
-                 $veloMusc->poids = $velo->poids;
-                 $veloMusc->description = $velo->description;
-                 $veloMusc->disponibiliteenligne = $velo->disponibiliteenligne;
-                 $veloMusc->promotion = $velo->pourcentpromotion;
-                 $veloMusc->idmodele = $velo->idmodele;
-                 $veloMusc->idmillesime = $velo->idmillesime;
-                 $veloMusc->idcategorie = $velo->idcategorie;
-
-                 $veloMusc->save();
-            }
-
-
-            // --- C. Gestion des Tailles & Couleurs (Relation Many-to-Many) ---
-            // On doit créer une entrée pour chaque combinaison Taille / Couleur
-            // Et on doit remplir 'vel_idtaille' (qui semble être une copie de idtaille)
-            
-            foreach($tailles as $tailleId) {
-                foreach($couleurs as $couleurId) {
-                    // On utilise attach ou insert directement pour éviter les doublons si nécessaire
-                    // Ici on suppose que la combinaison (article, taille, couleur) est unique
-                    $velo->tailles()->attach($tailleId, [
-                        'idmateriau' => $velo->idmateriau,
-                        'idcouleur' => $couleurId,
-                        'vel_idtaille' => $tailleId // On suppose que c'est l'ID de la taille
-                    ]);
-                }
-            }
-
-            // --- B. Gestion des Photos (Multiple) ---
-            if ($request->hasFile('images')) {
-                foreach($request->file('images') as $image) {
-                    $filename = time() . '_' . $image->getClientOriginalName();
-                    $image->move(public_path('img/velos'), $filename);
-                    $url = 'velos/' . $filename;
-                    
-                    // Calcul de la prochaine position
-                    $maxPos = Photo::where('idarticle', $velo->idarticle)->max('positionphoto') ?? 0;
-
-                    Photo::create([
-                        'idarticle' => $velo->idarticle,
-                        'lienphoto' => $url,
-                        'positionphoto' => $maxPos + 1
-                    ]);
-                }
-            }
-
-            if ($request->has('caracteristiques') && is_array($request->caracteristiques)) {
-        foreach ($request->caracteristiques as $caracData) {
-            // Vérifier que les données sont complètes
-            if (isset($caracData['idcaracteristique']) && isset($caracData['valeur']) && !empty($caracData['valeur'])) {
-                Estcaracterisepar::create([
-                    'idarticle' => $velo->idarticle,
-                    'idcaracteristique' => $caracData['idcaracteristique'],
-                    'valeurcaracterisque' => $caracData['valeur']
-                ]);
-            }
-        }
-    }
-        });
+        $velo = $this->veloService->createVelo($data);
 
         return redirect('/admin/velos')->with('status', 'Vélo ajouté avec succès !');
     }

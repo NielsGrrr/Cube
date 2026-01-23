@@ -176,8 +176,8 @@ class VeloService
     public function deleteVelo(Velo $velo): void
     {
         // 1. Essayer de supprimer dans les tables enfants possibles
-            VeloMusculaire::where('idarticle', $id)->delete();
-            VeloElectrique::where('idarticle', $id)->delete();
+            VeloMusculaire::where('idarticle', $velo->idarticle)->delete();
+            VeloElectrique::where('idarticle', $velo->idarticle)->delete();
 
             // Suppression des correspondances (Fix FK violation)
             $velo->correspondA()->delete();

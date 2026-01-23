@@ -172,4 +172,27 @@ class VeloService
             return $velo;
         });
     }
+
+    public function deleteVelo(Velo $velo): void
+    {
+        // 1. Essayer de supprimer dans les tables enfants possibles
+            VeloMusculaire::where('idarticle', $id)->delete();
+            VeloElectrique::where('idarticle', $id)->delete();
+
+            // Suppression des correspondances (Fix FK violation)
+            $velo->correspondA()->delete();
+
+            // 2. Supprimer les relations (pivot peutavoir)
+            $velo->tailles()->detach();
+
+            // 3. Supprimer les photos
+            Photo::where('idarticle', $id)->delete();
+
+            // 4. Supprimer Velo
+            $velo->delete();
+            
+            // 5. Supprimer Article
+            DB::table('article')->where('idarticle', $id)->delete();
+
+    }
 }

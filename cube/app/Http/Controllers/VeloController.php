@@ -286,27 +286,9 @@ class VeloController extends ArticleController
         $velo = Velo::find($id);
 
         if ($velo) {
-            // Suppression manuelle en cascade
+            // Utilisation du service
+            $this->veloService->deleteVelo($velo);
             
-            // 1. Essayer de supprimer dans les tables enfants possibles
-            \App\Models\VeloMusculaire::where('idarticle', $id)->delete();
-            \App\Models\VeloElectrique::where('idarticle', $id)->delete();
-
-            // Suppression des correspondances (Fix FK violation)
-            $velo->correspondA()->delete();
-
-            // 2. Supprimer les relations (pivot peutavoir)
-            $velo->tailles()->detach();
-
-            // 3. Supprimer les photos
-            Photo::where('idarticle', $id)->delete();
-
-            // 4. Supprimer Velo
-            $velo->delete();
-            
-            // 5. Supprimer Article
-            DB::table('article')->where('idarticle', $id)->delete();
-
             return redirect('/admin/velos')->with('status', 'Vélo supprimé avec succès !');
         }
         

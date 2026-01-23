@@ -39,8 +39,11 @@
                                     <div class="badge-new">NOUVEAU</div>
                                 @endif
                                 <div class="card-img">
-                                    {{-- Placeholder ou image réelle si dispo --}}
-                                    <img src="{{ asset('img/velo_placeholder.jpg') }}" alt="{{ $accessoire->nomarticle }}">
+                                    @if($accessoire->article && $accessoire->article->photos->isNotEmpty())
+                                        <img src="{{ asset('storage/' . $accessoire->article->photos->first()->lienphoto) }}" alt="{{ $accessoire->nomarticle }}">
+                                    @else
+                                        <img src="{{ asset('img/velo_placeholder.jpg') }}" alt="{{ $accessoire->nomarticle }}">
+                                    @endif
                                 </div>
                                 <a href="/detailAccessoire/{{ $accessoire->idarticle }}" class="card-title">
                                     {{ $accessoire->nomarticle }}

@@ -74,7 +74,7 @@ class AccessoireController extends Controller
                 break;
         }
        // On récupère et envoie les données
-        $accessoires = $accessoire->get();
+        $accessoires = $accessoire->with('article.photos')->get();
         return view("accessoire-list", [
             'accessoires' => $accessoires, 
             'disponibilite' => $disponibiliteenligne,
@@ -158,7 +158,7 @@ class AccessoireController extends Controller
                 break;
         }
       //----------------On récupère et on envoie les données-------------------/
-        $accessoires = $accessoire->get();
+        $accessoires = $accessoire->with('article.photos')->get();
         return view("accessoire-list", [
             'accessoires' => $accessoires,
             'disponibilite' => $disponibiliteenligne,

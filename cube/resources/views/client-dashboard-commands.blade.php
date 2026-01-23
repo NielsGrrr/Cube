@@ -100,7 +100,6 @@
     </script>
 
     <style>
-        /* CSS Minimal pour que ça ressemble à quelque chose si le fichier CSS n'est pas chargé */
         .order-card {
             border: 1px solid #e5e5e5;
             padding: 20px;
